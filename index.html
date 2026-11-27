@@ -1004,7 +1004,10 @@ function footHTML(b){
   var P=pageCount(b), wide=!isNarrow(), start=spreadStart();
   var prevDis=start<=0, nextDis=(wide?start+2>=P:start>=P-1);
   var tools='';
-  if(start>=2&&b.notes.length){
+  if(start<2){
+    tools='<div class="booktools"><button type="button" class="pillbtn" id="addNote">+ 페이지 추가</button></div>';
+  }
+  else if(start>=2&&b.notes.length){
     tools='<div class="booktools">'
       +'<button type="button" class="pillbtn" id="addNote">+ 페이지 추가</button>'
       +'<div class="ordergrp2" role="group" aria-label="이 장 순서"><span>이 장 순서</span>'

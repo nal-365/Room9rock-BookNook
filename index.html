@@ -142,13 +142,13 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
   box-shadow:inset -2px 0 3px -2px rgba(255,255,255,.65),inset 2px 0 3px -2px rgba(0,0,0,.10),
              1px 0 0 rgba(0,0,0,.05),3px 4px 8px -4px rgba(88,66,38,.42);
   transition:transform .24s cubic-bezier(.2,.7,.3,1),box-shadow .24s,opacity .2s}
-.spine:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(255,255,255,.28),rgba(255,255,255,0) 26%,rgba(0,0,0,.05) 92%,rgba(0,0,0,.1));pointer-events:none}
+.spine:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(255,255,255,.3),rgba(255,255,255,0) 26%,rgba(0,0,0,.05) 92%,rgba(0,0,0,.12)),linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 55%,rgba(70,50,25,.08));pointer-events:none}
 .spine:after{content:"";position:absolute;left:0;right:0;top:0;height:5px;border-radius:2px 3px 0 0;background:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,0));pointer-events:none}
 .spine:hover{transform:translateY(-9px);box-shadow:inset -2px 0 3px -2px rgba(255,255,255,.65),inset 2px 0 3px -2px rgba(0,0,0,.10),1px 0 0 rgba(0,0,0,.05),4px 12px 16px -8px rgba(88,66,38,.45)}
 .spine.pulling{transform:translateY(-16px) scale(1.015);box-shadow:0 18px 24px -12px rgba(88,66,38,.5);z-index:4}
 .spine.lifted{opacity:.28}
 .spine.dragging{opacity:.9;cursor:grabbing;transform:translateY(-14px) rotate(-1.2deg);transition:none}
-.spine-t{writing-mode:vertical-rl;text-orientation:mixed;font-family:var(--serif);font-size:var(--fs,12.5px);line-height:1.34;letter-spacing:.01em;color:#35322D;height:100%;max-height:100%;overflow:hidden;text-align:center;word-break:keep-all;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.spine-t{writing-mode:vertical-rl;text-orientation:mixed;font-family:var(--serif);font-size:var(--fs,13px);line-height:1.36;letter-spacing:.01em;color:#302D28;height:100%;max-height:100%;overflow:hidden;text-align:center;word-break:keep-all;text-shadow:0 1px 0 rgba(255,255,255,.35)}
 .spine-dot{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.5)}
 .spine-ribbon{position:absolute;left:50%;top:-4px;transform:translateX(-50%);width:5px;height:25px;border-radius:1px;background:linear-gradient(#CBB086,#BFA176);box-shadow:0 1px 1px rgba(90,70,40,.3)}
 .spine.drop-l:before,.spine.drop-r:before{content:"";position:absolute;top:8px;bottom:2px;width:2px;background:var(--done);border-radius:2px;z-index:2;box-shadow:0 0 0 2px rgba(110,139,123,.14)}
@@ -584,7 +584,7 @@ function spineHTML(b,wide){
   var seed=hash(b.id);
   var w=wide?(88+(seed%25)):(34+(seed%10));
   var h=wide?(158+(seed%46)):(116+(seed%26));
-  var fs=wide?12.5:10.5;
+  var fs=wide?13:10.5;
   var st=STATUS[b.status]||STATUS.want;
   var title=b.title||'제목 없는 책';
   return '<button type="button" class="spine" data-id="'+b.id+'" title="'+esc(title)+(b.author?' · '+esc(b.author):'')+'"'
@@ -608,8 +608,8 @@ function renderShelf(){
   var area=$('#shelfArea'); if(!area) return;
   var w=area.clientWidth||1000;
   var wide=window.innerWidth>=900;
-  var gap=wide?9:6;
-  var avg=(wide?113:44)+gap;
+  var gap=wide?7:5;
+  var avg=(wide?113:44)+gap+2;
   var cap=Math.max(3, Math.floor((w-24+gap)/avg));
   var sh=wide?206:144;
   var list=filtered();

@@ -753,6 +753,16 @@ function emptyCard(kind){
     +'<p>읽고 있는 책, 읽고 싶은 책을<br>한 권씩 꽂아 보세요.</p>'
     +'<div class="row"><button class="pillbtn primary" data-act="add-book">+ 첫 책 꽂기</button></div></div>';
 }
+/* 실제 렌더 폭을 재서 삐져나온 제목은 글자를 조금씩 줄여 1~2줄에 맞춘다 */
+function fitSpines(area){
+  $$('.spine-t',area).forEach(function(t){
+    var fs=parseFloat(getComputedStyle(t).fontSize)||11, guard=0;
+    while(guard++<14 && (t.scrollWidth>t.clientWidth+0.5||t.scrollHeight>t.clientHeight+0.5) && fs>8.2){
+      fs=Math.round((fs-0.3)*10)/10;
+      t.parentNode.style.setProperty('--fs',fs+'px');
+    }
+  });
+}
 function renderShelf(){
   var area=$('#shelfArea'); if(!area) return;
   var w=area.clientWidth||1000;
@@ -773,6 +783,7 @@ function renderShelf(){
   }
   if(!list.length) html+=emptyCard(S.books.length?'filter':'empty');
   area.innerHTML=html;
+  fitSpines(area);
   renderCounts();
   var hint=$('#shelfHint');
   if(hint){

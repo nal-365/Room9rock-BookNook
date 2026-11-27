@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#EFECE6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Room9rock BookNook">
+<title>Room9rock BookNook — 나의 서재</title>
+<meta name="description" content="Room9rock BookNook — 빈 선반에 한 권씩 꽂히는 나만의 서재와, 한 장씩 넘기는 책 요약·필사노트.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Room9rock BookNook — 나의 서재">
+<meta property="og:description" content="책등을 누르면 펼쳐지는 나만의 서재. 표지·목차·필사노트를 한 권씩 기록해요.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E6ECE8'/%3E%3Cpath d='M18 19h11a7 7 0 0 1 7 7v23a7 7 0 0 0-7-7H18z' fill='%237B8C82'/%3E%3Cpath d='M46 19H35a7 7 0 0 0-7 7v23a7 7 0 0 1 7-7h11z' fill='%23C4D2CA'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E6ECE8'/%3E%3Cpath d='M18 19h11a7 7 0 0 1 7 7v23a7 7 0 0 0-7-7H18z' fill='%237B8C82'/%3E%3Cpath d='M46 19H35a7 7 0 0 0-7 7v23a7 7 0 0 1 7-7h11z' fill='%23C4D2CA'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+/* ============================================================
+   Room9rock BookNook — 나의 서재 + 필사노트 (단일 HTML)
+   톤: 웜 스톤(#EFECE6) · 아이보리(#F7F5F0) · 순백 카드 · 세이지 포인트
+   ============================================================ */
+:root{
+  --bg:#EFECE6;
+  --bg2:#F7F5F0;
+  --card:#FFFFFF;
+  --ink:#2A2926;
+  --ink2:#55524B;
+  --mute:#8B867C;
+  --mute2:#A8A298;
+  --line:#E4DFD5;
+  --line2:#EFEBE3;
+  --line3:#D8D2C6;
+  --sage:#E6ECE8;
+  --sage2:#DCE7E0;
+  --sageink:#586E63;
+  --oak:#EBDFCB;
+  --oak2:#DACAB1;
+  --reading:#C4A265;
+  --done:#6E8B7B;
+  --want:#B08C86;
+  --serif:"Gowun Batang","Noto Serif KR","Noto Serif CJK KR",ui-serif,Georgia,"Apple SD Gothic Neo",serif;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;
+  --sh-card:0 1px 2px rgba(60,50,35,.04), 0 14px 34px -26px rgba(60,50,35,.45);
+  --sh-pop:0 18px 44px -22px rgba(50,42,30,.4), 0 2px 6px rgba(50,42,30,.06);
+}
+*{box-sizing:border-box;font-synthesis:none;-webkit-font-synthesis:none}
+html,body{margin:0;padding:0;min-height:100%}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:14px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+input,textarea,select{background:transparent}
+input::placeholder,textarea::placeholder{color:var(--mute2)}
+a{color:inherit}
+:focus-visible{outline:2px solid #A9BBB0;outline-offset:2px;border-radius:4px}
+::selection{background:#DCE7E0}
+[hidden]{display:none!important}
+body.is-dragging,body.is-dragging *{user-select:none!important;cursor:grabbing!important}
+img{-webkit-user-drag:none}
+
+/* ---------- 상단 바 ---------- */
+.appbar{position:sticky;top:0;z-index:40;background:rgba(239,236,230,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.appbar-in{max-width:1380px;margin:0 auto;padding:13px 22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;gap:1px;margin-right:4px;min-width:0}
+.brand b{font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.005em;white-space:nowrap}
+.brand span{font-size:9px;letter-spacing:.24em;color:var(--mute);white-space:nowrap}
+.search{position:relative;display:flex;align-items:center;gap:8px;width:236px;height:38px;padding:0 14px;background:var(--card);border:1px solid var(--line);border-radius:999px;transition:border-color .18s,box-shadow .18s}
+.search:focus-within{border-color:#C9D6CE;box-shadow:0 0 0 3px rgba(120,145,130,.12)}
+.search svg{flex:0 0 auto;opacity:.45}
+.search input{width:100%;border:0;outline:0;font-size:13px;background:transparent}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.fpill{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:12.5px;color:var(--ink2);transition:background .16s,border-color .16s,color .16s,transform .16s}
+.fpill:hover{border-color:var(--line3)}
+.fpill.on{background:var(--sage);border-color:#D3DFD8;color:var(--sageink);font-weight:600}
+.fpill .cnt{font-size:11.5px;font-variant-numeric:tabular-nums;opacity:.62}
+.fpill.on .cnt{opacity:.8}
+.dotx{width:6px;height:6px;border-radius:50%;flex:0 0 auto}
+.spacer{flex:1 1 auto;min-width:8px}
+.syncbtn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12px;color:var(--ink2);max-width:230px;transition:border-color .16s,background .16s}
+.syncbtn:hover{border-color:var(--line3);background:#FCFBF8}
+.syncbtn .sd{width:6px;height:6px;border-radius:50%;background:#B9C4BD;flex:0 0 auto}
+.syncbtn b{font-weight:600;color:var(--ink)}
+.syncbtn .gmark{display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--sage);color:var(--sageink);font-size:10px;font-weight:700;font-family:var(--sans)}
+.primary{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 16px;border-radius:999px;background:#2C2B27;color:#FBF9F5;font-size:13px;font-weight:600;letter-spacing:.01em;transition:background .16s,transform .16s;white-space:nowrap}
+.primary:hover{background:#3C3A34}
+.primary:active{transform:translateY(1px)}
+.iconbtn{width:34px;height:34px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:16px;line-height:1;display:grid;place-items:center;transition:border-color .16s,background .16s}
+.iconbtn:hover{border-color:var(--line3);background:#FCFBF8}
+
+/* ---------- 공통 ---------- */
+main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
+.pillbtn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12.5px;color:var(--ink2);transition:border-color .16s,background .16s,color .16s}
+.pillbtn:hover{border-color:var(--line3);background:#FCFBF8}
+.pillbtn:disabled{opacity:.4;cursor:default}
+.pillbtn.primary{border-color:#2C2B27;background:#2C2B27;color:#FBF9F5}
+.pillbtn.primary:hover{background:#3C3A34}
+.pillbtn.danger{border-color:#D9BDB8;color:#8C5148;background:#FDF8F6}
+.linkbtn{font-size:12px;color:var(--mute);text-decoration:none;padding:4px 2px;border-bottom:1px solid transparent}
+.linkbtn:hover{color:var(--ink2);border-bottom-color:var(--line3)}
+.linkbtn.danger{color:#9A6459}
+.linkbtn.danger:hover{color:#7E4A40;border-bottom-color:#D9BDB8}
+.fine{font-size:11.5px;color:var(--mute);margin:0;line-height:1.6}
+
+/* ---------- 서재 카드 ---------- */
+.libcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 24px 14px;box-shadow:var(--sh-card)}
+.libhead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:2px 4px 14px;border-bottom:1px solid var(--line2);margin-bottom:16px}
+.libhead h1{margin:0;font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:.01em}
+.libhead .sub{margin:3px 0 0;font-size:11.5px;color:var(--mute)}
+.legend{display:flex;gap:12px;font-size:11px;color:var(--mute);align-items:center}
+.legend i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.shelfarea{position:relative;padding:4px 0 2px}
+.shelf{position:relative;padding-top:16px;margin-bottom:22px}
+.shelf:last-child{margin-bottom:6px}
+.shelf-back{position:absolute;left:0;right:0;top:0;bottom:11px;border-radius:10px 10px 3px 3px;
+  background:
+    repeating-linear-gradient(90deg,rgba(120,98,66,.035) 0 1px,rgba(0,0,0,0) 1px 9px),
+    linear-gradient(180deg,#F6F1E7,#EFE9DD 66%,#EAE2D3);
+  border:1px solid #E6DFD2;border-bottom:0;
+  box-shadow:inset 0 7px 12px -9px rgba(96,74,42,.35),inset 0 1px 0 #FFFDF9}
+.shelf-books{position:relative;z-index:1;display:flex;align-items:flex-end;gap:var(--gap,9px);padding:0 12px;min-height:calc(var(--sh,178px) + 2px)}
+.shelf-board{position:relative;height:11px;border-radius:3px 3px 4px 4px;
+  background:linear-gradient(180deg,#F0E6D4,#E3D4BC 42%,#D6C3A6);
+  box-shadow:0 1px 0 #FFFCF6 inset,0 8px 14px -9px rgba(96,72,40,.5);margin:0 2px}
+.shelf-board:after{content:"";position:absolute;left:2px;right:2px;bottom:-3px;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(#CBB69A,rgba(203,182,154,0))}
+.shelf-hint{position:absolute;left:14px;bottom:-19px;font-size:10.5px;color:var(--mute2);letter-spacing:.02em}
+
+/* ---------- 책등 ---------- */
+.spine{position:relative;flex:0 0 auto;width:var(--w);height:var(--h);background:var(--c);border-radius:2px 3px 3px 2px;
+  display:flex;justify-content:center;padding:13px 0 12px;cursor:grab;touch-action:pan-y;
+  box-shadow:inset -2px 0 3px -2px rgba(255,255,255,.65),inset 2px 0 3px -2px rgba(0,0,0,.10),
+             1px 0 0 rgba(0,0,0,.05),3px 4px 8px -4px rgba(88,66,38,.42);
+  transition:transform .24s cubic-bezier(.2,.7,.3,1),box-shadow .24s,opacity .2s}
+.spine:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(255,255,255,.28),rgba(255,255,255,0) 26%,rgba(0,0,0,.05) 92%,rgba(0,0,0,.1));pointer-events:none}
+.spine:after{content:"";position:absolute;left:0;right:0;top:0;height:5px;border-radius:2px 3px 0 0;background:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,0));pointer-events:none}
+.spine:hover{transform:translateY(-9px);box-shadow:inset -2px 0 3px -2px rgba(255,255,255,.65),inset 2px 0 3px -2px rgba(0,0,0,.10),1px 0 0 rgba(0,0,0,.05),4px 12px 16px -8px rgba(88,66,38,.45)}
+.spine.pulling{transform:translateY(-16px) scale(1.015);box-shadow:0 18px 24px -12px rgba(88,66,38,.5);z-index:4}
+.spine.lifted{opacity:.28}
+.spine.dragging{opacity:.9;cursor:grabbing;transform:translateY(-14px) rotate(-1.2deg);transition:none}
+.spine-t{writing-mode:vertical-rl;text-orientation:mixed;font-family:var(--serif);font-size:var(--fs,12.5px);line-height:1.34;letter-spacing:.01em;color:#35322D;height:100%;max-height:100%;overflow:hidden;text-align:center;word-break:keep-all;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.spine-dot{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.5)}
+.spine-ribbon{position:absolute;left:50%;top:-4px;transform:translateX(-50%);width:5px;height:25px;border-radius:1px;background:linear-gradient(#CBB086,#BFA176);box-shadow:0 1px 1px rgba(90,70,40,.3)}
+.spine.drop-l:before,.spine.drop-r:before{content:"";position:absolute;top:8px;bottom:2px;width:2px;background:var(--done);border-radius:2px;z-index:2;box-shadow:0 0 0 2px rgba(110,139,123,.14)}
+.spine.drop-l:before{left:-6px}
+.spine.drop-r:before{right:-6px}
+.drag-ghost{position:fixed;z-index:90;pointer-events:none;width:var(--w);height:var(--h);background:var(--c);border-radius:2px 3px 3px 2px;
+  display:flex;justify-content:center;padding:13px 0 12px;box-shadow:0 22px 30px -14px rgba(70,50,25,.55),0 0 0 1px rgba(0,0,0,.04);
+  transform:rotate(-1.5deg) scale(1.03);opacity:.96}
+
+/* ---------- 빈 서재 ---------- */
+.emptystate{position:absolute;left:50%;top:50%;transform:translate(-50%,-48%);z-index:5;width:min(340px,86%);
+  background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;text-align:center;
+  box-shadow:0 20px 40px -26px rgba(60,50,35,.5)}
+.emptystate h2{margin:0 0 6px;font-family:var(--serif);font-size:16px;font-weight:700}
+.emptystate p{margin:0 0 16px;font-size:12px;color:var(--mute);line-height:1.65}
+.emptystate .row{display:flex;gap:8px;justify-content:center}
+
+/* ---------- 하단 상태줄 ---------- */
+.footline{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 6px 0;font-size:11px;color:var(--mute2);flex-wrap:wrap}
+.footline .saved{font-variant-numeric:tabular-nums}
+
+/* ---------- 팝오버 메뉴 ---------- */
+.menupop{position:fixed;z-index:60;width:252px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh-pop);padding:8px;animation:popIn .18s ease both}
+@keyframes popIn{from{opacity:0;transform:translateY(-6px) scale(.99)}to{opacity:1;transform:none}}
+.menupop .mhead{font-size:10px;letter-spacing:.14em;color:var(--mute2);padding:8px 10px 4px}
+.menupop button.mitem{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:9px 10px;border-radius:10px;font-size:12.5px;color:var(--ink2)}
+.menupop button.mitem:hover{background:var(--bg2)}
+.menupop button.mitem .k{margin-left:auto;font-size:10.5px;color:var(--mute2)}
+.menupop hr{border:0;border-top:1px solid var(--line2);margin:6px 4px}
+.menupop .mstat{padding:2px 10px 8px;font-size:11px;color:var(--mute);line-height:1.55}
+.menupop .mstat b{color:var(--ink2);font-weight:600}
+
+/* ---------- 책 뷰 ---------- */
+#bookScreen{animation:bookOpen .46s cubic-bezier(.2,.72,.24,1) both;transform-origin:left center}
+@keyframes bookOpen{from{opacity:0;transform:perspective(1500px) rotateY(-8deg) translateY(10px) scale(.987)}to{opacity:1;transform:none}}
+.bv-top{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.bv-crumb{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);min-width:0}
+.bv-crumb .t{color:var(--ink2);font-weight:600;font-family:var(--serif);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}
+.bv-crumb .sep{color:var(--line3)}
+.bv-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bv-meta{font-size:11.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ordgrp{display:inline-flex;align-items:center;gap:2px;height:30px;padding:0 4px 0 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:11px;color:var(--mute)}
+.ordgrp span{padding-right:4px}
+.ordgrp button{width:24px;height:24px;border-radius:7px;color:var(--ink2);font-size:12px;display:grid;place-items:center}
+.ordgrp button:hover:not(:disabled){background:var(--bg2)}
+.ordgrp button:disabled{opacity:.3;cursor:default}
+
+.bookcard{position:relative;min-height:520px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 30px 28px;
+  box-shadow:0 1px 0 #FFF, 0 24px 50px -38px rgba(70,55,35,.55), 0 2px 6px rgba(70,55,35,.04)}
+.bookcard:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;border-radius:6px 0 0 6px;background:linear-gradient(90deg,#E9E2D5,rgba(233,226,213,0))}
+.tabs{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line2);padding-bottom:12px;margin-bottom:24px}
+.tab{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;font-size:13px;color:var(--ink2);transition:background .16s,color .16s}
+.tab:hover{background:var(--bg2)}
+.tab.on{background:var(--sage);color:var(--sageink);font-weight:600}
+.tab .n{font-size:10.5px;opacity:.6;font-variant-numeric:tabular-nums}
+.pane{animation:paneIn .34s cubic-bezier(.2,.7,.3,1) both}
+@keyframes paneIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+/* 표지 */
+.coverpane{display:grid;grid-template-columns:260px minmax(0,1fr);gap:34px;align-items:start}
+.covercol{display:flex;flex-direction:column;gap:12px}
+.coverbox{position:relative;width:100%;aspect-ratio:3/4;border-radius:3px 5px 5px 3px;overflow:hidden;background:#EDE8DE;
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 2px 0 rgba(0,0,0,.04), 3px 6px 16px -6px rgba(80,60,35,.45), 6px 10px 26px -14px rgba(80,60,35,.4)}
+.coverbox img{width:100%;height:100%;object-fit:cover;display:block}
+.matte{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:26px 22px;text-align:center}
+.matte:before{content:"";position:absolute;left:9px;top:0;bottom:0;width:1px;background:rgba(0,0,0,.07)}
+.matte .mt{font-family:var(--serif);font-size:16px;line-height:1.5;font-weight:700;color:#3E3A33;word-break:keep-all}
+.matte .ma{font-size:10.5px;color:#6D675D;letter-spacing:.02em}
+.matte .mrule{width:26px;height:1px;background:rgba(60,55,45,.25)}
+.coveract{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.swatchrow{display:flex;flex-direction:column;gap:7px;padding-top:2px}
+.swatchrow .lbl{font-size:10.5px;letter-spacing:.1em;color:var(--mute2)}
+.swatches{display:flex;flex-wrap:wrap;gap:6px}
+.sw{width:19px;height:19px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.07);transition:transform .14s,box-shadow .14s}
+.sw:hover{transform:scale(1.1)}
+.sw.on{box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 0 0 2px #fff,0 0 0 3.5px #9CAEA3}
+
+.fields{display:flex;flex-direction:column;gap:16px;min-width:0}
+.bigf{display:flex;flex-direction:column;gap:6px}
+.bigf>span{font-size:10.5px;letter-spacing:.12em;color:var(--mute2)}
+.bigtitle{border:0;border-bottom:1px solid var(--line);padding:2px 0 8px;font-family:var(--serif);font-size:27px;line-height:1.28;font-weight:700;letter-spacing:.005em;outline:0;transition:border-color .16s}
+.bigtitle:focus{border-bottom-color:#B9C9BF}
+.statusrow{display:flex;gap:6px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
+.fld{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fld>span{font-size:10.5px;letter-spacing:.1em;color:var(--mute2)}
+.fld input{height:30px;border:0;border-bottom:1px solid var(--line2);font-size:13.5px;outline:0;transition:border-color .16s}
+.fld input:focus{border-bottom-color:#B9C9BF}
+.fld input[type=date]{font-variant-numeric:tabular-nums}
+.bigf textarea{border:1px solid var(--line2);background:#FCFBF8;border-radius:8px;padding:11px 12px;font-size:13.5px;line-height:1.75;resize:vertical;min-height:104px;outline:0;transition:border-color .16s}
+.bigf textarea:focus{border-color:#C9D6CE}
+.motto{font-family:var(--serif);font-style:italic;font-size:12.5px;color:var(--mute);padding:10px 14px;border-left:2px solid var(--sage2);background:#FBFAF6;border-radius:0 8px 8px 0}
+.dangerrow{display:flex;justify-content:flex-end;padding-top:2px}
+
+/* 목차 */
+.panehead{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.panehead h3{margin:0 0 3px;font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:.01em}
+.panehead .fine{max-width:46ch}
+.chlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.chrow{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line2);transition:background .14s}
+.chrow:hover{background:#FCFBF8}
+.num{font-family:var(--serif);font-size:12.5px;color:var(--mute2);width:26px;flex:0 0 auto;text-align:left;border-radius:5px;padding:2px 0}
+.num:hover{color:var(--sageink)}
+.chtitle{border:0;outline:0;font-size:13.5px;font-family:var(--serif);padding:3px 2px 4px;flex:1 1 auto;min-width:80px;border-bottom:1px dotted var(--line3);background:transparent;transition:border-color .16s}
+.chtitle:focus{border-bottom:1px solid #B9C9BF}
+.chtitle::placeholder{font-family:var(--sans);font-size:12.5px}
+.chnav{flex:0 0 auto;color:var(--mute2);font-size:11px}
+.chpage{display:inline-flex;align-items:center;gap:3px;font-size:11px;color:var(--mute2);flex:0 0 auto}
+.chpage input{width:42px;border:0;border-bottom:1px solid var(--line2);font-size:12px;text-align:right;padding:2px 0;outline:0;font-variant-numeric:tabular-nums}
+.chlink{max-width:158px;height:26px;border:1px solid var(--line2);border-radius:7px;font-size:11px;color:var(--ink2);padding:0 4px;outline:0;background:#FCFBF8;flex:0 0 auto}
+.crow-act{display:flex;gap:1px;flex:0 0 auto;opacity:.5;transition:opacity .14s}
+.chrow:hover .crow-act,.chrow:focus-within .crow-act{opacity:1}
+.crow-act button{width:24px;height:24px;border-radius:6px;color:var(--mute);font-size:11px;display:grid;place-items:center}
+.crow-act button:hover{background:var(--bg2);color:var(--ink2)}
+.blank{padding:26px 4px;font-size:12.5px;color:var(--mute);border:1px dashed var(--line3);border-radius:10px;text-align:center}
+.blank b{color:var(--ink2)}
+
+/* 필사 페이지 */
+.npager{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--card)}
+.npager button{height:28px;padding:0 11px;border-radius:999px;font-size:12px;color:var(--ink2)}
+.npager button:hover:not(:disabled){background:var(--bg2)}
+.npager button:disabled{opacity:.3;cursor:default}
+.npager .pc{font-size:11.5px;color:var(--mute);font-variant-numeric:tabular-nums;padding:0 8px;min-width:54px;text-align:center}
+.pagewrap{position:relative}
+.page{position:relative;max-width:1000px;margin:0 auto;border:1px solid var(--line2);border-radius:10px;background:#FFFDF9;padding:22px 30px 18px;
+  animation:turnIn .42s cubic-bezier(.2,.7,.26,1) both;
+  box-shadow:0 1px 0 #fff inset,0 12px 26px -24px rgba(70,55,35,.5)}
+@keyframes turnIn{from{opacity:0;transform:translateX(var(--from,26px)) rotateY(-3deg)}to{opacity:1;transform:none}}
+.pmeta{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line2);margin-bottom:16px}
+.pmeta .plabel{font-family:var(--serif);font-size:12.5px;color:var(--ink2)}
+.pmeta .pno{font-family:var(--serif);font-size:11px;color:var(--mute2);letter-spacing:.1em}
+.qblock{position:relative;padding:2px 0 4px 16px;border-left:2px solid var(--sage2)}
+.qlabel{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:10.5px;letter-spacing:.12em;color:var(--mute2);margin-bottom:6px}
+.qpage{display:inline-flex;align-items:center;gap:3px;letter-spacing:0;font-size:11px}
+.qpage input{width:44px;border:0;border-bottom:1px solid var(--line2);text-align:right;font-size:12px;outline:0;padding:1px 0;font-variant-numeric:tabular-nums}
+.qtext{width:100%;border:0;outline:0;background:transparent;resize:vertical;font-family:var(--serif);font-size:17.5px;line-height:1.72;padding:0;min-height:96px;color:#33302A}
+.mblock{margin-top:18px}
+.mlabel{font-size:10.5px;letter-spacing:.12em;color:var(--mute2);margin-bottom:6px}
+.mtext{width:100%;border:0;outline:0;background:transparent;resize:vertical;font-size:14px;line-height:28px;padding:0;min-height:168px;color:#3B3833;
+  background-image:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 27px,#EDE8DF 27px 28px);background-position:0 0}
+.pfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line2);flex-wrap:wrap}
+.pfoot select{height:28px;border:1px solid var(--line2);border-radius:7px;font-size:11.5px;padding:0 5px;outline:0;background:#FCFBF8;max-width:230px}
+.pfoot input[type=date]{height:28px;border:1px solid var(--line2);border-radius:7px;font-size:11.5px;padding:0 6px;outline:0;background:#FCFBF8;color:var(--ink2)}
+/* 필사 페이지 — 제목·날짜 + 목차 + 자유 노트 */
+.phead{display:flex;align-items:flex-end;gap:14px;margin-bottom:12px}
+.ptitle{flex:1 1 auto;min-width:0;border:0;border-bottom:1px solid var(--line2);font-family:var(--serif);font-size:17.5px;font-weight:700;letter-spacing:.005em;padding:2px 0 8px;outline:0;background:transparent}
+.ptitle:focus{border-bottom-color:#B9C9BF}
+.pdate{flex:0 0 auto;height:30px;border:1px solid var(--line2);border-radius:8px;font-size:11.5px;color:var(--ink2);background:#FCFBF8;padding:0 7px;outline:0;font-variant-numeric:tabular-nums}
+.pline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid var(--line2);flex-wrap:wrap}
+.pline .lk{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;letter-spacing:.1em;color:var(--mute2)}
+.pline select{height:28px;border:1px solid var(--line2);border-radius:8px;font-size:11.5px;color:var(--ink2);padding:0 5px;background:#FCFBF8;outline:0;max-width:min(62vw,300px)}
+.pline .pno{font-family:var(--serif);font-size:11px;color:var(--mute2);letter-spacing:.14em}
+.ntext{display:block;width:100%;min-height:300px;border:0;outline:0;background:transparent;resize:vertical;
+  font-family:var(--serif);font-size:15.5px;line-height:30px;color:#33302A;
+  background-image:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 29px,#EDE8DF 29px 30px);background-position:0 0}
+.notebar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.ordergrp2{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px 3px 2px 10px;background:var(--card);font-size:11px;color:var(--mute)}
+.ordergrp2 button{height:26px;min-width:26px;padding:0 8px;border-radius:999px;font-size:11.5px;color:var(--ink2)}
+.ordergrp2 button:hover:not(:disabled){background:var(--bg2)}
+.ordergrp2 button:disabled{opacity:.3;cursor:default}
+.ordergrp2 .sep{width:1px;height:14px;background:var(--line2);margin:0 5px}
+
+/* ---------- 모달 · 토스트 ---------- */
+.modal{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal .mask{position:absolute;inset:0;background:rgba(42,38,31,.28);backdrop-filter:blur(2px);animation:fadeIn .16s ease both}
+.modal .sheet{position:relative;width:min(440px,100%);max-height:84vh;overflow:auto;background:var(--card);border-radius:18px;padding:24px 24px 20px;box-shadow:0 30px 60px -30px rgba(40,32,20,.6);animation:sheetIn .22s cubic-bezier(.2,.7,.3,1) both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes sheetIn{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
+.modal h3{margin:0 0 8px;font-family:var(--serif);font-size:17px;font-weight:700}
+.modal p{margin:0 0 18px;font-size:12.5px;color:var(--ink2);line-height:1.7}
+.modal .sheetbtns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.help{display:flex;flex-direction:column;gap:12px}
+.help section{border-top:1px solid var(--line2);padding-top:11px}
+.help section:first-of-type{border-top:0;padding-top:0}
+.help h4{margin:0 0 5px;font-size:12px;letter-spacing:.06em;color:var(--ink2)}
+.help p{margin:0;font-size:12px;color:var(--mute);line-height:1.75}
+.help kbd{font-family:var(--sans);font-size:10.5px;border:1px solid var(--line3);border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:var(--ink2);background:#FCFBF8}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:95;display:flex;align-items:center;gap:12px;max-width:min(520px,92vw);
+  background:#2E2C28;color:#F7F4EE;border-radius:999px;padding:10px 18px;font-size:12.5px;box-shadow:0 16px 34px -16px rgba(0,0,0,.5);animation:toastIn .22s ease both}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+.toast button{color:#E8E2D4;font-size:12px;font-weight:600;border-bottom:1px solid rgba(232,226,212,.4);padding-bottom:1px;white-space:nowrap}
+
+/* ---------- 반응형 ---------- */
+@media (max-width:1080px){
+  .search{width:186px}
+  .coverpane{grid-template-columns:220px minmax(0,1fr);gap:26px}
+}
+@media (max-width:860px){
+  .appbar-in{padding:11px 14px;gap:9px}
+  .brand b{font-size:17px}
+  .search{order:5;width:100%}
+  main{padding:16px 12px 40px}
+  .libcard{padding:16px 14px 10px;border-radius:16px}
+  .bookcard{padding:18px 16px 22px}
+  .coverpane{grid-template-columns:1fr;gap:22px}
+  .covercol{max-width:260px;margin:0 auto;width:100%}
+  .bigtitle{font-size:22px}
+  .grid2{grid-template-columns:1fr 1fr;gap:12px 16px}
+  .chlink{max-width:110px}
+  .shelf-books{padding:0 8px}
+  .footline{font-size:10.5px}
+}
+@media (max-width:560px){
+  .brand span{display:none}
+  .filters{gap:5px;width:100%;order:6}
+  .fpill{height:31px;padding:0 10px;font-size:11.5px}
+  .syncbtn{height:31px;font-size:11px;padding:0 10px}
+  .primary{height:33px;padding:0 13px;font-size:12px}
+  .iconbtn{width:31px;height:31px}
+  .bv-crumb .t{max-width:46vw}
+  .page{padding:16px 14px 14px}
+  .qtext{font-size:16px}
+  .chrow{flex-wrap:wrap;gap:6px 8px}
+  .chtitle{flex:1 1 calc(100% - 40px);min-width:0;order:2}
+  .num{order:1}
+  .chpage{order:3}
+  .chlink{order:4;max-width:none;flex:1 1 120px}
+  .crow-act{order:5;opacity:1}
+  .notebar{gap:8px}
+  .ordergrp2{font-size:10.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .page,#bookScreen,.pane,.menupop,.modal .sheet,.toast{animation:none!important}
+  .spine{transition:none}
+}
+</style>
+</head>
+<body>
+<header class="appbar">
+  <div class="appbar-in">
+    <div class="brand"><b>Room9rock BookNook</b><span>MY READING LIBRARY</span></div>
+    <label class="search">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.6" stroke="currentColor" stroke-width="1.3"/><path d="M10.4 10.4 14 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="제목 · 저자로 찾기" aria-label="제목이나 저자로 찾기" autocomplete="off">
+    </label>
+    <div class="filters" id="filters" role="group" aria-label="상태 필터">
+      <button class="fpill on" data-filter="all">전체 <span class="cnt" data-cnt="all">0</span></button>
+      <button class="fpill" data-filter="reading"><span class="dotx" style="background:var(--reading)"></span>읽는 중 <span class="cnt" data-cnt="reading">0</span></button>
+      <button class="fpill" data-filter="done"><span class="dotx" style="background:var(--done)"></span>완독 <span class="cnt" data-cnt="done">0</span></button>
+      <button class="fpill" data-filter="want"><span class="dotx" style="background:var(--want)"></span>읽고 싶은 <span class="cnt" data-cnt="want">0</span></button>
+    </div>
+    <div class="spacer"></div>
+    <button class="syncbtn" id="syncBtn" type="button" aria-haspopup="menu"></button>
+    <button class="primary" id="addBook" type="button">+ 새 책 추가</button>
+    <button class="iconbtn" id="moreBtn" type="button" aria-label="더 보기" aria-haspopup="menu">⋯</button>
+  </div>
+</header>
+
+<main>
+  <section id="shelfScreen">
+    <div class="libcard">
+      <div class="libhead">
+        <div>
+          <h1>내 서재</h1>
+          <p class="sub" id="libSub">아직 꽂힌 책이 없어요</p>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span><i style="background:var(--reading)"></i>읽는 중</span>
+          <span><i style="background:var(--done)"></i>완독</span>
+          <span><i style="background:var(--want)"></i>읽고 싶은</span>
+        </div>
+      </div>
+      <div id="shelfArea" class="shelfarea"></div>
+    </div>
+    <div class="footline">
+      <span id="shelfHint">책등을 끌어 순서를 바꾸고, 누르면 한 장씩 넘겨 볼 수 있어요.</span>
+      <span class="saved" id="saveText">기기에 저장됨</span>
+    </div>
+  </section>
+
+  <section id="bookScreen" hidden></section>
+</main>
+
+<div id="menupop" class="menupop" role="menu" hidden></div>
+<div id="modal" class="modal" hidden></div>
+<div id="toast" class="toast" hidden></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+
+<!-- Firebase JS SDK(compat) — Google 로그인 · Firestore 동기화. 불러오지 못하면 기기 저장 모드로 계속 동작 -->
+<script defer src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js" crossorigin="anonymous"></script>
+<script defer src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js" crossorigin="anonymous"></script>
+<script defer src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js" crossorigin="anonymous"></script>
+<script>
+/* ============================================================
+   Room9rock BookNook
+   1) 저장소·상태  2) 서재(책장)  3) 책 뷰  4) Firebase/Drive  5) 시작
+   ============================================================ */
+'use strict';
+(function(){
+
+/* ---------- 작은 도구 ---------- */
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var uid=function(p){return (p||'x')+Date.now().toString(36).slice(-5)+Math.random().toString(36).slice(2,6)};
+var pad2=function(n){return String(n).padStart(2,'0')};
+var isoDay=function(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())};
+var nowISO=function(){return new Date().toISOString()};
+var hhmm=function(ts){var d=new Date(ts);return pad2(d.getHours())+':'+pad2(d.getMinutes())};
+var mdhm=function(ts){var d=new Date(ts);return d.getFullYear()+'.'+pad2(d.getMonth()+1)+'.'+pad2(d.getDate())+' '+hhmm(ts)};
+var reduced=function(){return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches};
+var hash=function(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return Math.abs(h)};
+
+/* ---------- 상수 ---------- */
+var K='room9rock.booknook.v1';
+var APP='room9rock-booknook/1';
+var STATUS={
+  reading:{label:'읽는 중',dot:'#C4A265'},
+  done:{label:'완독',dot:'#6E8B7B'},
+  want:{label:'읽고 싶은',dot:'#B08C86'}
+};
+var COLORS=['#E7DCCB','#DED4C3','#ECE6D8','#D7DED2','#CBD6CC','#DFD6D1','#D2D8E0','#E7DAC7','#D9CCB8','#DEE3DA','#EBE0D1','#C9D1CF'];
+
+/* ---------- 상태 ---------- */
+var ui={filter:'all',q:'',openId:null,tab:'cover',noteIdx:0};
+
+function blankState(){return {v:1,books:[],savedAt:'',updatedAt:''}}
+function nBook(b){
+  b=b||{};
+  return {
+    id:b.id||uid('b'),
+    title:b.title||'', author:b.author||'', publisher:b.publisher||'',
+    publishedAt:b.publishedAt||'', category:b.category||'',
+    startedAt:b.startedAt||'', finishedAt:b.finishedAt||'',
+    status:(STATUS[b.status]?b.status:'want'),
+    reason:b.reason||'', color:b.color||COLORS[0], cover:b.cover||'',
+    chapters:(Array.isArray(b.chapters)?b.chapters:[]).map(function(c){
+      return {id:c.id||uid('c'),title:c.title||'',page:c.page==null?'':String(c.page),noteId:c.noteId||''};
+    }),
+    notes:(Array.isArray(b.notes)?b.notes:[]).map(function(n){
+      /* 예전 기록(quote/memo)이 있으면 한 장의 글로 합쳐 둔다 */
+      var body=(n.body!=null)?String(n.body):[n.quote,n.memo].filter(function(x){return !!x}).join('\n\n');
+      return {id:n.id||uid('n'),title:n.title||'',body:body,page:n.page==null?'':String(n.page),date:n.date||'',chapterId:n.chapterId||''};
+    }),
+    createdAt:b.createdAt||nowISO(), updatedAt:b.updatedAt||''
+  };
+}
+function normalize(o){
+  var s=blankState();
+  if(!o||typeof o!=='object') return s;
+  s.savedAt=o.savedAt||''; s.updatedAt=o.updatedAt||'';
+  s.books=(Array.isArray(o.books)?o.books:[]).map(nBook);
+  return s;
+}
+function load(){
+  try{
+    var raw=localStorage.getItem(K);
+    if(raw){ var o=JSON.parse(raw); if(o&&typeof o==='object') return normalize(o); }
+  }catch(e){}
+  return blankState();
+}
+var S=load();
+
+/* ---------- 저장 ---------- */
+var saveTimer=null;
+function queueSave(){
+  setSaveState('saving');
+  if(saveTimer) clearTimeout(saveTimer);
+  saveTimer=setTimeout(saveNow,320);
+}
+function saveNow(){
+  if(saveTimer){clearTimeout(saveTimer);saveTimer=null}
+  S.savedAt=nowISO();
+  try{
+    localStorage.setItem(K,JSON.stringify(S));
+    setSaveState('saved');
+  }catch(e){
+    setSaveState('error');
+    toast('기기 저장 공간이 부족해요. JSON으로 내보내 두세요.');
+  }
+  cloudLocalChanged();
+  driveOnLocalChange();
+}
+function touch(){
+  S.updatedAt=nowISO();
+  queueSave();
+}
+function setSaveState(st){
+  var el=$('#saveText'); if(!el) return;
+  if(st==='saving') el.textContent='저장 중…';
+  else if(st==='error') el.textContent='기기 저장 실패 — JSON 내보내기를 권해요';
+  else el.textContent='기기에 저장됨'+(S.savedAt?' · '+hhmm(S.savedAt):'');
+}
+function curBook(){ for(var i=0;i<S.books.length;i++){ if(S.books[i].id===ui.openId) return S.books[i]; } return null; }
+
+/* ---------- 토스트 ---------- */
+var toastTimer=null;
+function toast(msg,actionLabel,action){
+  var el=$('#toast'); if(!el) return;
+  el.innerHTML='<span>'+esc(msg)+'</span>';
+  if(actionLabel){
+    var b=document.createElement('button'); b.type='button'; b.textContent=actionLabel;
+    b.addEventListener('click',function(){ hideToast(); if(action) action(); });
+    el.appendChild(b);
+  }
+  el.hidden=false;
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer=setTimeout(hideToast, actionLabel?6500:2600);
+}
+function hideToast(){
+  var el=$('#toast'); if(!el) return;
+  el.hidden=true; el.innerHTML='';
+  if(toastTimer){clearTimeout(toastTimer);toastTimer=null}
+}
+
+/* ---------- 필터 / 개수 ---------- */
+function counts(){
+  var c={all:S.books.length,reading:0,done:0,want:0};
+  S.books.forEach(function(b){ if(c[b.status]!=null) c[b.status]++; });
+  return c;
+}
+function filtered(){
+  var q=ui.q.trim().toLowerCase();
+  return S.books.filter(function(b){
+    if(ui.filter!=='all' && b.status!==ui.filter) return false;
+    if(!q) return true;
+    return ((b.title||'')+' '+(b.author||'')+' '+(b.publisher||'')).toLowerCase().indexOf(q)>=0;
+  });
+}
+function renderCounts(){
+  var c=counts();
+  $$('[data-cnt]').forEach(function(el){ el.textContent=c[el.getAttribute('data-cnt')]||0; });
+  $$('#filters .fpill').forEach(function(el){ el.classList.toggle('on', el.getAttribute('data-filter')===ui.filter); });
+  var sub=$('#libSub');
+  if(sub){
+    if(!S.books.length) sub.textContent='아직 꽂힌 책이 없어요';
+    else sub.textContent=S.books.length+'권 · 읽는 중 '+c.reading+'권 · 완독 '+c.done+'권';
+  }
+}
+
+/* ---------- 서재(책장) ---------- */
+function spineHTML(b,wide){
+  var seed=hash(b.id);
+  var w=wide?(88+(seed%25)):(34+(seed%10));
+  var h=wide?(158+(seed%46)):(116+(seed%26));
+  var fs=wide?12.5:10.5;
+  var st=STATUS[b.status]||STATUS.want;
+  var title=b.title||'제목 없는 책';
+  return '<button type="button" class="spine" data-id="'+b.id+'" title="'+esc(title)+(b.author?' · '+esc(b.author):'')+'"'
+    +' aria-label="'+esc(title)+', '+st.label+'"'
+    +' style="--w:'+w+'px;--h:'+h+'px;--fs:'+fs+'px;--c:'+b.color+'">'
+    +(b.status==='reading'?'<span class="spine-ribbon" aria-hidden="true"></span>':'')
+    +'<span class="spine-t">'+esc(title)+'</span>'
+    +'<span class="spine-dot" style="background:'+st.dot+'" aria-hidden="true"></span>'
+    +'</button>';
+}
+function emptyCard(kind){
+  if(kind==='filter'){
+    return '<div class="emptystate"><h2>조건에 맞는 책이 없어요</h2><p>다른 상태를 골라 보거나 검색어를 지워 보세요.</p>'
+      +'<div class="row"><button class="pillbtn" data-act="clear-filter">전체 보기</button></div></div>';
+  }
+  return '<div class="emptystate"><h2>서재가 비어 있어요</h2>'
+    +'<p>읽고 있는 책, 읽고 싶은 책을<br>한 권씩 꽂아 보세요.</p>'
+    +'<div class="row"><button class="pillbtn primary" data-act="add-book">+ 첫 책 꽂기</button></div></div>';
+}
+function renderShelf(){
+  var area=$('#shelfArea'); if(!area) return;
+  var w=area.clientWidth||1000;
+  var wide=window.innerWidth>=900;
+  var gap=wide?9:6;
+  var avg=(wide?113:44)+gap;
+  var cap=Math.max(3, Math.floor((w-24+gap)/avg));
+  var sh=wide?206:144;
+  var list=filtered();
+  var rows=Math.max(3, Math.ceil(list.length/cap));
+  var html='';
+  for(var r=0;r<rows;r++){
+    var slice=list.slice(r*cap,(r+1)*cap);
+    var inner=slice.map(function(b){return spineHTML(b,wide)}).join('');
+    html+='<div class="shelf"><div class="shelf-back"></div>'
+      +'<div class="shelf-books" style="--gap:'+gap+'px;--sh:'+sh+'px">'+inner+'</div>'
+      +'<div class="shelf-board"></div></div>';
+  }
+  if(!list.length) html+=emptyCard(S.books.length?'filter':'empty');
+  area.innerHTML=html;
+  renderCounts();
+  var hint=$('#shelfHint');
+  if(hint){
+    hint.textContent = dragLocked()
+      ? '순서를 바꾸려면 전체 보기에서 검색어를 지워 주세요.'
+      : '책등을 끌어 순서를 바꾸고, 누르면 한 장씩 넘겨 볼 수 있어요.';
+  }
+}
+
+/* ---------- 책등 드래그로 순서 바꾸기 ---------- */
+var drag=null, lastDragEnd=0;
+function dragLocked(){ return ui.filter!=='all' || !!ui.q.trim(); }
+function spineDown(e){
+  if(e.pointerType==='mouse' && e.button!==0) return;
+  var sp=e.target.closest('.spine'); if(!sp) return;
+  if(dragLocked()) return;
+  drag={id:sp.dataset.id,el:sp,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,pid:e.pointerId,live:false,ghost:null,offX:0,offY:0};
+  window.addEventListener('pointermove',spineMove,{passive:false});
+  window.addEventListener('pointerup',spineUp);
+  window.addEventListener('pointercancel',spineUp);
+}
+function startLive(){
+  if(!drag||drag.live) return;
+  drag.live=true;
+  var r=drag.el.getBoundingClientRect();
+  drag.offX=drag.x0-r.left; drag.offY=drag.y0-r.top;
+  var cs=getComputedStyle(drag.el);
+  var g=drag.el.cloneNode(true);
+  g.className='drag-ghost';
+  g.removeAttribute('data-id');
+  g.style.left=r.left+'px'; g.style.top=r.top+'px';
+  g.style.setProperty('--w',r.width+'px');
+  g.style.setProperty('--h',r.height+'px');
+  g.style.setProperty('--c',cs.getPropertyValue('--c').trim()||cs.backgroundColor);
+  g.style.setProperty('--fs',cs.getPropertyValue('--fs').trim());
+  document.body.appendChild(g);
+  drag.ghost=g;
+  drag.el.classList.add('lifted');
+  document.body.classList.add('is-dragging');
+}
+function dropIndex(){
+  var all=$$('.spine',$('#shelfArea')).filter(function(el){return el!==drag.el});
+  var idx=all.length;
+  for(var i=0;i<all.length;i++){
+    var r=all[i].getBoundingClientRect();
+    if(drag.x < r.left+r.width/2){ idx=i; break; }
+  }
+  return {idx:idx,others:all};
+}
+function spineMove(e){
+  if(!drag||e.pointerId!==drag.pid) return;
+  drag.x=e.clientX; drag.y=e.clientY;
+  var dx=drag.x-drag.x0, dy=drag.y-drag.y0;
+  if(!drag.live){
+    if(Math.abs(dx)<9) return;
+    if(Math.abs(dx)<=Math.abs(dy)+5) return;   /* 세로로 움직이면 스크롤에 맡긴다 */
+    startLive();
+  }
+  e.preventDefault();
+  drag.ghost.style.left=(drag.x-drag.offX)+'px';
+  drag.ghost.style.top=(drag.y-drag.offY)+'px';
+  var d=dropIndex();
+  d.others.forEach(function(el){el.classList.remove('drop-l','drop-r')});
+  if(!d.others.length) return;
+  if(d.idx<d.others.length) d.others[d.idx].classList.add('drop-l');
+  else d.others[d.others.length-1].classList.add('drop-r');
+}
+function spineUp(){
+  window.removeEventListener('pointermove',spineMove);
+  window.removeEventListener('pointerup',spineUp);
+  window.removeEventListener('pointercancel',spineUp);
+  if(!drag) return;
+  var d=drag;
+  if(d.live){
+    var to=dropIndex().idx;
+    if(d.ghost) d.ghost.remove();
+    d.el.classList.remove('lifted');
+    document.body.classList.remove('is-dragging');
+    commitMove(d.id,to);
+    lastDragEnd=Date.now();
+  }
+  drag=null;
+}
+function commitMove(id,to){
+  var from=-1;
+  for(var i=0;i<S.books.length;i++){ if(S.books[i].id===id){from=i;break} }
+  if(from<0) return;
+  if(to!==from){
+    var b=S.books.splice(from,1)[0];
+    S.books.splice(Math.max(0,Math.min(S.books.length,to)),0,b);
+    touch();
+    toast('순서를 옮겼어요 · '+(Math.max(0,Math.min(S.books.length-1,to))+1)+'번째');
+  }
+  renderShelf();
+}
+
+/* ---------- 책 추가 / 열기 ---------- */
+function addBook(status){
+  var b=nBook({status:status||'want',color:COLORS[Math.floor(Math.random()*COLORS.length)]});
+  S.books.push(b);
+  touch();
+  renderShelf();
+  openBook(b.id,{focusTitle:true});
+  return b;
+}
+function openBook(id,opt){
+  opt=opt||{};
+  ui.openId=id; ui.tab='cover'; ui.noteIdx=0;
+  $('#shelfScreen').hidden=true;
+  var bs=$('#bookScreen');
+  bs.hidden=false;
+  renderBook();
+  if(opt.focusTitle){
+    setTimeout(function(){
+      var t=$('.bigtitle');
+      if(t){ t.focus(); t.setSelectionRange(t.value.length,t.value.length); }
+    },60);
+  }
+  window.scrollTo({top:0,behavior:reduced()?'auto':'smooth'});
+}
+function pullAndOpen(id,sp){
+  if(reduced()){ openBook(id); return; }
+  sp.classList.add('pulling');
+  setTimeout(function(){ sp.classList.remove('pulling'); openBook(id); },170);
+}
+function backToShelf(){
+  ui.openId=null;
+  $('#bookScreen').hidden=true;
+  $('#shelfScreen').hidden=false;
+  renderShelf();
+  setSaveState(saveTimer?'saving':'saved');
+  window.scrollTo({top:0,behavior:reduced()?'auto':'smooth'});
+}
+
+/* ============================================================
+   3) 책 뷰 — 표지 / 목차 / 내용
+   ============================================================ */
+var lastDir=0;
+
+function bookIndex(id){
+  for(var i=0;i<S.books.length;i++){ if(S.books[i].id===id) return i; }
+  return -1;
+}
+function dateVal(v){ return /^\d{4}-\d{2}-\d{2}$/.test(String(v||''))?v:''; }
+
+function renderBook(){
+  var b=curBook();
+  if(!b){ backToShelf(); return; }
+  var st=STATUS[b.status]||STATUS.want;
+  var idx=bookIndex(b.id);
+  var bs=$('#bookScreen');
+  bs.innerHTML=
+    '<div class="bv-top">'
+      +'<button type="button" class="pillbtn" id="backBtn">‹ 서재로</button>'
+      +'<div class="bv-crumb"><span class="dotx" style="background:'+st.dot+'"></span><span>'+st.label+'</span>'
+        +'<span class="sep">·</span><span class="t" id="crumbTitle">'+esc(b.title||'제목 없는 책')+'</span>'
+        +(b.author?'<span class="sep">·</span><span>'+esc(b.author)+'</span>':'')+'</div>'
+      +'<div class="bv-right"><span class="bv-meta">필사 '+b.notes.length+'장</span>'
+        +'<div class="ordgrp" role="group" aria-label="서재 순서"><span>서재 순서</span>'
+          +'<button type="button" data-ord="-1" aria-label="서재에서 앞으로"'+(idx<=0?' disabled':'')+'>←</button>'
+          +'<button type="button" data-ord="1" aria-label="서재에서 뒤로"'+(idx>=S.books.length-1?' disabled':'')+'>→</button>'
+        +'</div></div>'
+    +'</div>'
+    +'<div class="bookcard">'+tabsHTML(b)+'<div id="paneWrap">'+paneHTML(b)+'</div></div>';
+}
+
+function tabsHTML(b){
+  var list=[['cover','표지',''],['toc','목차',b.chapters.length],['notes','내용',b.notes.length]];
+  return '<div class="tabs" role="tablist">'+list.map(function(x){
+    return '<button type="button" class="tab'+(ui.tab===x[0]?' on':'')+'" role="tab" aria-selected="'+(ui.tab===x[0]?'true':'false')+'" data-tab="'+x[0]+'">'
+      +x[1]+(x[2]!==''?'<span class="n">'+x[2]+'</span>':'')+'</button>';
+  }).join('')+'</div>';
+}
+function paneHTML(b){
+  if(ui.tab==='toc') return tocPane(b);
+  if(ui.tab==='notes') return notePane(b);
+  return coverPane(b);
+}
+
+/* ---------- 표지 ---------- */
+function fld(label,key,ph,type,val){
+  var b=curBook()||{};
+  var v=(val!=null&&val!=='')?val:(b[key]==null?'':b[key]);
+  if((type||'text')==='date') v=dateVal(v);
+  return '<label class="fld"><span>'+label+'</span><input data-f="'+key+'" type="'+(type||'text')+'" value="'+esc(v)+'" placeholder="'+esc(ph||'')+'"></label>';
+}
+function coverPane(b){
+  var cover = b.cover
+    ? '<img src="'+esc(b.cover)+'" alt="'+esc(b.title||'표지')+'">'
+    : '<div class="matte" style="background:'+b.color+'">'
+        +'<div class="mt" id="matteTitle">'+esc(b.title||'제목 없는 책')+'</div>'
+        +'<div class="mrule"></div>'
+        +'<div class="ma" id="matteAuthor">'+esc(b.author||'')+'</div>'
+      +'</div>';
+  return '<div class="pane coverpane">'
+    +'<div class="covercol">'
+      +'<div class="coverbox">'+cover+'</div>'
+      +'<div class="coveract">'
+        +'<button type="button" class="pillbtn" id="coverPick">'+(b.cover?'표지 사진 바꾸기':'표지 사진 추가')+'</button>'
+        +(b.cover?'<button type="button" class="linkbtn" id="coverClear">지우기</button>':'')
+      +'</div>'
+      +'<input type="file" id="coverFile" accept="image/*" hidden>'
+      +'<p class="fine">표지 사진은 알맞은 크기로 줄여 기기에 저장해요.</p>'
+      +'<div class="swatchrow"><span class="lbl">책등 색</span><div class="swatches">'
+        +COLORS.map(function(c){
+          return '<button type="button" class="sw'+(c===b.color?' on':'')+'" data-color="'+c+'" style="--c:'+c+'" aria-label="책등 색 '+c+'" aria-pressed="'+(c===b.color?'true':'false')+'"></button>';
+        }).join('')
+      +'</div></div>'
+    +'</div>'
+    +'<div class="fields">'
+      +'<label class="bigf"><span>책 제목</span><input class="bigtitle" data-f="title" value="'+esc(b.title)+'" placeholder="책 제목을 입력하세요" aria-label="책 제목"></label>'
+      +'<div class="statusrow" role="group" aria-label="읽기 상태">'
+        +['reading','done','want'].map(function(k){
+          return '<button type="button" class="fpill'+(b.status===k?' on':'')+'" data-status="'+k+'" aria-pressed="'+(b.status===k?'true':'false')+'">'
+            +'<span class="dotx" style="background:'+STATUS[k].dot+'"></span>'+STATUS[k].label+'</button>';
+        }).join('')
+      +'</div>'
+      +'<div class="grid2">'
+        +fld('저자','author','저자 이름')
+        +fld('출판사','publisher','출판사')
+        +fld('출간일','publishedAt','예: 2022.03.14')
+        +fld('분야','category','예: 에세이, 소설')
+        +fld('읽기 시작한 날','startedAt','','date',dateVal(b.startedAt))
+        +fld('완독한 날','finishedAt','','date',dateVal(b.finishedAt))
+      +'</div>'
+      +'<label class="bigf"><span>이 책을 읽기 시작한 이유 / 읽기 전 생각</span>'
+        +'<textarea data-f="reason" rows="5" placeholder="이 책을 고른 이유나 읽기 전 생각을 적어 보세요.">'+esc(b.reason)+'</textarea></label>'
+      +'<div class="motto">&ldquo;책 한 권에서 발견한 생각들을 나만의 언어로 기록하기.&rdquo;</div>'
+      +'<div class="dangerrow"><button type="button" class="linkbtn danger" id="delBook">이 책 서재에서 빼기</button></div>'
+    +'</div>'
+  +'</div>';
+}
+
+/* ---------- 목차 ---------- */
+function tocPane(b){
+  var rows=b.chapters.map(function(c,i){
+    var opts='<option value="">필사 연결 안 함</option>'+b.notes.map(function(n,ni){
+      return '<option value="'+n.id+'"'+(c.noteId===n.id?' selected':'')+'>'+esc(noteLabel(n,ni))+'</option>';
+    }).join('');
+    return '<li class="chrow" data-cid="'+c.id+'">'
+      +'<button type="button" class="num" data-cjump="'+c.id+'" title="이 장의 필사로 넘어가기">'+pad2(i+1)+'</button>'
+      +'<input class="chtitle" data-cf="title" data-cid="'+c.id+'" value="'+esc(c.title)+'" placeholder="장 제목" aria-label="'+(i+1)+'번째 장 제목">'
+      +'<span class="chpage">p.<input data-cf="page" data-cid="'+c.id+'" value="'+esc(c.page)+'" inputmode="numeric" placeholder="—" aria-label="'+(i+1)+'번째 장 쪽수"></span>'
+      +'<select class="chlink" data-cf="noteId" data-cid="'+c.id+'" aria-label="'+(i+1)+'번째 장 필사 연결">'+opts+'</select>'
+      +'<span class="crow-act">'
+        +'<button type="button" data-cmove="-1" data-cid="'+c.id+'" title="위로" aria-label="위로"'+(i===0?' disabled':'')+'>↑</button>'
+        +'<button type="button" data-cmove="1" data-cid="'+c.id+'" title="아래로" aria-label="아래로"'+(i===b.chapters.length-1?' disabled':'')+'>↓</button>'
+        +'<button type="button" data-cdel="'+c.id+'" title="장 지우기" aria-label="장 지우기">✕</button>'
+      +'</span>'
+    +'</li>';
+  }).join('');
+  return '<div class="pane">'
+    +'<div class="panehead"><div><h3>목차</h3><p class="fine">장 번호를 누르면 그 장의 필사 페이지로 넘어가요. 장과 필사 페이지는 서로 연결할 수 있어요.</p></div>'
+      +'<button type="button" class="pillbtn" id="addCh">+ 장 추가</button></div>'
+    +(b.chapters.length?'<ol class="chlist">'+rows+'</ol>':'<div class="blank">아직 목차가 없어요. <b>+ 장 추가</b>로 첫 장을 적어 보세요.</div>')
+  +'</div>';
+}
+
+/* ---------- 필사 노트 ---------- */
+function chapterOptions(b,n){
+  return '<option value=""'+(n.chapterId?'':' selected')+'>목차에서 고르기</option>'+b.chapters.map(function(c){
+    return '<option value="'+c.id+'"'+(n.chapterId===c.id?' selected':'')+'>'+esc(c.title||'(제목 없는 장)')+'</option>';
+  }).join('');
+}
+function noteLabel(n,i){
+  var t=n.title||String(n.body||'').replace(/\s+/g,' ').slice(0,18);
+  return (i+1)+'장'+(t?' · '+t:'');
+}
+function pageHTML(b,n,idx,from){
+  return '<div class="page" id="notePage" data-nid="'+n.id+'"'+(from?' style="--from:'+(from>0?'34px':'-34px')+'"':'')+'>'
+    +'<div class="phead">'
+      +'<input class="ptitle" data-nf="title" value="'+esc(n.title)+'" placeholder="제목을 붙여 보세요" aria-label="이 페이지 제목">'
+      +'<input class="pdate" type="date" data-nf="date" value="'+dateVal(n.date)+'" aria-label="날짜">'
+    +'</div>'
+    +'<div class="pline">'
+      +'<label class="lk">목차 <select data-nf="chapterId" aria-label="이 페이지의 목차">'+chapterOptions(b,n)+'</select></label>'
+      +'<span class="pno">'+pad2(idx+1)+'</span>'
+    +'</div>'
+    +'<textarea class="ntext" data-nf="body" rows="14" aria-label="필사와 메모" placeholder="필사하고 싶은 문장과 그때의 생각을 자유롭게 적어 보세요.">'+esc(n.body)+'</textarea>'
+  +'</div>';
+}
+function notePane(b){
+  if(!b.notes.length){
+    return '<div class="pane">'
+      +'<div class="panehead"><div><h3>내용</h3><p class="fine">한 장씩 넘기며 필사와 메모를 자유롭게 적어요.</p></div></div>'
+      +'<div class="blank">아직 필사한 장이 없어요. <b>+ 페이지 추가</b>로 첫 장을 펼쳐 보세요.</div>'
+      +'<div class="notebar"><button type="button" class="pillbtn primary" id="addNote">+ 페이지 추가</button></div>'
+    +'</div>';
+  }
+  ui.noteIdx=Math.max(0,Math.min(b.notes.length-1,ui.noteIdx));
+  var n=b.notes[ui.noteIdx];
+  return '<div class="pane">'
+    +'<div class="panehead">'
+      +'<div><h3>내용</h3><p class="fine">한 장씩 넘기며 필사와 메모를 자유롭게 적어요.</p></div>'
+      +'<div class="npager">'
+        +'<button type="button" id="npPrev"'+(ui.noteIdx<=0?' disabled':'')+'>‹ 이전</button>'
+        +'<span class="pc" id="pCount">'+(ui.noteIdx+1)+' / '+b.notes.length+'</span>'
+        +'<button type="button" id="npNext"'+(ui.noteIdx>=b.notes.length-1?' disabled':'')+'>다음 ›</button>'
+      +'</div>'
+    +'</div>'
+    +'<div class="pagewrap" id="pageWrap">'+pageHTML(b,n,ui.noteIdx,lastDir)+'</div>'
+    +'<div class="notebar">'
+      +'<button type="button" class="pillbtn" id="addNote">+ 페이지 추가</button>'
+      +'<div class="ordergrp2" role="group" aria-label="이 장 순서"><span>이 장 순서</span>'
+        +'<button type="button" data-nmove="-1" aria-label="이 페이지를 앞으로"'+(ui.noteIdx<=0?' disabled':'')+'>←</button>'
+        +'<button type="button" data-nmove="1" aria-label="이 페이지를 뒤로"'+(ui.noteIdx>=b.notes.length-1?' disabled':'')+'>→</button>'
+        +'<i class="sep"></i>'
+        +'<button type="button" id="delNote">페이지 삭제</button>'
+      +'</div>'
+    +'</div>'
+  +'</div>';
+}
+function renderNoteArea(dir){
+  var b=curBook(); if(!b) return;
+  var wrap=$('#pageWrap'); if(!wrap) return;
+  var n=b.notes[ui.noteIdx];
+  wrap.innerHTML=n?pageHTML(b,n,ui.noteIdx,dir):'';
+  var pc=$('#pCount'); if(pc) pc.textContent=(ui.noteIdx+1)+' / '+b.notes.length;
+  var pr=$('#npPrev'), nx=$('#npNext');
+  if(pr) pr.disabled=ui.noteIdx<=0;
+  if(nx) nx.disabled=ui.noteIdx>=b.notes.length-1;
+  $$('[data-nmove]').forEach(function(el){
+    el.disabled = (Number(el.getAttribute('data-nmove'))<0) ? ui.noteIdx<=0 : ui.noteIdx>=b.notes.length-1;
+  });
+}
+function noteGo(d){
+  var b=curBook(); if(!b||!b.notes.length) return;
+  var n=Math.max(0,Math.min(b.notes.length-1,ui.noteIdx+d));
+  if(n===ui.noteIdx) return;
+  ui.noteIdx=n;
+  renderNoteArea(d>0?1:-1);
+}
+
+/* ---------- 표지 사진 (캔버스로 리사이즈) ---------- */
+function onCoverFile(file){
+  if(!file) return;
+  if(!/^image\//.test(file.type||'')){ toast('이미지 파일만 올릴 수 있어요.'); return; }
+  var url=URL.createObjectURL(file);
+  var img=new Image();
+  img.onload=function(){
+    var data=shrink(img);
+    URL.revokeObjectURL(url);
+    if(!data){ toast('이미지를 읽지 못했어요. 다른 사진으로 해 보세요.'); return; }
+    var b=curBook(); if(!b) return;
+    b.cover=data; touch(); renderBook();
+    toast('표지 사진을 넣었어요.');
+  };
+  img.onerror=function(){ URL.revokeObjectURL(url); toast('이미지를 읽지 못했어요. 다른 사진으로 해 보세요.'); };
+  img.src=url;
+}
+function shrink(img){
+  var max=1000, quality=0.82, data='';
+  var w0=img.naturalWidth||img.width, h0=img.naturalHeight||img.height;
+  if(!w0||!h0) return '';
+  for(var attempt=0;attempt<4;attempt++){
+    var scale=Math.min(1,max/Math.max(w0,h0));
+    var w=Math.max(1,Math.round(w0*scale)), h=Math.max(1,Math.round(h0*scale));
+    var cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+    var ctx=cv.getContext('2d');
+    ctx.fillStyle='#FFFFFF'; ctx.fillRect(0,0,w,h);
+    ctx.drawImage(img,0,0,w,h);
+    try{ data=cv.toDataURL('image/jpeg',quality); }catch(e){ return ''; }
+    if(data.length<=700000) break;
+    max=Math.round(max*0.78); quality=Math.max(0.55,quality-0.08);
+  }
+  return data;
+}
+
+/* ---------- 책 안 액션 ---------- */
+function setStatus(b,k){
+  if(!b||!STATUS[k]||b.status===k) return;
+  b.status=k; touch(); renderBook();
+  toast('‘'+STATUS[k].label+'’으로 바꿨어요.');
+}
+function moveBookBy(d){
+  var b=curBook(); if(!b) return;
+  var i=bookIndex(b.id), j=i+d;
+  if(i<0||j<0||j>=S.books.length) return;
+  S.books.splice(j,0,S.books.splice(i,1)[0]);
+  touch(); renderBook();
+  toast('서재에서 '+(j+1)+'번째로 옮겼어요.');
+}
+function addChapter(){
+  var b=curBook(); if(!b) return;
+  b.chapters.push({id:uid('c'),title:'',page:'',noteId:''});
+  touch(); ui.tab='toc'; renderBook();
+  setTimeout(function(){ var els=$$('.chtitle'); if(els.length) els[els.length-1].focus(); },40);
+}
+function moveChapter(cid,d){
+  var b=curBook(); if(!b) return;
+  var i=-1; b.chapters.forEach(function(c,ix){ if(c.id===cid) i=ix; });
+  var j=i+d; if(i<0||j<0||j>=b.chapters.length) return;
+  b.chapters.splice(j,0,b.chapters.splice(i,1)[0]);
+  touch(); renderBook();
+}
+function delChapter(cid){
+  var b=curBook(); if(!b) return;
+  var i=-1; b.chapters.forEach(function(c,ix){ if(c.id===cid) i=ix; });
+  if(i<0) return;
+  var ch=b.chapters[i];
+  var go=function(){
+    b.chapters.splice(i,1);
+    b.notes.forEach(function(n){ if(n.chapterId===cid) n.chapterId=''; });
+    touch(); renderBook(); toast('장을 지웠어요.');
+  };
+  if(!ch.title && ch.page===''){ go(); return; }
+  ask('이 장을 지울까요?', '‘'+(ch.title||'제목 없는 장')+'’을(를) 목차에서 지워요. 연결된 필사 페이지는 그대로 남아요.', '지우기', true).then(function(ok){ if(ok) go(); });
+}
+function goChapter(cid){
+  var b=curBook(); if(!b) return;
+  var ch=null; b.chapters.forEach(function(c){ if(c.id===cid) ch=c; });
+  if(!ch) return;
+  var target=-1;
+  if(ch.noteId){ b.notes.forEach(function(n,ix){ if(n.id===ch.noteId) target=ix; }); }
+  if(target<0){ toast('연결된 필사 페이지가 아직 없어요. 오른쪽에서 장을 연결할 수 있어요.'); return; }
+  ui.tab='notes'; ui.noteIdx=target; lastDir=1; renderBook();
+}
+function addNote(){
+  var b=curBook(); if(!b) return;
+  b.notes.push({id:uid('n'),title:'',body:'',page:'',date:isoDay(new Date()),chapterId:''});
+  ui.noteIdx=b.notes.length-1; lastDir=1; touch();
+  ui.tab='notes'; renderBook();
+  setTimeout(function(){ var q=$('.qtext'); if(q) q.focus(); },60);
+}
+function delNote(){
+  var b=curBook(); if(!b||!b.notes.length) return;
+  var n=b.notes[ui.noteIdx];
+  ask('이 필사 페이지를 지울까요?', '지금 보고 있는 '+(ui.noteIdx+1)+'번째 페이지를 지워요. 되돌릴 수 없어요.', '지우기', true).then(function(ok){
+    if(!ok) return;
+    b.notes.splice(ui.noteIdx,1);
+    b.chapters.forEach(function(c){ if(c.noteId===n.id) c.noteId=''; });
+    ui.noteIdx=Math.max(0,Math.min(b.notes.length-1,ui.noteIdx));
+    touch(); renderBook(); toast('페이지를 지웠어요.');
+  });
+}
+function moveNote(d){
+  var b=curBook(); if(!b) return;
+  var i=ui.noteIdx, j=i+d;
+  if(j<0||j>=b.notes.length) return;
+  b.notes.splice(j,0,b.notes.splice(i,1)[0]);
+  ui.noteIdx=j; lastDir=d; touch(); renderBook();
+}
+function delBook(){
+  var b=curBook(); if(!b) return;
+  ask('이 책을 서재에서 뺄까요?', '‘'+(b.title||'제목 없는 책')+'’과 필사 '+b.notes.length+'장이 함께 지워져요. 되돌릴 수 없어요.', '서재에서 빼기', true).then(function(ok){
+    if(!ok) return;
+    S.books=S.books.filter(function(x){ return x.id!==b.id; });
+    touch(); backToShelf(); toast('서재에서 뺐어요.');
+  });
+}
+
+/* ---------- 입력 처리 ---------- */
+function noteOf(el){
+  var pg=el.closest?el.closest('.page'):null;
+  if(!pg) return null;
+  var b=curBook(); if(!b) return null;
+  var id=pg.getAttribute('data-nid');
+  for(var i=0;i<b.notes.length;i++){ if(b.notes[i].id===id) return b.notes[i]; }
+  return null;
+}
+function onInput(e){
+  var el=e.target, b=curBook(); if(!b) return;
+  if(el.hasAttribute('data-f')){
+    var f=el.getAttribute('data-f');
+    b[f]=el.value; touch();
+    if(f==='title') syncTitle(b);
+    if(f==='author'){ var ma=document.getElementById('matteAuthor'); if(ma) ma.textContent=b.author; }
+    return;
+  }
+  if(el.hasAttribute('data-cf')){
+    var cid=el.getAttribute('data-cid'), cf=el.getAttribute('data-cf');
+    for(var i=0;i<b.chapters.length;i++){
+      if(b.chapters[i].id===cid){ b.chapters[i][cf]=el.value; break; }
+    }
+    touch(); return;
+  }
+  if(el.hasAttribute('data-nf')){
+    var n=noteOf(el); if(!n) return;
+    n[el.getAttribute('data-nf')]=el.value; touch(); return;
+  }
+}
+function syncTitle(b){
+  var ct=$('#crumbTitle'); if(ct) ct.textContent=b.title||'제목 없는 책';
+  var mt=$('#matteTitle'); if(mt) mt.textContent=b.title||'제목 없는 책';
+  var t=$('.bv-crumb .t'); if(t) t.setAttribute('title',b.title||'');
+}
+function onChange(e){
+  var el=e.target, b=curBook();
+  if(el.id==='coverFile'){
+    if(el.files&&el.files[0]) onCoverFile(el.files[0]);
+    el.value='';
+    return;
+  }
+  if(el.id==='importFile'){
+    var file=el.files&&el.files[0];
+    el.value='';
+    if(!file) return;
+    var rd=new FileReader();
+    rd.onload=function(){ importJSON(String(rd.result||'')); };
+    rd.onerror=function(){ toast('파일을 읽지 못했어요.'); };
+    rd.readAsText(file);
+    return;
+  }
+  if(!b) return;
+  if(el.tagName==='SELECT' && el.getAttribute('data-cf')==='noteId'){
+    var cid=el.getAttribute('data-cid'), ch=null;
+    b.chapters.forEach(function(c){ if(c.id===cid) ch=c; });
+    if(!ch) return;
+    ch.noteId=el.value||'';
+    if(el.value){
+      b.notes.forEach(function(n){ if(n.id===el.value) n.chapterId=ch.id; });
+    }
+    touch();
+    if(el.value) toast('장과 필사 페이지를 연결했어요. 장 번호를 누르면 바로 넘어가요.');
+    return;
+  }
+  if(el.tagName==='SELECT' && el.getAttribute('data-nf')==='chapterId'){
+    var n=noteOf(el); if(!n) return;
+    n.chapterId=el.value||'';
+    if(el.value){
+      b.chapters.forEach(function(c){
+        if(c.id===el.value && !c.noteId) c.noteId=n.id;
+      });
+    }
+    touch(); renderBook(); return;
+  }
+  if(el.type==='date' && el.getAttribute('data-nf')){
+    var nn=noteOf(el); if(nn) nn.date=el.value; touch(); return;
+  }
+}
+
+/* ============================================================
+   4) 저장·동기화 — Firebase 로그인 / Firestore / Google Drive
+   ============================================================ */
+var FB_CONFIG={
+  apiKey:"AIzaSyCkQ0DBbl1q-YTr5GSH0SG_FbJgRW0Nn6g",
+  authDomain:"room9rock-planner.firebaseapp.com",
+  projectId:"room9rock-planner",
+  storageBucket:"room9rock-planner.firebasestorage.app",
+  messagingSenderId:"634990322785",
+  appId:"1:634990322785:web:c953af4a2417c9390a3620"
+};
+var cloud={user:null,auth:null,db:null,ref:null,unsub:null,applying:false,timer:null,mode:"local",booted:false,clientId:"bn"+Math.random().toString(36).slice(2,10),quiet:false};
+
+function syncLine(){
+  if(!cloud.user) return "이 브라우저에만 저장하고 있어요.";
+  var parts=[];
+  parts.push(cloud.mode==="synced"?"클라우드 동기화됨":cloud.mode==="denied"?"Firestore 권한 없음":cloud.mode==="offline"?"오프라인":cloud.mode==="connecting"?"연결 중…":"기기 저장");
+  if(drive.state==="ok") parts.push("Drive 백업 "+hhmm(drive.lastAt));
+  else if(drive.state==="busy") parts.push("Drive 저장 중");
+  else if(drive.state==="need") parts.push("Drive 연결 필요");
+  else if(drive.state==="auth") parts.push("Drive 다시 연결 필요");
+  else if(drive.state==="setup") parts.push("Drive API 설정 필요");
+  else if(drive.state==="error") parts.push("Drive 오류");
+  return parts.join(" · ");
+}
+function renderSyncChip(){
+  var el=$("#syncBtn"); if(!el) return;
+  if(!cloud.user){
+    el.innerHTML='<span class="gmark">G</span><span>Google 로그인</span>';
+    el.title="Google 로그인하면 Drive에 자동으로 백업하고 다른 기기의 서재와 이어져요.";
+    el.setAttribute("aria-label","Google 로그인 — "+el.title);
+    return;
+  }
+  var txt="기기에 저장", dot="#B9C4BD";
+  if(drive.state==="ok"&&drive.lastAt){ txt="Drive 백업됨 "+hhmm(drive.lastAt); dot="#6E8B7B"; }
+  else if(drive.state==="busy"){ txt="Drive 저장 중…"; dot="#C4A265"; }
+  else if(drive.state==="need"||drive.state==="auth"){ txt="Drive 다시 연결"; dot="#C4A265"; }
+  else if(drive.state==="error"||drive.state==="setup"){ txt="Drive 확인 필요"; dot="#B08C86"; }
+  else if(cloud.mode==="synced"){ txt="클라우드 동기화"; dot="#6E8B7B"; }
+  else if(cloud.mode==="connecting"){ txt="연결 중…"; }
+  else if(cloud.mode==="denied"){ txt="기기 저장 · Cloud 권한 없음"; }
+  el.innerHTML='<span class="sd" style="background:'+dot+'"></span><span>'+esc(txt)+'</span>';
+  el.title=syncLine()+" — 눌러서 동기화 메뉴";
+  el.setAttribute("aria-label","동기화 상태: "+txt);
+}
+
+/* ---------- Firebase 로그인 ---------- */
+function authMsg(err){
+  var c=String((err&&err.code)||"");
+  if(c==="auth/popup-closed-by-user") return "로그인 창을 닫았어요.";
+  if(c==="auth/unauthorized-domain") return "이 주소가 Firebase 승인 도메인에 없어요. 콘솔에서 도메인을 추가해 주세요.";
+  if(c==="auth/operation-not-allowed") return "Google 로그인이 아직 켜져 있지 않아요.";
+  if(c==="auth/network-request-failed") return "네트워크 연결을 확인해 주세요.";
+  if(c==="auth/too-many-requests") return "시도가 너무 많았어요. 잠시 뒤에 다시 해 주세요.";
+  if(c==="auth/internal-error"||c==="auth/configuration-not-found") return "Firebase 로그인 설정이 아직 끝나지 않았어요.";
+  return "로그인하지 못했어요."+(c?" ("+c+")":"");
+}
+function cloudSignIn(silent){
+  silent=(silent===true);
+  if(location.protocol==="file:"){ toast("배포된 주소에서 열면 Google 로그인을 쓸 수 있어요."); return; }
+  if(!cloud.auth){ toast("동기화 기능을 불러오지 못했어요. 인터넷 연결을 확인해 주세요."); return; }
+  var provider;
+  try{
+    provider=new firebase.auth.GoogleAuthProvider();
+    provider.addScope(DRIVE.SCOPE);
+    provider.setCustomParameters({prompt:silent?"":"select_account"});
+  }catch(e){ toast("지금은 로그인을 시작할 수 없어요."); return; }
+  cloud.mode="connecting"; renderSyncChip();
+  cloud.auth.signInWithPopup(provider).then(function(res){
+    if(res) driveCaptureToken(res);
+  },function(err){
+    var c=String((err&&err.code)||"");
+    if(c==="auth/popup-blocked"||c==="auth/operation-not-supported-in-this-environment"||c==="auth/cancelled-popup-request"){
+      try{ cloud.mode="connecting"; renderSyncChip(); cloud.auth.signInWithRedirect(provider); return; }catch(e){}
+    }
+    cloud.mode=cloud.user?"synced":"local"; renderSyncChip(); toast(authMsg(err));
+  });
+}
+function cloudSignOut(){
+  if(!cloud.auth) return;
+  cloud.auth.signOut().then(function(){},function(){ toast("로그아웃하지 못했어요. 잠시 후 다시 시도해 주세요."); });
+}
+function cloudAuthChanged(u){
+  var prev=cloud.user;
+  cloud.user=u||null;
+  if(!cloud.user){
+    detachCloud();
+    driveOnSignOut();
+    cloud.mode="local"; renderSyncChip();
+    if(prev&&!cloud.quiet) toast("로그아웃했어요. 이 기기의 서재는 그대로 있어요.");
+    cloud.quiet=false;
+    return;
+  }
+  if(prev&&prev.uid===cloud.user.uid&&cloud.ref){ driveAfterSignIn(); renderSyncChip(); return; }
+  cloudLoad();
+}
+function detachCloud(){
+  if(cloud.unsub){ try{ cloud.unsub(); }catch(e){} }
+  cloud.unsub=null; cloud.ref=null;
+  if(cloud.timer){ clearTimeout(cloud.timer); cloud.timer=null; }
+}
+function docRefFor(uid){
+  /* 플래너와 같은 Firebase 프로젝트를 쓰되 문서는 따로 둔다(플래너 기록은 건드리지 않음).
+     Firestore 규칙이 state/main 문서만 허용하면 권한 오류가 나고, 그때는 기기+Drive로 계속 저장한다. */
+  return cloud.db.collection("planners").doc(uid).collection("state").doc("booknook");
+}
+function cloudLoad(){
+  var u=cloud.user; if(!u||!cloud.db) return;
+  var ref=docRefFor(u.uid);
+  cloud.ref=ref; cloud.mode="connecting"; renderSyncChip();
+  ref.get({source:"server"}).then(function(snap){
+    if(!cloud.user||cloud.user.uid!==u.uid) return;
+    var data=snap&&snap.exists?snap.data():null;
+    var remote=data?cloudParse(data):null;
+    if(remote){
+      var localAt=Date.parse(S.savedAt||"")||0, remoteAt=Date.parse(remote.savedAt||"")||0;
+      if(remote.books.length&&(!S.books.length||remoteAt>localAt)){
+        cloudApplyRemote(remote);
+        toast("다른 기기에 저장된 서재를 불러왔어요.");
+      }else{
+        cloudPush();
+      }
+    }else{
+      cloudPush();
+    }
+    cloudAttach();
+    cloud.mode="synced"; renderSyncChip();
+    driveAfterSignIn();
+  },function(err){ cloudError(err); });
+}
+function cloudParse(d){
+  if(!d) return null;
+  try{
+    if(typeof d.stateJson==="string"&&d.stateJson){
+      var o=JSON.parse(d.stateJson);
+      if(o&&typeof o==="object") return normalize(o);
+    }
+  }catch(e){}
+  return null;
+}
+function cloudPush(){
+  if(!cloud.user||!cloud.ref||cloud.applying||cloud.mode==="denied") return Promise.resolve(false);
+  var payload;
+  try{
+    payload={
+      stateJson:JSON.stringify(S),
+      updatedAt:firebase.firestore.FieldValue.serverTimestamp(),
+      updatedAtClient:nowISO(),
+      clientId:cloud.clientId,
+      app:APP
+    };
+  }catch(e){ return Promise.resolve(false); }
+  return cloud.ref.set(payload).then(function(){
+    if(cloud.mode!=="synced"){ cloud.mode="synced"; renderSyncChip(); }
+    return true;
+  },function(err){ cloudError(err); return false; });
+}
+function cloudAttach(){
+  if(cloud.unsub){ try{ cloud.unsub(); }catch(e){} }
+  cloud.unsub=null;
+  if(!cloud.ref) return;
+  cloud.unsub=cloud.ref.onSnapshot(function(snap){
+    if(!snap||!snap.exists) return;
+    var d=snap.data()||{};
+    if(d.clientId&&d.clientId===cloud.clientId) return;
+    var st=cloudParse(d);
+    if(!st) return;
+    var localAt=Date.parse(S.savedAt||"")||0, remoteAt=Date.parse(st.savedAt||"")||0;
+    if(remoteAt>localAt) cloudApplyRemote(st);
+    if(!snap.metadata||!snap.metadata.fromCache){ cloud.mode="synced"; renderSyncChip(); }
+  },function(err){ cloudError(err); });
+}
+function cloudLocalChanged(){
+  driveOnLocalChange();
+  if(!cloud.user||!cloud.ref||cloud.applying||cloud.mode==="denied") return;
+  if(cloud.timer) clearTimeout(cloud.timer);
+  cloud.timer=setTimeout(function(){ cloud.timer=null; cloudPush(); },1200);
+}
+function cloudApplyRemote(st){
+  cloud.applying=true;
+  try{
+    S=normalize(st);
+    localStorage.setItem(K,JSON.stringify(S));
+    if(saveTimer){ clearTimeout(saveTimer); saveTimer=null; }
+    renderAll();
+  }catch(e){}
+  cloud.applying=false;
+}
+function cloudIsDenied(err){
+  if(!err) return false;
+  var code=String(err.code||""), msg=String(err.message||"");
+  if(!/permission-denied|PERMISSION_DENIED/i.test(code)) return false;
+  if(/has not been used|is disabled|SERVICE_DISABLED|not been enabled/i.test(msg)) return false;
+  return true;
+}
+function cloudError(err){
+  var code=String((err&&err.code)||""), msg=String((err&&err.message)||"");
+  if(cloudIsDenied(err)){
+    cloud.mode="denied"; renderSyncChip();
+    toast("클라우드 문서 권한이 없어 기기와 Drive에 저장하고 있어요.");
+    return;
+  }
+  if(/unavailable/i.test(code)||/failed-precondition/i.test(code)||/has not been used|is disabled|SERVICE_DISABLED|not been enabled/i.test(msg)){
+    cloud.mode="offline"; renderSyncChip();
+    return;
+  }
+  cloud.mode="error"; renderSyncChip();
+}
+
+/* ---------- Google Drive 자동 백업 ---------- */
+var DRIVE={
+  SCOPE:"https://www.googleapis.com/auth/drive.file",
+  NAME:"room9rock-booknook-backup.json",
+  API:"https://www.googleapis.com/drive/v3/files",
+  UP:"https://www.googleapis.com/upload/drive/v3/files",
+  META:"bgs.booknook.drive.v1",
+  TOK:"bgs.booknook.drive.token.v1",
+  DEBOUNCE:2500, GAP:30000, TIMEOUT:20000
+};
+var drive={state:"off",token:"",exp:0,fileId:"",lastAt:0,webLink:"",timer:null,running:false,again:false};
+
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+function driveLoadMeta(){
+  try{
+    var m=JSON.parse(lsGet(DRIVE.META)||"null");
+    if(m){ if(m.fileId) drive.fileId=m.fileId; if(m.lastAt) drive.lastAt=m.lastAt; if(m.webLink) drive.webLink=m.webLink; }
+  }catch(e){}
+}
+function driveSaveMeta(){ lsSet(DRIVE.META,JSON.stringify({fileId:drive.fileId,lastAt:drive.lastAt,webLink:drive.webLink})); }
+function driveTokenLoad(){
+  try{
+    var raw=sessionStorage.getItem(DRIVE.TOK);
+    if(!raw) return false;
+    var o=JSON.parse(raw);
+    if(o&&o.token&&o.exp&&o.exp>Date.now()){ drive.token=o.token; drive.exp=o.exp; return true; }
+  }catch(e){}
+  return false;
+}
+function driveTokenPut(token,exp){
+  drive.token=token||""; drive.exp=exp||0;
+  try{
+    if(drive.token) sessionStorage.setItem(DRIVE.TOK,JSON.stringify({token:drive.token,exp:drive.exp}));
+    else sessionStorage.removeItem(DRIVE.TOK);
+  }catch(e){}
+}
+function driveTokenClear(){ driveTokenPut("",0); }
+function driveSetState(st){ drive.state=st||"off"; renderSyncChip(); }
+function driveCaptureToken(res){
+  var tok="", secs=3600;
+  try{
+    var c=(res&&res.credential)||null;
+    if(!c&&res&&typeof firebase!=="undefined"&&firebase.auth&&firebase.auth.GoogleAuthProvider&&firebase.auth.GoogleAuthProvider.credentialFromResult){
+      c=firebase.auth.GoogleAuthProvider.credentialFromResult(res);
+    }
+    if(c&&c.accessToken){ tok=c.accessToken; if(Number(c.expiresIn)>0) secs=Number(c.expiresIn); }
+  }catch(e){}
+  if(tok){
+    driveTokenPut(tok,Date.now()+Math.max(300,(secs-90))*1000);
+    driveSetState(drive.lastAt?"ok":"idle");
+    toast("Google Drive 백업을 켰어요.");
+    driveSchedule(1200);
+    return true;
+  }
+  if(cloud.user) driveSetState("need");
+  return false;
+}
+function driveAfterSignIn(){
+  driveLoadMeta();
+  if(driveTokenLoad()){
+    driveSetState(drive.lastAt?"ok":"idle");
+    if(!drive.lastAt||Date.now()-drive.lastAt>300000) driveSchedule(1500);
+    driveTryAutoRestore();
+    return;
+  }
+  driveSetState("need");
+}
+function driveOnSignOut(){
+  if(drive.timer){ clearTimeout(drive.timer); drive.timer=null; }
+  drive.running=false; drive.again=false;
+  driveTokenClear(); driveSetState("off");
+}
+function driveSchedule(delay){
+  if(!cloud.user||!drive.token) return;
+  if(drive.state==="setup") return;
+  var wait=Math.max(0,delay||0);
+  var gap=DRIVE.GAP-(Date.now()-drive.lastAt);
+  if(gap>wait) wait=gap;
+  if(drive.timer) clearTimeout(drive.timer);
+  drive.timer=setTimeout(function(){ drive.timer=null; driveBackup(false); },wait);
+}
+function driveOnLocalChange(){
+  if(!cloud.user||!drive.token) return;
+  if(drive.state==="setup") return;
+  driveSchedule(DRIVE.DEBOUNCE);
+}
+function driveFetch(url,opts){
+  opts=opts||{};
+  var headers=opts.headers||{};
+  headers.Authorization="Bearer "+drive.token;
+  opts.headers=headers;
+  var timer=null;
+  var timeout=new Promise(function(ok,no){ timer=setTimeout(function(){ no({status:0,text:"timeout"}); },DRIVE.TIMEOUT); });
+  return Promise.race([fetch(url,opts),timeout]).then(function(r){
+    return r.text().then(function(txt){
+      clearTimeout(timer);
+      var body=null;
+      try{ body=txt?JSON.parse(txt):null; }catch(e){ body=null; }
+      if(r.ok) return body||{};
+      var err=new Error("drive "+r.status);
+      err.status=r.status; err.body=body; err.text=String(txt||"").slice(0,400);
+      throw err;
+    });
+  },function(e){
+    clearTimeout(timer);
+    if(e&&e.status!==undefined) throw e;
+    var err=new Error("drive network");
+    err.status=0; err.text=String((e&&e.message)||e||"network");
+    throw err;
+  });
+}
+function driveFindFile(){
+  if(drive.fileId) return Promise.resolve({id:drive.fileId});
+  var q=encodeURIComponent("name = '"+DRIVE.NAME+"' and trashed = false");
+  var fields=encodeURIComponent("files(id,name,modifiedTime,webViewLink)");
+  return driveFetch(DRIVE.API+"?q="+q+"&spaces=drive&pageSize=10&orderBy="+encodeURIComponent("modifiedTime desc")+"&fields="+fields,{method:"GET"})
+    .then(function(d){
+      var files=(d&&d.files)||[];
+      if(!files.length) return null;
+      drive.fileId=files[0].id;
+      if(files[0].webViewLink) drive.webLink=files[0].webViewLink;
+      driveSaveMeta();
+      return {id:drive.fileId};
+    });
+}
+function driveCreateFile(){
+  var meta={name:DRIVE.NAME,mimeType:"application/json",description:"Room9rock BookNook 서재 자동 백업"};
+  var b="bn"+Date.now()+Math.floor(Math.random()*1000);
+  var body="--"+b+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"+JSON.stringify(meta)
+         +"\r\n--"+b+"\r\nContent-Type: application/json\r\n\r\n"+drivePayload()
+         +"\r\n--"+b+"--";
+  return driveFetch(DRIVE.UP+"?uploadType=multipart&fields="+encodeURIComponent("id,name,webViewLink"),{
+    method:"POST",
+    headers:{"Content-Type":"multipart/related; boundary="+b},
+    body:body
+  }).then(function(d){
+    if(!d||!d.id) throw {status:0,text:"no-id"};
+    drive.fileId=d.id;
+    if(d.webViewLink) drive.webLink=d.webViewLink;
+    driveSaveMeta();
+    return {id:d.id,created:true,webViewLink:d.webViewLink||""};
+  });
+}
+function driveEnsureFile(){
+  return driveFindFile().then(function(f){ return f?f:driveCreateFile(); });
+}
+function drivePayload(){
+  return JSON.stringify({
+    app:APP, kind:"room9rock-booknook-backup", version:1,
+    backupAt:nowISO(), clientId:(cloud&&cloud.clientId)||"", state:S
+  });
+}
+function driveBackup(manual,retried){
+  if(!cloud.user){ if(manual) toast("먼저 Google 로그인을 해 주세요."); return Promise.resolve(false); }
+  if(drive.state==="setup"){ if(manual) toast("Google Cloud에서 Drive API를 켜야 해요."); return Promise.resolve(false); }
+  if(!drive.token){
+    driveSetState("need");
+    if(manual) toast("Google Drive 권한을 한 번 허용해 주세요.","Drive 연결",function(){ cloudSignIn(true); });
+    return Promise.resolve(false);
+  }
+  if(drive.running){ drive.again=true; return Promise.resolve(false); }
+  var payload;
+  try{ payload=drivePayload(); }catch(e){ driveSetState("error"); return Promise.resolve(false); }
+  drive.running=true;
+  driveSetState("busy");
+  return driveEnsureFile().then(function(f){
+    if(f&&f.created) return {id:f.id,webViewLink:f.webViewLink||""};
+    var fields=encodeURIComponent("id,modifiedTime,webViewLink");
+    return driveFetch(DRIVE.UP+"/"+encodeURIComponent(f.id)+"?uploadType=media&fields="+fields,
+      {method:"PATCH",headers:{"Content-Type":"application/json"},body:payload});
+  }).then(function(d){
+    drive.running=false;
+    drive.lastAt=Date.now();
+    if(d&&d.webViewLink) drive.webLink=d.webViewLink;
+    driveSaveMeta();
+    driveSetState("ok");
+    if(manual) toast("Google Drive에 백업했어요 · "+hhmm(drive.lastAt));
+    if(drive.again){ drive.again=false; driveSchedule(900); }
+    return true;
+  },function(err){
+    drive.running=false;
+    if(err&&err.status===404&&!retried){
+      drive.fileId=""; driveSaveMeta();
+      return driveBackup(manual,true);
+    }
+    driveFail(err,manual);
+    return false;
+  });
+}
+function driveRestore(manual){
+  if(!cloud.user){ if(manual) toast("먼저 Google 로그인을 해 주세요."); return Promise.resolve(false); }
+  if(!drive.token||drive.state==="need"||drive.state==="auth"){
+    if(manual) toast("Google Drive 권한을 한 번 허용해 주세요.","Drive 연결",function(){ cloudSignIn(true); });
+    return Promise.resolve(false);
+  }
+  driveSetState("busy");
+  return driveFindFile().then(function(f){
+    if(!f) throw {status:404,text:"no-file"};
+    return driveFetch(DRIVE.API+"/"+encodeURIComponent(f.id)+"?alt=media",{method:"GET"});
+  }).then(function(obj){
+    driveSetState(drive.lastAt?"ok":"idle");
+    var st=(obj&&obj.state)?obj.state:((obj&&Array.isArray(obj.books))?obj:null);
+    if(!st||!Array.isArray(st.books)){ toast("Drive 백업 파일에서 서재를 찾지 못했어요."); return false; }
+    return ask("Drive 백업으로 되돌릴까요?",
+      "Drive에 저장된 서재(책 "+st.books.length+"권"+(obj.backupAt?", "+mdhm(obj.backupAt):"")+")로 바꿔요. 지금 이 기기의 서재는 덮어써져요.",
+      "불러오기").then(function(ok){
+        if(!ok) return false;
+        S=normalize(st); saveNow(); renderAll();
+        toast("Drive 백업에서 서재를 불러왔어요.");
+        return true;
+      });
+  },function(err){
+    if(err&&err.status===404){ toast("Drive에 아직 백업 파일이 없어요."); driveSetState("idle"); return false; }
+    driveFail(err,manual);
+    return false;
+  });
+}
+function driveTryAutoRestore(){
+  if(!cloud.user||!drive.token||S.books.length) return;
+  driveFindFile().then(function(f){
+    if(!f) return;
+    return driveFetch(DRIVE.API+"/"+encodeURIComponent(f.id)+"?alt=media",{method:"GET"}).then(function(obj){
+      var st=obj&&obj.state?obj.state:null;
+      if(!st||!Array.isArray(st.books)||!st.books.length) return;
+      S=normalize(st); saveNow(); renderAll();
+      toast("Drive 백업에서 서재를 불러왔어요.");
+    });
+  }).catch(function(){});
+}
+function driveFail(err,manual){
+  var st=(err&&err.status)||0;
+  var reason="";
+  try{ reason=(err.body&&err.body.error&&err.body.error.errors&&err.body.error.errors[0]&&err.body.error.errors[0].reason)||""; }catch(e){}
+  var all=String(reason)+" "+String((err&&err.text)||"");
+  if(st===401){
+    driveTokenClear(); driveSetState("auth");
+    if(manual) toast("Drive 인증이 만료됐어요. 한 번만 다시 연결해 주세요.","다시 연결",function(){ cloudSignIn(true); });
+    return;
+  }
+  if(st===403){
+    if(/rateLimitExceeded|quotaExceeded|dailyLimitExceeded/i.test(reason)){
+      driveSetState("error");
+      if(manual) toast("Drive가 잠시 응답하지 않아요. 조금 뒤에 다시 해 보세요.");
+      return;
+    }
+    if(/SERVICE_DISABLED|accessNotConfigured|has not been used|is disabled|not been enabled/i.test(all)){
+      driveSetState("setup");
+      if(manual) toast("Google Cloud에서 Drive API를 켜야 해요.");
+      return;
+    }
+    driveTokenClear(); driveSetState("need");
+    if(manual) toast("Google Drive 권한을 다시 허용해 주세요.","Drive 연결",function(){ cloudSignIn(true); });
+    return;
+  }
+  driveSetState("error");
+  if(manual) toast("Drive 백업을 마치지 못했어요. 기록은 기기와 클라우드에 그대로 있어요.");
+}
+
+/* ============================================================
+   5) 메뉴 · 모달 · JSON · 시작
+   ============================================================ */
+function openMenu(anchor){
+  var el=$("#menupop"); if(!el||!anchor) return;
+  var signed=!!cloud.user;
+  var html="";
+  html+='<div class="mhead">동기화</div>';
+  if(!signed){
+    html+='<button type="button" class="mitem" data-m="signin" role="menuitem"><span style="display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--sage);color:var(--sageink);font-size:10px;font-weight:700">G</span>Google 로그인</button>';
+    html+='<div class="mstat">로그인하면 서재가 <b>'+DRIVE.NAME+'</b>(으)로 Google Drive에 자동 백업되고, 다른 기기와도 이어져요.</div>';
+  }else{
+    html+='<div class="mstat"><b>'+esc(cloud.user.email||"Google 계정")+'</b><br>'+esc(syncLine())+'</div>';
+    html+='<button type="button" class="mitem" data-m="backup" role="menuitem">지금 Drive 백업<span class="k">'+(drive.lastAt?hhmm(drive.lastAt):"")+'</span></button>';
+    html+='<button type="button" class="mitem" data-m="restore" role="menuitem">Drive에서 복원</button>';
+    html+='<button type="button" class="mitem" data-m="signout" role="menuitem">로그아웃</button>';
+  }
+  html+='<hr><div class="mhead">데이터</div>';
+  html+='<button type="button" class="mitem" data-m="export" role="menuitem">JSON으로 내보내기</button>';
+  html+='<button type="button" class="mitem" data-m="import" role="menuitem">JSON 가져오기</button>';
+  html+='<button type="button" class="mitem" data-m="help" role="menuitem">사용법</button>';
+  el.innerHTML=html;
+  el.hidden=false;
+  var r=anchor.getBoundingClientRect();
+  var w=252;
+  var left=Math.min(window.innerWidth-w-12,Math.max(12,r.right-w));
+  var top=r.bottom+8;
+  if(top+320>window.innerHeight) top=Math.max(12,r.top-8-320);
+  el.style.left=left+"px";
+  el.style.top=top+"px";
+}
+function closeMenu(){ var el=$("#menupop"); if(el){ el.hidden=true; el.innerHTML=""; } }
+function toggleMenu(anchor){
+  var el=$("#menupop");
+  if(el&&!el.hidden){ closeMenu(); return; }
+  openMenu(anchor);
+}
+function menuAction(m){
+  closeMenu();
+  if(m==="signin") cloudSignIn(false);
+  else if(m==="backup") driveBackup(true);
+  else if(m==="restore") driveRestore(true);
+  else if(m==="signout") cloudSignOut();
+  else if(m==="export") exportJSON();
+  else if(m==="import"){ var f=$("#importFile"); if(f) f.click(); }
+  else if(m==="help") openHelp();
+}
+
+var modalFinish=null;
+function closeModal(){
+  var m=$("#modal"); if(!m) return;
+  m.hidden=true; m.innerHTML=""; modalFinish=null;
+}
+function showSheet(title,bodyHTML,buttons){
+  var m=$("#modal"); if(!m) return;
+  var btns=buttons||[["닫기",null]];
+  m.hidden=false;
+  m.innerHTML='<div class="mask"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="'+esc(title)+'">'
+    +'<h3>'+esc(title)+'</h3><div class="sheetbody">'+bodyHTML+'</div>'
+    +'<div class="sheetbtns">'+btns.map(function(b,i){
+        return '<button type="button" class="pillbtn '+(b[2]||"")+'" data-b="'+i+'">'+esc(b[0])+'</button>';
+      }).join('')+'</div></div>';
+  m.querySelector(".mask").addEventListener("click",function(){ closeModal(); if(btns[0]&&btns[0][1]) btns[0][1](); });
+  $$("[data-b]",m).forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var b=btns[Number(btn.getAttribute("data-b"))];
+      closeModal();
+      if(b&&b[1]) b[1]();
+    });
+  });
+}
+function ask(title,body,okLabel,danger){
+  return new Promise(function(resolve){
+    var m=$("#modal"); if(!m){ resolve(false); return; }
+    m.hidden=false;
+    m.innerHTML='<div class="mask"></div><div class="sheet" role="dialog" aria-modal="true">'
+      +'<h3>'+esc(title)+'</h3><p>'+esc(body)+'</p>'
+      +'<div class="sheetbtns"><button type="button" class="pillbtn" data-no>취소</button>'
+      +'<button type="button" class="pillbtn '+(danger?"danger":"primary")+'" data-ok>'+esc(okLabel||"확인")+'</button></div></div>';
+    var fin=function(v){
+      if(modalFinish!==fin) return;
+      modalFinish=null;
+      closeModal();
+      resolve(v);
+    };
+    modalFinish=fin;
+    m.querySelector(".mask").addEventListener("click",function(){ fin(false); });
+    m.querySelector("[data-no]").addEventListener("click",function(){ fin(false); });
+    m.querySelector("[data-ok]").addEventListener("click",function(){ fin(true); });
+    var ok=m.querySelector("[data-ok]"); if(ok) ok.focus();
+  });
+}
+function openHelp(){
+  showSheet("BookNook 사용법",
+    '<div class="help">'
+    +'<section><h4>서재</h4><p><b>+ 새 책 추가</b>로 책을 한 권씩 꽂아요(왼쪽부터). 책등을 옆으로 <b>끌면</b> 순서가 바뀌고, <b>누르면</b> 책이 앞으로 나오며 펼쳐져요. 검색창과 상태 필터(전체·읽는 중·완독·읽고 싶은)로 찾을 수 있어요.</p></section>'
+    +'<section><h4>표지</h4><p>제목·저자·출판사·출간일·분야·읽기 시작/완독한 날·상태를 적고, 이 책을 고른 이유를 메모해요. 표지 사진을 올리면 자동으로 줄여 저장하고, 사진이 없으면 고른 <b>책등 색</b>으로 매트 표지가 만들어져요.</p></section>'
+    +'<section><h4>목차</h4><p>장을 추가하고 <b>↑ ↓</b>로 순서를 바꿔요. 장을 필사 페이지에 연결하면 장 번호를 누를 때 그 페이지로 넘어가요.</p></section>'
+    +'<section><h4>내용</h4><p>한 장씩 넘기며 <b>제목·날짜·목차</b>와 자유 노트를 적어요. <b>+ 페이지 추가</b>, <b>← →</b>로 페이지 순서 바꾸기, 페이지 삭제가 있어요.</p></section>'
+    +'<section><h4>저장 · 동기화</h4><p>모든 변경은 이 브라우저에 바로 저장돼요. <b>Google 로그인</b>하면 Firestore 동기화와 함께 서재 전체를 <b>'+DRIVE.NAME+'</b>(으)로 내 Google Drive에 자동 백업해요(입력이 멈추고 2.5초 뒤, 30초에 한 번). Drive에서 복원하거나 JSON으로 내보내고 가져올 수도 있어요.</p></section>'
+    +'<section><h4>알아 둘 점</h4><p>Drive 백업 파일은 이 앱이 만든 그 파일 하나만 다뤄요(드라이브의 다른 파일은 읽지도 쓰지도 않아요). Google 인증은 1시간쯤 지나면 만료돼서 상단 배지가 <b>Drive 다시 연결</b>로 바뀌어요. 그때 한 번 눌러 주면 이어서 백업해요.</p></section>'
+    +'</div>',
+    [["닫기",null]]);
+}
+function exportJSON(){
+  var data={app:APP,kind:"room9rock-booknook-backup",version:1,exportedAt:nowISO(),state:S};
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url;
+  a.download="room9rock-booknook-"+isoDay(new Date())+".json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); },1500);
+  toast("JSON 파일로 내보냈어요.");
+}
+function importJSON(text){
+  var o;
+  try{ o=JSON.parse(text); }catch(e){ toast("JSON 파일을 읽지 못했어요."); return; }
+  var st=(o&&o.state)?o.state:((o&&Array.isArray(o.books))?o:null);
+  if(!st||!Array.isArray(st.books)){ toast("BookNook 백업 파일이 아니에요."); return; }
+  ask("이 백업으로 서재를 바꿀까요?","책 "+st.books.length+"권을 불러와요. 지금 이 기기의 서재는 덮어써져요.","불러오기").then(function(ok){
+    if(!ok) return;
+    S=normalize(st);
+    saveNow();
+    ui.openId=null; ui.filter="all"; ui.q="";
+    var q=$("#q"); if(q) q.value="";
+    closeMenu();
+    $("#bookScreen").hidden=true; $("#shelfScreen").hidden=false;
+    renderAll();
+    toast("백업을 불러왔어요.");
+  });
+}
+
+/* ---------- 공통 클릭 처리 ---------- */
+function setColor(c){
+  var b=curBook(); if(!b) return;
+  b.color=c; touch();
+  var m=$(".matte"); if(m) m.style.background=c;
+  $$("[data-color]").forEach(function(el){
+    var on=el.getAttribute("data-color")===c;
+    el.classList.toggle("on",on);
+    el.setAttribute("aria-pressed",on?"true":"false");
+  });
+}
+function onClick(e){
+  var t=e.target, el;
+  if((el=t.closest("#backBtn"))){ backToShelf(); return; }
+  if((el=t.closest("#addBook"))){ addBook(); return; }
+  if((el=t.closest("#moreBtn"))){ toggleMenu(el); return; }
+  if((el=t.closest("#syncBtn"))){ if(!cloud.user) cloudSignIn(false); else toggleMenu(el); return; }
+  if((el=t.closest("[data-m]"))){ menuAction(el.getAttribute("data-m")); return; }
+  if((el=t.closest("#filters .fpill"))){ ui.filter=el.getAttribute("data-filter"); renderShelf(); return; }
+  if((el=t.closest("[data-act]"))){ doAct(el.getAttribute("data-act")); return; }
+  if((el=t.closest("[data-tab]"))){ ui.tab=el.getAttribute("data-tab"); lastDir=0; renderBook(); return; }
+  if((el=t.closest("[data-status]"))){ setStatus(curBook(),el.getAttribute("data-status")); return; }
+  if((el=t.closest("[data-color]"))){ setColor(el.getAttribute("data-color")); return; }
+  if((el=t.closest("#coverPick"))){ var cf=$("#coverFile"); if(cf) cf.click(); return; }
+  if((el=t.closest("#coverClear"))){ var b=curBook(); if(b){ b.cover=""; touch(); renderBook(); toast("표지 사진을 지웠어요."); } return; }
+  if((el=t.closest("#delBook"))){ delBook(); return; }
+  if((el=t.closest("[data-ord]"))){ moveBookBy(Number(el.getAttribute("data-ord"))); return; }
+  if((el=t.closest("#addCh"))){ addChapter(); return; }
+  if((el=t.closest("[data-cjump]"))){ goChapter(el.getAttribute("data-cjump")); return; }
+  if((el=t.closest("[data-cmove]"))){ moveChapter(el.getAttribute("data-cid"),Number(el.getAttribute("data-cmove"))); return; }
+  if((el=t.closest("[data-cdel]"))){ delChapter(el.getAttribute("data-cdel")); return; }
+  if((el=t.closest("#npPrev"))){ noteGo(-1); return; }
+  if((el=t.closest("#npNext"))){ noteGo(1); return; }
+  if((el=t.closest("#addNote"))){ addNote(); return; }
+  if((el=t.closest("[data-nmove]"))){ moveNote(Number(el.getAttribute("data-nmove"))); return; }
+  if((el=t.closest("#delNote"))){ delNote(); return; }
+  if((el=t.closest(".spine"))){
+    if(Date.now()-lastDragEnd<350) return;
+    pullAndOpen(el.dataset.id,el);
+    return;
+  }
+  if(!t.closest("#menupop")&&!t.closest("#moreBtn")&&!t.closest("#syncBtn")) closeMenu();
+}
+function doAct(a){
+  if(a==="add-book") addBook();
+  else if(a==="clear-filter"){ var q=$("#q"); if(q) q.value=""; ui.q=""; ui.filter="all"; renderShelf(); }
+}
+
+/* ---------- 시작 ---------- */
+function renderAll(){
+  renderShelf();
+  renderSyncChip();
+  setSaveState(saveTimer?"saving":"saved");
+  if(ui.openId&&curBook()) renderBook();
+}
+function cloudBoot(){
+  if(cloud.booted) return;
+  cloud.booted=true;
+  if(typeof firebase==="undefined"||!firebase.initializeApp){ renderSyncChip(); return; }
+  try{
+    if(!firebase.apps||!firebase.apps.length) firebase.initializeApp(FB_CONFIG);
+    cloud.auth=firebase.auth();
+    cloud.db=firebase.firestore();
+  }catch(e){ renderSyncChip(); return; }
+  try{ cloud.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL); }catch(e){}
+  cloud.auth.onAuthStateChanged(cloudAuthChanged);
+  if(cloud.auth.getRedirectResult){
+    try{
+      cloud.auth.getRedirectResult().then(function(res){ if(res) driveCaptureToken(res); },function(err){ toast(authMsg(err)); });
+    }catch(e){}
+  }
+  window.addEventListener("online",function(){ if(cloud.user&&cloud.mode==="offline"){ cloud.mode="synced"; renderSyncChip(); } });
+  window.addEventListener("offline",function(){ if(cloud.user){ cloud.mode="offline"; renderSyncChip(); } });
+}
+function debounce(fn,ms){
+  var t=null;
+  return function(){ if(t) clearTimeout(t); t=setTimeout(fn,ms); };
+}
+function init(){
+  var q=$("#q");
+  if(q){
+    var qt=null;
+    q.addEventListener("input",function(){
+      ui.q=q.value;
+      if(qt) clearTimeout(qt);
+      qt=setTimeout(renderShelf,120);
+    });
+  }
+  document.addEventListener("pointerdown",spineDown);
+  document.addEventListener("click",onClick);
+  document.addEventListener("input",onInput);
+  document.addEventListener("change",onChange);
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"){
+      if(modalFinish){ var f=modalFinish; modalFinish=null; closeModal(); f(false); return; }
+      closeMenu(); return;
+    }
+    if((e.metaKey||e.ctrlKey)&&String(e.key).toLowerCase()==="s"){
+      e.preventDefault(); saveNow(); toast("저장했어요.");
+    }
+  });
+  window.addEventListener("resize",debounce(function(){ if(!ui.openId) renderShelf(); },180));
+  window.addEventListener("pagehide",function(){ if(saveTimer) saveNow(); });
+  document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="hidden"&&saveTimer) saveNow(); });
+  driveLoadMeta();
+  renderAll();
+  setSaveState("saved");
+  if(document.readyState==="complete") cloudBoot();
+  else window.addEventListener("load",cloudBoot);
+  setTimeout(function(){ if(!cloud.booted) cloudBoot(); },6000);
+}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init);
+else init();
+
+/* ---------- 확인용 훅 ---------- */
+window.__booknook={
+  state:function(){ return S; },
+  ui:function(){ return {filter:ui.filter,q:ui.q,openId:ui.openId,tab:ui.tab,noteIdx:ui.noteIdx}; },
+  cloud:function(){ return {mode:cloud.mode,uid:cloud.user?cloud.user.uid:null,email:cloud.user?cloud.user.email:null,clientId:cloud.clientId}; },
+  drive:function(){ return {state:drive.state,token:!!drive.token,fileId:drive.fileId,lastAt:drive.lastAt,webLink:drive.webLink}; },
+  save:saveNow,
+  backup:function(){ return driveBackup(true); },
+  restore:function(){ return driveRestore(true); },
+  exportJSON:exportJSON,
+  importJSON:importJSON,
+  render:renderAll,
+  test:{
+    signIn:function(u){ cloud.user=u||{uid:"test-uid",email:"test@example.com"}; cloud.mode="synced"; renderSyncChip(); },
+    signOut:function(){ cloud.user=null; cloud.mode="local"; detachCloud(); driveOnSignOut(); renderSyncChip(); },
+    token:function(t,secs){ driveTokenPut(t||"test-token",Date.now()+(Number(secs)||3600)*1000); driveSetState("ok"); renderSyncChip(); },
+    setState:function(o){ S=normalize(o); saveNow(); renderAll(); }
+  }
+};
+
+})();
+</script>
+</body>
+</html>

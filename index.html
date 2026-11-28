@@ -304,6 +304,8 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
 /* 책 page 공통 머리말 */
 .pvhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .pvlbl{font-family:var(--serif);font-size:10.5px;letter-spacing:.22em;color:var(--mute2);text-transform:uppercase}
+/* 필사 페이지 머리글 — 왼쪽은 이 책의 제목(실행 제목) */
+.pvlbl.runtitle{font-size:11px;letter-spacing:.04em;text-transform:none;color:var(--mute);min-width:0;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pvst{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--mute);letter-spacing:.02em}
 .pvst .dotx{width:6px;height:6px}
 .pvh{font-family:var(--serif);font-size:19px;font-weight:700;margin:0 0 4px;letter-spacing:.01em}
@@ -584,7 +586,8 @@ var hash=function(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeA
    sounds/ 아래 녹음 파일을 decodeAudioData 로 재생한다. 합성음(오실레이터)은 하나도 쓰지 않는다.
    어떤 녹음의 몇 초 구간을 어떻게 다듬었는지는 sounds/CREDITS.md 에 적어 두었다. */
 var SFX_KEY='bgs.booknook.sfx.v1';
-var SFX_FILES={lift:'sounds/book-lift.wav',drop:'sounds/book-place.wav',open:'sounds/book-open.wav',page:'sounds/book-page-turn.wav'};
+/* 서재 → 책 열기(open)도 장 넘김과 같은 녹음(book-page-turn.wav)을 쓴다 — 사용자 요청 */
+var SFX_FILES={lift:'sounds/book-lift.wav',drop:'sounds/book-place.wav',open:'sounds/book-page-turn.wav',page:'sounds/book-page-turn.wav'};
 /* 파일 피크는 다듬을 때 이미 맞춰 두었고, 여기서는 '얼마나 크게 들릴지'만 조절한다 */
 var SFX_MIX={lift:0.60,drop:1.00,open:1.00,page:1.00};
 var SFX={on:true,ctx:null,buf:{},loading:false,loaded:false,fail:0,
@@ -1325,7 +1328,8 @@ function blankFace(b){
   +'</div>';
 }
 function noteFace(b,n,idx){
-  return '<div class="pvhead"><span class="pvlbl">필사</span><span class="pvst">'+pad2(idx+1)+'</span></div>'
+  var bt=b.title||'제목 없는 책';
+  return '<div class="pvhead"><span class="pvlbl runtitle" title="'+esc(bt)+'">'+esc(bt)+'</span><span class="pvst">'+pad2(idx+1)+'</span></div>'
     +'<div class="phead">'
       +'<input class="ptitle" data-nf="title" value="'+esc(n.title)+'" placeholder="제목을 붙여 보세요" aria-label="이 페이지 제목">'
       +'<input class="pdate" type="date" data-nf="date" value="'+dateVal(n.date)+'" aria-label="날짜">'
@@ -1574,6 +1578,8 @@ function syncTitle(b){
   var ct=$('#crumbTitle'); if(ct) ct.textContent=b.title||'제목 없는 책';
   var mt=$('#matteTitle'); if(mt) mt.textContent=b.title||'제목 없는 책';
   var t=$('.bv-crumb .t'); if(t) t.setAttribute('title',b.title||'');
+  var rt=document.querySelectorAll('.face.page .pvlbl.runtitle');
+  for(var i=0;i<rt.length;i++){ rt[i].textContent=b.title||'제목 없는 책'; rt[i].setAttribute('title',b.title||''); }
 }
 function onChange(e){
   var el=e.target, b=curBook();

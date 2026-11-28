@@ -870,7 +870,7 @@ function chapterInsertIndex(b,cid){
   var st=chapterStart(b,cid);
   if(st>=0) return st+chapterCount(b,cid);
   var i=chIndex(b,cid), idx=b.notes.length;
-  for(var j=i+1;j>=0&&j<b.chapters.length;j++){
+  for(var j=i+1;j<b.chapters.length;j++){
     var s=chapterStart(b,b.chapters[j].id);
     if(s>=0){ idx=s; break; }
   }

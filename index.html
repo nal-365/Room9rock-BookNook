@@ -647,19 +647,19 @@ function sfxThump(o){
 function sfxLift(){
   if(!SFX.on||!SFX.ctx) return;
   var now=Date.now(); if(now-SFX.lastLift<110) return; SFX.lastLift=now;
-  sfxPaper({f:2500+Math.random()*500,f2:1500,dur:0.17,gain:0.05,hp:900,q:0.7});
+  sfxPaper({f:2500+Math.random()*500,f2:1500,dur:0.17,gain:0.16,hp:900,q:0.7});
 }
 /* 책이 앞으로 나와 펼쳐질 때 — 스침 + 몸통 + 마무리 스침 */
 function sfxOpenBook(){
   if(!SFX.on) return;
-  sfxPaper({f:2100,f2:900,dur:0.34,gain:0.085,hp:620,q:0.7});
-  setTimeout(function(){ sfxThump({gain:0.07}); },70);
-  setTimeout(function(){ sfxPaper({f:3000,f2:1600,dur:0.16,gain:0.045,hp:1100,q:0.9}); },185);
+  sfxPaper({f:2100,f2:900,dur:0.34,gain:0.42,hp:620,q:0.7});
+  setTimeout(function(){ sfxThump({gain:0.16}); },70);
+  setTimeout(function(){ sfxPaper({f:3000,f2:1600,dur:0.16,gain:0.22,hp:1100,q:0.9}); },185);
 }
 /* 장을 넘길 때 */
 function sfxPageTurn(){
   if(!SFX.on) return;
-  sfxPaper({f:3200,f2:1200,dur:0.24,gain:0.075,hp:800,q:0.65});
+  sfxPaper({f:3200,f2:1200,dur:0.24,gain:0.34,hp:800,q:0.65});
 }
 function renderSfxBtn(){
   var b=$('#sfxBtn'); if(!b) return;

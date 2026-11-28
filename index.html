@@ -580,10 +580,16 @@ var mdhm=function(ts){var d=new Date(ts);return d.getFullYear()+'.'+pad2(d.getMo
 var reduced=function(){return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches};
 var hash=function(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return Math.abs(h)};
 
-/* ---------- 효과음: 책 무게 · 종이 넘김 (Web Audio 오실레이터로 합성, 오디오 파일·노이즈 없음) ---------- */
+/* ---------- 효과음: 사용자가 직접 녹음한 책·종이 소리 ----------
+   sounds/ 아래 녹음 파일을 decodeAudioData 로 재생한다. 합성음(오실레이터)은 하나도 쓰지 않는다.
+   어떤 녹음의 몇 초 구간을 어떻게 다듬었는지는 sounds/CREDITS.md 에 적어 두었다. */
 var SFX_KEY='bgs.booknook.sfx.v1';
-var SFX={on:true,ctx:null,lastLift:0,lastDrop:0,hoverEl:null,hoverAt:0,dropTimer:null,muteUntil:0};
-var SFX_GAIN=1.0;    /* 마스터 최종 게인 — 개별 소리 합이 0.35 를 넘지 않게 눌러 두는 안전판 */
+var SFX_FILES={lift:'sounds/book-lift.wav',drop:'sounds/book-place.wav',open:'sounds/book-open.wav',page:'sounds/book-page-turn.wav'};
+/* 파일 피크는 다듬을 때 이미 맞춰 두었고, 여기서는 '얼마나 크게 들릴지'만 조절한다 */
+var SFX_MIX={lift:0.60,drop:1.00,open:1.00,page:1.00};
+var SFX={on:true,ctx:null,buf:{},loading:false,loaded:false,fail:0,
+         lastLift:0,lastDrop:0,hoverEl:null,hoverAt:0,dropTimer:null,muteUntil:0};
+var SFX_GAIN=1.0;    /* 마스터 최종 게인 */
 var SFX_SVG_ON='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.9 6.1h2.2L8.3 3.7v8.6L5.1 9.9H2.9z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M10.5 5.7a3.2 3.2 0 0 1 0 4.6M12.2 4.1a5.5 5.5 0 0 1 0 7.8" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>';
 var SFX_SVG_OFF='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.9 6.1h2.2L8.3 3.7v8.6L5.1 9.9H2.9z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M10.7 6.2 13.9 9.4M13.9 6.2 10.7 9.4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>';
 function sfxLoad(){ try{ if(localStorage.getItem(SFX_KEY)==='0') SFX.on=false; }catch(e){} }
@@ -592,68 +598,60 @@ function sfxStore(){ try{ localStorage.setItem(SFX_KEY,SFX.on?'1':'0'); }catch(e
 function sfxBus(c){
   if(c.__bnBus) return c.__bnBus;
   var comp=c.createDynamicsCompressor();
-  comp.threshold.value=-12; comp.knee.value=12; comp.ratio.value=4;
+  comp.threshold.value=-6; comp.knee.value=6; comp.ratio.value=4;
   comp.attack.value=0.004; comp.release.value=0.20;
   var g=c.createGain(); g.gain.value=SFX_GAIN;
   g.connect(comp); comp.connect(c.destination);
   c.__bnBus={in:g,comp:comp};
   return c.__bnBus;
 }
-function sfxCtx(){
-  if(!SFX.on) return null;
+function sfxEnsureCtx(){
   var c=SFX.ctx;
   if(!c){
     var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null;
     try{ c=SFX.ctx=new AC(); }catch(e){ return null; }
     sfxBus(c);
   }
+  return c;
+}
+function sfxCtx(){
+  if(!SFX.on) return null;
+  var c=sfxEnsureCtx(); if(!c) return null;
   if(c.state==='suspended'){ try{ c.resume(); }catch(e){} }
   return c;
 }
-function sfxUnlock(){ sfxCtx(); }
-/* 나무·책 한 번 '툭' — 노이즈 없이 오실레이터 하나만 쓰는 짧은 저역 울림.
-   시작 8~14ms 선형 램프 → 끝 0 으로 내려가므로 클릭·팝이 없고, 완만한 로우패스(Q 0.75)로 고역 없이 둔탁하다. */
-function sfxThump(o){
-  var c=o.ctx, t0=c.currentTime+(o.when||0), dur=o.dur||0.16;
-  var f0=o.f0||110, f1=Math.max(24,o.f1||52), peak=o.gain==null?0.085:o.gain;
-  var atk=o.attack||0.012;
-  var osc=c.createOscillator(), lp=c.createBiquadFilter(), g=c.createGain();
-  osc.type=o.type||'sine';
-  osc.frequency.setValueAtTime(f0,t0);
-  osc.frequency.exponentialRampToValueAtTime(f1,t0+dur);
-  lp.type='lowpass'; lp.frequency.value=o.lp||300; lp.Q.value=0.75;
-  g.gain.setValueAtTime(0,t0);
-  g.gain.linearRampToValueAtTime(peak,t0+atk);
-  g.gain.linearRampToValueAtTime(peak*0.34,t0+atk+(dur-atk)*0.35);
-  g.gain.linearRampToValueAtTime(0,t0+dur);
-  osc.connect(lp); lp.connect(g); g.connect(sfxBus(c).in);
-  osc.start(t0); osc.stop(t0+dur+0.03);
-  osc.onended=function(){ try{ osc.disconnect(); lp.disconnect(); g.disconnect(); }catch(e){} };
+/* 화면을 열자마자 음원을 미리 받아 디코드해 둔다 — 첫 제스처 뒤 곧바로 소리가 나도록 */
+function sfxPreload(){
+  var c=sfxEnsureCtx(); if(!c||SFX.loading||SFX.loaded) return;
+  SFX.loading=true;
+  var keys=Object.keys(SFX_FILES), left=keys.length;
+  keys.forEach(function(k){
+    fetch(SFX_FILES[k],{cache:'force-cache'})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.arrayBuffer(); })
+      .then(function(ab){ return new Promise(function(ok,no){ c.decodeAudioData(ab,ok,no); }); })
+      .then(function(b){ SFX.buf[k]=b; })
+      .catch(function(){ SFX.fail++; })
+      .then(function(){ if(--left===0){ SFX.loaded=true; SFX.loading=false; } });
+  });
 }
-/* 이벤트별 조합 — 전부 sine/triangle 오실레이터만 쓴다(노이즈 버퍼 0%, 지직거림 원천 차단).
-   모든 겹을 오디오 시계에 미리 걸어 두어 타이밍이 흔들리지 않는다. */
+function sfxUnlock(){ sfxCtx(); sfxPreload(); }
+/* 녹음 한 겹 재생 — 재생마다 속도를 ±3% 흔들어 같은 파일이 기계처럼 반복되지 않게 한다 */
+function sfxSample(name,c,at){
+  var b=SFX.buf[name]; if(!b) return false;
+  var s=c.createBufferSource(), g=c.createGain();
+  var t=c.currentTime+(at==null?0.004:at);
+  s.buffer=b;
+  s.playbackRate.value=1+(Math.random()*0.06-0.03);
+  g.gain.value=(SFX_MIX[name]==null?1:SFX_MIX[name]);
+  s.connect(g); g.connect(sfxBus(c).in);
+  s.start(t);
+  s.onended=function(){ try{ s.disconnect(); g.disconnect(); }catch(e){} };
+  return true;
+}
+/* 이벤트별 재생 — 네 소리 모두 사용자가 직접 녹음한 책 소리를 그대로 쓴다.
+   음원이 아직 안 실렸을 때는 다른 소리로 대신하지 않고 조용히 넘어간다. */
 function sfxPlay(name,c,base){
-  var t=base==null?0.006:base, j=0.97+Math.random()*0.06;
-  if(name==='lift'){
-    /* 들기: 선반에서 책이 묵직하게 들리는 부드러운 이중 톤 — 130→68Hz triangle + 35ms 뒤 185→115Hz sine */
-    sfxThump({ctx:c,when:t,      f0:130*j,f1:68, dur:0.17,gain:0.185,type:'triangle',lp:420,attack:0.014});
-    sfxThump({ctx:c,when:t+0.035,f0:185*j,f1:115,dur:0.13,gain:0.086,type:'sine',    lp:520,attack:0.012});
-  }else if(name==='drop'){
-    /* 내려놓기: 선반 나무에 닿는 95→42Hz 묵직한 우드 덤프(노이즈 레이어 없음) + 40ms 뒤 낮은 몸통 울림 */
-    sfxThump({ctx:c,when:t,      f0:95, f1:42,dur:0.20,gain:0.240,type:'triangle',lp:260,attack:0.010});
-    sfxThump({ctx:c,when:t+0.040,f0:66, f1:44,dur:0.18,gain:0.066,type:'sine',    lp:200,attack:0.022});
-  }else if(name==='open'){
-    /* 펼치기: 종이 여러 장이 연달아 넘어가는 리듬 — 0·42·85·130ms 초단파 탭 + 115→58Hz 책등 울림 */
-    sfxThump({ctx:c,when:t,       f0:260*j,f1:150,dur:0.040,gain:0.118,type:'sine',    lp:900,attack:0.008});
-    sfxThump({ctx:c,when:t+0.042, f0:310*j,f1:175,dur:0.038,gain:0.107,type:'triangle',lp:950,attack:0.008});
-    sfxThump({ctx:c,when:t+0.085, f0:280*j,f1:160,dur:0.042,gain:0.105,type:'sine',    lp:900,attack:0.008});
-    sfxThump({ctx:c,when:t+0.130, f0:220*j,f1:125,dur:0.046,gain:0.094,type:'triangle',lp:820,attack:0.009});
-    sfxThump({ctx:c,when:t+0.045, f0:115*j,f1:58, dur:0.34, gain:0.048,type:'sine',    lp:220,attack:0.030});
-  }else if(name==='page'){
-    /* 장 넘김: 부드러운 2단 목/종이 탭 — 230→135Hz sine + 40ms 뒤 170→95Hz triangle */
-    sfxThump({ctx:c,when:t,      f0:230*j,f1:135,dur:0.15,gain:0.220,type:'sine',    lp:760,attack:0.012});
-    sfxThump({ctx:c,when:t+0.040,f0:170*j,f1:95, dur:0.13,gain:0.125,type:'triangle',lp:480,attack:0.012});
-  }
+  sfxSample(name,c,base==null?0.004:base);
 }
 function sfx(name){
   if(!SFX.on) return null;
@@ -743,11 +741,9 @@ function sfxAnalyse(buf){
   };
 }
 function sfxRenderOffline(name){
-  var AC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
-  if(!AC) return Promise.reject(new Error('no OfflineAudioContext'));
-  var sr=44100, c=new AC(1,Math.round(sr*1.5),sr);
-  sfxPlay(name||'page',c,0.01);
-  return c.startRendering().then(function(buf){ return sfxAnalyse(buf); });
+  name=name||'page';
+  if(!SFX.buf[name]) return Promise.reject(new Error('아직 음원이 안 실렸습니다: '+name));
+  return Promise.resolve(sfxAnalyse(SFX.buf[name]));
 }
 
 /* ---------- 상수 ---------- */
@@ -2313,7 +2309,7 @@ function debounce(fn,ms){
   return function(){ if(t) clearTimeout(t); t=setTimeout(fn,ms); };
 }
 function init(){
-  sfxLoad(); renderSfxBtn();
+  sfxLoad(); renderSfxBtn(); sfxPreload();
   /* 첫 사용자 제스처에서 AudioContext 를 깨워 둔다(자동재생 정책) — 이후 hover 에서도 소리가 난다 */
   ["pointerdown","keydown","touchstart"].forEach(function(t){
     document.addEventListener(t,sfxUnlock,{passive:true,once:true});
@@ -2399,6 +2395,8 @@ window.__booknook={
     on:function(){ return SFX.on; },
     busy:function(){ return !!SFX.ctx; },
     state:function(){ return SFX.ctx?SFX.ctx.state:null; },
+    ready:function(){ var o={}; Object.keys(SFX.buf).forEach(function(k){ o[k]=Math.round(SFX.buf[k].duration*1000)/1000; }); return o; },
+    preload:sfxPreload,
     play:function(n){ return sfx(n||"page"); },
     render:function(n){ return sfxRenderOffline(n||"page"); }
   },

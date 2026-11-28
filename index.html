@@ -202,14 +202,16 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
 
 /* ---------- 펼친 책 (book spread) ---------- */
 .bookstage{position:relative;margin:2px auto 0;max-width:1160px}
-.bmtabs{display:flex;align-items:flex-end;gap:6px;margin:0 0 -9px 36px;position:relative;z-index:3}
-.bmtab{height:32px;padding:0 18px 3px;border-radius:9px 9px 0 0;font-size:12px;color:#7C7668;
-  background:linear-gradient(#F2ECDE,#E9E2D2);border:1px solid rgba(150,132,104,.34);border-bottom:0;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 -2px 6px -4px rgba(80,60,35,.3);
-  transform:translateY(9px);transition:transform .18s,background .18s,color .18s}
-.bmtab:hover{transform:translateY(4px)}
-.bmtab.on{background:linear-gradient(#FFFDF7,#FDF9EF);color:#37342C;font-weight:600;transform:translateY(0);
-  box-shadow:inset 0 1px 0 #fff,0 -3px 8px -6px rgba(80,60,35,.35)}
+/* 책 인덱스 탭 — 책 바깥 위쪽 여백에 떠 있는 형태. 책 종이·가죽 테두리를 파고들지 않는다 */
+.bmtabs{display:flex;align-items:flex-end;gap:6px;margin:0 0 10px 18px;position:relative;z-index:3}
+.bmtab{height:30px;padding:0 16px 1px;border-radius:9px 9px 4px 4px;font-size:12px;color:#7F7969;
+  background:linear-gradient(#F4EFE2,#EAE3D3);border:1px solid rgba(150,132,104,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 5px -4px rgba(80,60,35,.40);
+  transform:none;transition:transform .18s,background .18s,color .18s,box-shadow .18s,border-color .18s}
+.bmtab:hover{transform:translateY(-1px);color:#4A463C;border-color:rgba(150,132,104,.36);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 5px 9px -6px rgba(80,60,35,.5)}
+.bmtab.on{background:linear-gradient(#FFFDF8,#FBF6E9);color:#37342C;font-weight:600;border-color:rgba(150,132,104,.34);
+  box-shadow:inset 0 1px 0 #fff,0 5px 10px -6px rgba(80,60,35,.5)}
 .bmtab .n{font-size:10px;opacity:.5;margin-left:5px;font-variant-numeric:tabular-nums}
 
 .book{position:relative;background:#FFFCF4;border-radius:4px 9px 9px 4px;perspective:5200px;
@@ -445,7 +447,8 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
   .face.l,.face.r{border-radius:6px;box-shadow:none}
   .spread:before,.spread:after{display:none}
   .leaf,.edge{display:none}
-  .bmtabs{margin-left:16px}
+  .bmtabs{margin-left:14px;margin-bottom:9px}
+  .bmtab{height:28px;padding:0 14px 1px}
   .face.l .foli{left:20px}
   .face.r .foli{right:20px}
   .bookfoot{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
@@ -587,7 +590,9 @@ var hash=function(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeA
    어떤 녹음의 몇 초 구간을 어떻게 다듬었는지는 sounds/CREDITS.md 에 적어 두었다. */
 var SFX_KEY='bgs.booknook.sfx.v1';
 /* 서재 → 책 열기(open)도 장 넘김과 같은 녹음(book-page-turn.wav)을 쓴다 — 사용자 요청 */
-var SFX_FILES={lift:'sounds/book-lift.wav',drop:'sounds/book-place.wav',open:'sounds/book-page-turn.wav',page:'sounds/book-page-turn.wav'};
+/* ?v=2 — 장 넘김 소리를 2026-11-28 다시 뽑았으니 브라우저가 예전 캐시 음원을 물고 있지 않게 한다 */
+var SFX_FILES={lift:'sounds/book-lift.wav?v=2',drop:'sounds/book-place.wav?v=2',open:'sounds/book-page-turn.wav?v=2',page:'sounds/book-page-turn.wav?v=2'};
+var SFX_LEAD=0.008;  /* 재생 예약 여유 — 버퍼 언더런으로 생기는 초입 클릭을 막는다 */
 /* 파일 피크는 다듬을 때 이미 맞춰 두었고, 여기서는 '얼마나 크게 들릴지'만 조절한다 */
 var SFX_MIX={lift:0.60,drop:1.00,open:1.00,page:1.00};
 var SFX={on:true,ctx:null,buf:{},loading:false,loaded:false,fail:0,
@@ -597,15 +602,14 @@ var SFX_SVG_ON='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria
 var SFX_SVG_OFF='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.9 6.1h2.2L8.3 3.7v8.6L5.1 9.9H2.9z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M10.7 6.2 13.9 9.4M13.9 6.2 10.7 9.4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>';
 function sfxLoad(){ try{ if(localStorage.getItem(SFX_KEY)==='0') SFX.on=false; }catch(e){} }
 function sfxStore(){ try{ localStorage.setItem(SFX_KEY,SFX.on?'1':'0'); }catch(e){} }
-/* 마스터 버스 — 완만한 컴프레서로 겹침만 살짝 잡아 준다(지직거림·깨짐 방지) */
+/* 마스터 버스 — 소스 → 게인 → 출력 직결.
+   WAV 를 이미 −17 ~ −18.5 dBFS 로 노멀라이즈해 두어 클리핑 위험이 없으므로,
+   짧은 타격음의 초입을 뭉개고 펌핑·깨짐처럼 들리게 만들던 컴프레서는 쓰지 않는다. */
 function sfxBus(c){
   if(c.__bnBus) return c.__bnBus;
-  var comp=c.createDynamicsCompressor();
-  comp.threshold.value=-6; comp.knee.value=6; comp.ratio.value=4;
-  comp.attack.value=0.004; comp.release.value=0.20;
   var g=c.createGain(); g.gain.value=SFX_GAIN;
-  g.connect(comp); comp.connect(c.destination);
-  c.__bnBus={in:g,comp:comp};
+  g.connect(c.destination);
+  c.__bnBus={in:g};
   return c.__bnBus;
 }
 function sfxEnsureCtx(){
@@ -617,10 +621,23 @@ function sfxEnsureCtx(){
   }
   return c;
 }
+/* AudioContext 를 깨우는 한 곳 — suspended·iOS interrupted 모두 여기를 거친다.
+   이미 깨우는 중이면 같은 Promise 를 돌려줘 resume 이 겹치지 않는다. */
+function sfxResume(c){
+  c=c||sfxEnsureCtx(); if(!c) return Promise.resolve(false);
+  if(c.state==='running') return Promise.resolve(true);
+  if(c.__bnResuming) return c.__bnResuming;
+  var p; try{ p=c.resume(); }catch(e){ p=null; }
+  c.__bnResuming=Promise.resolve(p).then(function(){ c.__bnResuming=null; return c.state==='running'; },
+                                        function(){ c.__bnResuming=null; return false; });
+  return c.__bnResuming;
+}
+/* 화면 복귀·페이지 복원·터치·포인터 입력마다 잠든 컨텍스트를 다시 깨운다 */
+function sfxKeepAlive(){ var c=SFX.ctx; if(!c) return; sfxResume(c); }
 function sfxCtx(){
   if(!SFX.on) return null;
   var c=sfxEnsureCtx(); if(!c) return null;
-  if(c.state==='suspended'){ try{ c.resume(); }catch(e){} }
+  sfxResume(c);
   return c;
 }
 /* 화면을 열자마자 음원을 미리 받아 디코드해 둔다 — 첫 제스처 뒤 곧바로 소리가 나도록 */
@@ -637,14 +654,16 @@ function sfxPreload(){
       .then(function(){ if(--left===0){ SFX.loaded=true; SFX.loading=false; } });
   });
 }
-function sfxUnlock(){ sfxCtx(); sfxPreload(); }
-/* 녹음 한 겹 재생 — 재생마다 속도를 ±3% 흔들어 같은 파일이 기계처럼 반복되지 않게 한다 */
+function sfxUnlock(){ sfxCtx(); sfxResume(); sfxPreload(); }
+/* 녹음 한 겹 재생 — 속도는 원본 그대로(playbackRate 1.0).
+   짧은 버퍼를 재생마다 리샘플링하면 사파리·모바일에서 미세 클릭·깨짐이 생길 수 있어 흔들지 않는다. */
 function sfxSample(name,c,at){
   var b=SFX.buf[name]; if(!b) return false;
+  if(c.state!=='running') return false;
   var s=c.createBufferSource(), g=c.createGain();
-  var t=c.currentTime+(at==null?0.004:at);
+  var t=c.currentTime+(at==null?SFX_LEAD:at);
   s.buffer=b;
-  s.playbackRate.value=1+(Math.random()*0.06-0.03);
+  s.playbackRate.value=1;
   g.gain.value=(SFX_MIX[name]==null?1:SFX_MIX[name]);
   s.connect(g); g.connect(sfxBus(c).in);
   s.start(t);
@@ -654,12 +673,14 @@ function sfxSample(name,c,at){
 /* 이벤트별 재생 — 네 소리 모두 사용자가 직접 녹음한 책 소리를 그대로 쓴다.
    음원이 아직 안 실렸을 때는 다른 소리로 대신하지 않고 조용히 넘어간다. */
 function sfxPlay(name,c,base){
-  sfxSample(name,c,base==null?0.004:base);
+  return sfxSample(name,c,base==null?SFX_LEAD:base);
 }
 function sfx(name){
   if(!SFX.on) return null;
   var c=sfxCtx(); if(!c) return null;
-  sfxPlay(name,c,0.006);
+  if(c.state==='running'){ sfxPlay(name,c); return c; }
+  /* 멈쳤거나(iOS 'interrupted' 포함) 잠든 상태 — resume 이 끝난 뒤에만 한 번 재생한다 */
+  sfxResume(c).then(function(){ if(SFX.on && SFX.ctx===c && c.state==='running') sfxPlay(name,c); });
   return c;
 }
 /* 책등을 살짝 들어올릴 때 — 아주 짧고 여린 스침 (이미 깨워둔 상태에서만) */
@@ -2319,6 +2340,10 @@ function init(){
   /* 첫 사용자 제스처에서 AudioContext 를 깨워 둔다(자동재생 정책) — 이후 hover 에서도 소리가 난다 */
   ["pointerdown","keydown","touchstart"].forEach(function(t){
     document.addEventListener(t,sfxUnlock,{passive:true,once:true});
+  });
+  /* 화면 복귀·페이지 복원·터치·포인터 입력에서 잠든 AudioContext 를 깨워 둔다 */
+  ["visibilitychange","pageshow","touchstart","pointerdown"].forEach(function(t){
+    window.addEventListener(t,sfxKeepAlive,{passive:true});
   });
   /* 책등에 들어가면 들기 소리, 빠져나가면 잠깐 뒤 내려놓는 소리 */
   document.addEventListener("pointerover",function(e){

@@ -580,87 +580,157 @@ var mdhm=function(ts){var d=new Date(ts);return d.getFullYear()+'.'+pad2(d.getMo
 var reduced=function(){return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches};
 var hash=function(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return Math.abs(h)};
 
-/* ---------- 효과음: 종이 스침 · 책 펼침 (Web Audio 로 합성, 오디오 파일 없음) ---------- */
+/* ---------- 효과음: 책 무게 · 종이 스침 (Web Audio 로 합성, 오디오 파일 없음) ---------- */
 var SFX_KEY='bgs.booknook.sfx.v1';
-var SFX={on:true,ctx:null,noise:null,lastLift:0,hoverEl:null};
+var SFX={on:true,ctx:null,lastLift:0,lastDrop:0,hoverEl:null,hoverAt:0,dropTimer:null,muteUntil:0};
+var SFX_GAIN=1.0;    /* 마스터 최종 게인 — 개별 소리 합이 0.35 를 넘지 않게 눌러 두는 안전판 */
 var SFX_SVG_ON='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.9 6.1h2.2L8.3 3.7v8.6L5.1 9.9H2.9z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M10.5 5.7a3.2 3.2 0 0 1 0 4.6M12.2 4.1a5.5 5.5 0 0 1 0 7.8" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>';
 var SFX_SVG_OFF='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.9 6.1h2.2L8.3 3.7v8.6L5.1 9.9H2.9z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M10.7 6.2 13.9 9.4M13.9 6.2 10.7 9.4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>';
 function sfxLoad(){ try{ if(localStorage.getItem(SFX_KEY)==='0') SFX.on=false; }catch(e){} }
 function sfxStore(){ try{ localStorage.setItem(SFX_KEY,SFX.on?'1':'0'); }catch(e){} }
+/* 마스터 버스 — 완만한 컴프레서로 겹침만 살짝 잡아 준다(지직거림·깨짐 방지) */
+function sfxBus(c){
+  if(c.__bnBus) return c.__bnBus;
+  var comp=c.createDynamicsCompressor();
+  comp.threshold.value=-12; comp.knee.value=12; comp.ratio.value=4;
+  comp.attack.value=0.004; comp.release.value=0.20;
+  var g=c.createGain(); g.gain.value=SFX_GAIN;
+  g.connect(comp); comp.connect(c.destination);
+  c.__bnBus={in:g,comp:comp};
+  return c.__bnBus;
+}
+/* 핑크·브라운 노이즈 원본(1.2초 루프) — 날카로운 화이트 노이즈 대신 따뜻한 질감.
+   루프 이음매가 들리지 않도록 양 끝에 12ms 페이드를 넣어 둔다. */
+function sfxNoise(c,kind){
+  var key=kind==='brown'?'__bnBrown':'__bnPink';
+  if(c[key]) return c[key];
+  var n=Math.floor(c.sampleRate*1.2), buf=c.createBuffer(1,n,c.sampleRate), d=buf.getChannelData(0), i, w;
+  if(kind==='brown'){
+    var last=0;
+    for(i=0;i<n;i++){ w=Math.random()*2-1; last=(last+0.02*w)/1.02; d[i]=last*3.4; }
+  }else{
+    var b0=0,b1=0,b2=0;
+    for(i=0;i<n;i++){
+      w=Math.random()*2-1;
+      b0=0.99765*b0+w*0.0990460; b1=0.96300*b1+w*0.2965164; b2=0.57000*b2+w*1.0526913;
+      d[i]=(b0+b1+b2+w*0.1848)*0.16;
+    }
+  }
+  var f=Math.max(16,Math.floor(c.sampleRate*0.012));
+  for(i=0;i<f;i++){ var k=i/f; d[i]*=k; d[n-1-i]*=k; }
+  c[key]=buf; return buf;
+}
 function sfxCtx(){
   if(!SFX.on) return null;
   var c=SFX.ctx;
   if(!c){
     var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null;
     try{ c=SFX.ctx=new AC(); }catch(e){ return null; }
-    try{
-      var n=Math.floor(c.sampleRate*1.2), buf=c.createBuffer(1,n,c.sampleRate), d=buf.getChannelData(0);
-      var b0=0,b1=0,b2=0;
-      for(var i=0;i<n;i++){
-        var w=Math.random()*2-1;
-        b0=0.99765*b0+w*0.0990460; b1=0.96300*b1+w*0.2965164; b2=0.57000*b2+w*1.0526913;
-        d[i]=(b0+b1+b2+w*0.1848)*0.16;   /* 화이트 노이즈를 핑크 노이즈로 */
-      }
-      SFX.noise=buf;
-    }catch(e){}
+    sfxBus(c);
   }
   if(c.state==='suspended'){ try{ c.resume(); }catch(e){} }
   return c;
 }
 function sfxUnlock(){ sfxCtx(); }
-/* 종이 스침 한 번 — 대역이 f 에서 f2 로 내려가는 밴드패스 노이즈 */
-function sfxPaper(o){
-  var c=sfxCtx(); if(!c||!SFX.noise) return;
-  o=o||{};
-  var t0=c.currentTime+0.004, dur=o.dur||0.26, peak=(o.gain==null?0.09:o.gain);
-  var f0=o.f||2400, f1=o.f2||f0*0.5;
-  var src=c.createBufferSource(); src.buffer=SFX.noise; src.loop=true;
-  var bp=c.createBiquadFilter(); bp.type='bandpass'; bp.frequency.setValueAtTime(f0,t0); bp.Q.value=o.q||0.85;
-  bp.frequency.exponentialRampToValueAtTime(Math.max(120,f1),t0+dur);
-  var hp=c.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=o.hp||700;
+/* 종이·나무 스침 한 겹 — 완만한 로우패스(Q 0.6~0.9)로 눌러 300~1600Hz 저·중역만 남긴다.
+   시작·끝은 모두 10~15ms 선형 램프라 클릭·팝이 없다. */
+function sfxSwish(o){
+  var c=o.ctx, t0=c.currentTime+(o.when||0), dur=o.dur||0.24;
+  var f0=Math.max(200,o.f||900), f1=Math.max(160,o.f2||f0*0.6);
+  var peak=o.gain==null?0.08:o.gain;
+  var atk=o.attack||0.014, hold=Math.max(0.02,dur*0.35);
+  var src=c.createBufferSource(); src.buffer=sfxNoise(c,o.noise||'pink'); src.loop=true;
+  var hp=c.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=o.hp||150; hp.Q.value=0.6;
+  var lp=c.createBiquadFilter(); lp.type='lowpass'; lp.Q.value=o.q||0.7;
+  lp.frequency.setValueAtTime(f0,t0);
+  lp.frequency.exponentialRampToValueAtTime(f1,t0+dur);
   var g=c.createGain();
-  g.gain.setValueAtTime(0.0001,t0);
-  g.gain.exponentialRampToValueAtTime(peak,t0+dur*0.18);
-  g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
-  src.connect(bp); bp.connect(hp); hp.connect(g); g.connect(c.destination);
-  src.start(t0,Math.random()*0.7); src.stop(t0+dur+0.06);
-  src.onended=function(){ try{ src.disconnect(); bp.disconnect(); hp.disconnect(); g.disconnect(); }catch(e){} };
+  g.gain.setValueAtTime(0,t0);
+  g.gain.linearRampToValueAtTime(peak,t0+atk);
+  g.gain.linearRampToValueAtTime(peak*0.6,t0+atk+hold);
+  g.gain.linearRampToValueAtTime(0,t0+dur);
+  src.connect(hp); hp.connect(lp); lp.connect(g); g.connect(sfxBus(c).in);
+  src.start(t0,Math.random()*0.6); src.stop(t0+dur+0.03);
+  src.onended=function(){ try{ src.disconnect(); hp.disconnect(); lp.disconnect(); g.disconnect(); }catch(e){} };
 }
-/* 낮은 '툭' — 책이 펼쳐질 때의 몸통 소리 */
+/* 나무·양장본 '툭' — 아래로 떨어지는 짧은 저역 울림 */
 function sfxThump(o){
-  var c=sfxCtx(); if(!c) return;
-  o=o||{};
-  var t0=c.currentTime+0.004, dur=o.dur||0.18;
+  var c=o.ctx, t0=c.currentTime+(o.when||0), dur=o.dur||0.16;
+  var f0=o.f0||110, f1=Math.max(24,o.f1||52), peak=o.gain==null?0.085:o.gain;
+  var atk=o.attack||0.012;
   var osc=c.createOscillator(), lp=c.createBiquadFilter(), g=c.createGain();
-  osc.type='sine';
-  osc.frequency.setValueAtTime(o.f0||172,t0);
-  osc.frequency.exponentialRampToValueAtTime(o.f1||74,t0+dur);
-  lp.type='lowpass'; lp.frequency.value=420;
-  g.gain.setValueAtTime(0.0001,t0);
-  g.gain.exponentialRampToValueAtTime((o.gain==null?0.07:o.gain),t0+0.012);
-  g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
-  osc.connect(lp); lp.connect(g); g.connect(c.destination);
-  osc.start(t0); osc.stop(t0+dur+0.04);
+  osc.type=o.type||'sine';
+  osc.frequency.setValueAtTime(f0,t0);
+  osc.frequency.exponentialRampToValueAtTime(f1,t0+dur);
+  lp.type='lowpass'; lp.frequency.value=o.lp||300; lp.Q.value=0.75;
+  g.gain.setValueAtTime(0,t0);
+  g.gain.linearRampToValueAtTime(peak,t0+atk);
+  g.gain.linearRampToValueAtTime(peak*0.34,t0+atk+(dur-atk)*0.35);
+  g.gain.linearRampToValueAtTime(0,t0+dur);
+  osc.connect(lp); lp.connect(g); g.connect(sfxBus(c).in);
+  osc.start(t0); osc.stop(t0+dur+0.03);
   osc.onended=function(){ try{ osc.disconnect(); lp.disconnect(); g.disconnect(); }catch(e){} };
+}
+/* 이벤트별 조합 — 모든 겹을 오디오 시계에 미리 걸어 두어 타이밍이 흔들리지 않는다 */
+function sfxPlay(name,c,base){
+  var t=base==null?0.006:base, j=0.94+Math.random()*0.12;
+  if(name==='lift'){
+    /* 들기: 책등끼리 스치는 스윽(300~700Hz) + 살짝 뜨며 닿는 툭(115→52Hz) */
+    sfxSwish({ctx:c,when:t,f:780*j,f2:600,dur:0.16,gain:0.430,q:0.8,hp:300});
+    sfxThump({ctx:c,when:t+0.035,f0:115,f1:52,dur:0.15,gain:0.082});
+  }else if(name==='drop'){
+    /* 내려놓기: 선반 나무에 닿는 95→42Hz 묵직한 덤프 + 아주 짧은 종이 안착 질감 */
+    sfxThump({ctx:c,when:t,f0:95,f1:42,dur:0.18,gain:0.240,type:'triangle',lp:240});
+    sfxSwish({ctx:c,when:t,f:640*j,f2:420,dur:0.10,gain:0.180,noise:'brown',hp:250});
+  }else if(name==='open'){
+    /* 펼치기: 600~1600Hz 종이 4겹이 조금씩 엇갈리며 챠-라-락 + 120→60Hz 책등 열림 */
+    sfxSwish({ctx:c,when:t,       f:1500*j,f2:1050,dur:0.18,gain:0.250,q:0.75,hp:420});
+    sfxSwish({ctx:c,when:t+0.055, f:1250*j,f2:880, dur:0.16,gain:0.215,q:0.8,hp:420});
+    sfxSwish({ctx:c,when:t+0.115, f:1600*j,f2:1150,dur:0.15,gain:0.190,q:0.7,hp:450});
+    sfxSwish({ctx:c,when:t+0.185, f:1000*j,f2:720, dur:0.24,gain:0.230,q:0.85,hp:380});
+    sfxThump({ctx:c,when:t+0.045,f0:120,f1:60,dur:0.32,gain:0.045});
+  }else if(name==='page'){
+    /* 장 넘김: 700~1500Hz 부드러운 한 장 + 아주 여린 안착 */
+    sfxSwish({ctx:c,when:t,f:1600*j,f2:820,dur:0.24,gain:0.310,q:0.75,hp:450});
+    sfxThump({ctx:c,when:t+0.02,f0:112,f1:74,dur:0.12,gain:0.070});
+  }
+}
+function sfx(name){
+  if(!SFX.on) return null;
+  var c=sfxCtx(); if(!c) return null;
+  sfxPlay(name,c,0.006);
+  return c;
 }
 /* 책등을 살짝 들어올릴 때 — 아주 짧고 여린 스침 (이미 깨워둔 상태에서만) */
 function sfxLift(){
   if(!SFX.on||!SFX.ctx) return;
-  var now=Date.now(); if(now-SFX.lastLift<110) return; SFX.lastLift=now;
-  sfxPaper({f:2500+Math.random()*500,f2:1500,dur:0.17,gain:0.16,hp:900,q:0.7});
+  var now=Date.now(); if(now<SFX.muteUntil) return;
+  if(now-SFX.lastLift<130) return; SFX.lastLift=now;
+  sfx('lift');
 }
-/* 책이 앞으로 나와 펼쳐질 때 — 스침 + 몸통 + 마무리 스침 */
-function sfxOpenBook(){
-  if(!SFX.on) return;
-  sfxPaper({f:2100,f2:900,dur:0.34,gain:0.42,hp:620,q:0.7});
-  setTimeout(function(){ sfxThump({gain:0.16}); },70);
-  setTimeout(function(){ sfxPaper({f:3000,f2:1600,dur:0.16,gain:0.22,hp:1100,q:0.9}); },185);
+/* 책을 제자리에 내려놓을 때 — hover 가 충분히 머문 경우에만, 스로틀 걸어 조용하게 */
+function sfxDrop(){
+  if(!SFX.on||!SFX.ctx) return;
+  var now=Date.now(); if(now<SFX.muteUntil) return;
+  if(now-SFX.lastDrop<180) return; SFX.lastDrop=now;
+  sfx('drop');
 }
+/* 책등에서 빠져나갈 때 바로 울리지 않고 잠깐 기다린다 — 옆 책으로 옮겨간 경우는 조용히 */
+function sfxArmDrop(){
+  if(!SFX.on||!SFX.hoverEl) return;
+  var dwell=Date.now()-SFX.hoverAt;
+  SFX.hoverEl=null;
+  if(SFX.dropTimer) clearTimeout(SFX.dropTimer);
+  SFX.dropTimer=setTimeout(function(){
+    SFX.dropTimer=null;
+    if(SFX.hoverEl||dwell<120) return;
+    sfxDrop();
+  },80);
+}
+/* 책이 앞으로 나와 펼쳐질 때 — 펼침 소리 동안 hover 소리는 잠시 잠근다 */
+function sfxOpenBook(){ SFX.muteUntil=Date.now()+320; sfx('open'); }
 /* 장을 넘길 때 */
-function sfxPageTurn(){
-  if(!SFX.on) return;
-  sfxPaper({f:3200,f2:1200,dur:0.24,gain:0.34,hp:800,q:0.65});
-}
+function sfxPageTurn(){ sfx('page'); }
 function renderSfxBtn(){
   var b=$('#sfxBtn'); if(!b) return;
   b.setAttribute('aria-pressed',SFX.on?'true':'false');
@@ -672,6 +742,52 @@ function renderSfxBtn(){
 function sfxToggle(){
   SFX.on=!SFX.on; sfxStore(); renderSfxBtn();
   if(SFX.on) sfxPageTurn();
+}
+/* ---------- 효과음 오프라인 렌더/검증(배포 전 확인용) ---------- */
+function sfxAnalyse(buf){
+  var d=buf.getChannelData(0), n=d.length, peak=0, sum=0, clip=0, i, a;
+  for(i=0;i<n;i++){ a=Math.abs(d[i]); if(a>peak) peak=a; sum+=d[i]*d[i]; if(a>=0.999) clip++; }
+  var al=Math.exp(-2*Math.PI*1600/buf.sampleRate), y=0, low=0;
+  for(i=0;i<n;i++){ y=(1-al)*d[i]+al*y; low+=y*y; }
+  /* 2048 샘플 Hann 윈도우 FFT 평균으로 대역별 에너지 비중 계산 */
+  var N=2048, half=N/2, re=new Float64Array(N), im=new Float64Array(N);
+  var be=[0,0,0,0], start, k, j, tr, ti, len, ang, wr, wi, cr, ci, nn, mag, f, binHz=buf.sampleRate/N, tot=0;
+  for(start=0;start+N<=n;start+=half){
+    for(i=0;i<N;i++){ re[i]=d[start+i]*(0.5-0.5*Math.cos(2*Math.PI*i/(N-1))); im[i]=0; }
+    for(i=1,j=0;i<N;i++){ nn=N>>1; for(;j&nn;nn>>=1) j^=nn; j^=nn; if(i<j){ tr=re[i];re[i]=re[j];re[j]=tr; ti=im[i];im[i]=im[j];im[j]=ti; } }
+    for(len=2;len<=N;len<<=1){
+      ang=-2*Math.PI/len; wr=Math.cos(ang); wi=Math.sin(ang);
+      for(i=0;i<N;i+=len){
+        cr=1; ci=0;
+        for(k=0;k<len/2;k++){
+          var ur=re[i+k], ui=im[i+k];
+          var vr=re[i+k+len/2]*cr-im[i+k+len/2]*ci;
+          var vi=re[i+k+len/2]*ci+im[i+k+len/2]*cr;
+          re[i+k]=ur+vr; im[i+k]=ui+vi;
+          re[i+k+len/2]=ur-vr; im[i+k+len/2]=ui-vi;
+          nn=cr*wr-ci*wi; ci=cr*wi+ci*wr; cr=nn;
+        }
+      }
+    }
+    for(k=1;k<half;k++){
+      mag=re[k]*re[k]+im[k]*im[k]; f=k*binHz;
+      if(f<250) be[0]+=mag; else if(f<1600) be[1]+=mag; else if(f<4000) be[2]+=mag; else be[3]+=mag;
+    }
+  }
+  for(i=0;i<4;i++) tot+=be[i];
+  return {
+    peak:peak, rms:Math.sqrt(sum/n), dbfs:20*Math.log10(peak||1e-6),
+    lowRatio:sum?low/sum:0, clip:clip,
+    band:{low:tot?be[0]/tot:0,mid:tot?be[1]/tot:0,high:tot?be[2]/tot:0,top:tot?be[3]/tot:0},
+    first:Math.abs(d[0]), last:Math.abs(d[n-1]), seconds:n/buf.sampleRate
+  };
+}
+function sfxRenderOffline(name){
+  var AC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  if(!AC) return Promise.reject(new Error('no OfflineAudioContext'));
+  var sr=44100, c=new AC(1,Math.round(sr*1.5),sr);
+  sfxPlay(name||'page',c,0.01);
+  return c.startRendering().then(function(buf){ return sfxAnalyse(buf); });
 }
 
 /* ---------- 상수 ---------- */
@@ -2242,13 +2358,23 @@ function init(){
   ["pointerdown","keydown","touchstart"].forEach(function(t){
     document.addEventListener(t,sfxUnlock,{passive:true,once:true});
   });
+  /* 책등에 들어가면 들기 소리, 빠져나가면 잠깐 뒤 내려놓는 소리 */
   document.addEventListener("pointerover",function(e){
     if(drag) return;
     var sp=e.target&&e.target.closest?e.target.closest(".spine"):null;
-    if(!sp){ SFX.hoverEl=null; return; }
+    if(!sp){ sfxArmDrop(); return; }
     if(sp===SFX.hoverEl) return;
-    SFX.hoverEl=sp;
+    if(SFX.dropTimer){ clearTimeout(SFX.dropTimer); SFX.dropTimer=null; }
+    SFX.hoverEl=sp; SFX.hoverAt=Date.now();
     sfxLift();
+  },{passive:true});
+  document.addEventListener("pointerout",function(e){
+    if(drag) return;
+    var sp=e.target&&e.target.closest?e.target.closest(".spine"):null;
+    if(!sp) return;
+    var to=e.relatedTarget&&e.relatedTarget.closest?e.relatedTarget.closest(".spine"):null;
+    if(to) return;   /* 옆 책등으로 넘어간 경우는 내려놓기 없이 새 들기 소리만 */
+    if(sp===SFX.hoverEl) sfxArmDrop();
   },{passive:true});
   var q=$("#q");
   if(q){
@@ -2309,6 +2435,13 @@ window.__booknook={
   cloud:function(){ return {mode:cloud.mode,uid:cloud.user?cloud.user.uid:null,email:cloud.user?cloud.user.email:null,clientId:cloud.clientId}; },
   drive:function(){ return {state:drive.state,token:!!drive.token,fileId:drive.fileId,lastAt:drive.lastAt,webLink:drive.webLink}; },
   save:saveNow,
+  sfx:{
+    on:function(){ return SFX.on; },
+    busy:function(){ return !!SFX.ctx; },
+    state:function(){ return SFX.ctx?SFX.ctx.state:null; },
+    play:function(n){ return sfx(n||"page"); },
+    render:function(n){ return sfxRenderOffline(n||"page"); }
+  },
   backup:function(){ return driveBackup(true); },
   restore:function(){ return driveRestore(true); },
   exportJSON:exportJSON,

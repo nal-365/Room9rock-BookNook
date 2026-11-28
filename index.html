@@ -651,8 +651,8 @@ function sfxPlay(name,c,base){
     sfxThump({ctx:c,when:t+0.045, f0:115*j,f1:58, dur:0.34, gain:0.048,type:'sine',    lp:220,attack:0.030});
   }else if(name==='page'){
     /* 장 넘김: 부드러운 2단 목/종이 탭 — 230→135Hz sine + 40ms 뒤 170→95Hz triangle */
-    sfxThump({ctx:c,when:t,      f0:230*j,f1:135,dur:0.15,gain:0.183,type:'sine',    lp:760,attack:0.012});
-    sfxThump({ctx:c,when:t+0.040,f0:170*j,f1:95, dur:0.13,gain:0.104,type:'triangle',lp:480,attack:0.012});
+    sfxThump({ctx:c,when:t,      f0:230*j,f1:135,dur:0.15,gain:0.220,type:'sine',    lp:760,attack:0.012});
+    sfxThump({ctx:c,when:t+0.040,f0:170*j,f1:95, dur:0.13,gain:0.125,type:'triangle',lp:480,attack:0.012});
   }
 }
 function sfx(name){

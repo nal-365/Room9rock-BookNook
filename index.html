@@ -202,16 +202,20 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
 
 /* ---------- 펼친 책 (book spread) ---------- */
 .bookstage{position:relative;margin:2px auto 0;max-width:1160px}
-/* 책 인덱스 탭 — 책 바깥 위쪽 여백에 떠 있는 형태. 책 종이·가죽 테두리를 파고들지 않는다 */
-.bmtabs{display:flex;align-items:flex-end;gap:6px;margin:0 0 10px 18px;position:relative;z-index:3}
-.bmtab{height:30px;padding:0 16px 1px;border-radius:9px 9px 4px 4px;font-size:12px;color:#7F7969;
-  background:linear-gradient(#F4EFE2,#EAE3D3);border:1px solid rgba(150,132,104,.28);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 5px -4px rgba(80,60,35,.40);
-  transform:none;transition:transform .18s,background .18s,color .18s,box-shadow .18s,border-color .18s}
-.bmtab:hover{transform:translateY(-1px);color:#4A463C;border-color:rgba(150,132,104,.36);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 5px 9px -6px rgba(80,60,35,.5)}
-.bmtab.on{background:linear-gradient(#FFFDF8,#FBF6E9);color:#37342C;font-weight:600;border-color:rgba(150,132,104,.34);
-  box-shadow:inset 0 1px 0 #fff,0 5px 10px -6px rgba(80,60,35,.5)}
+/* 책 인덱스 탭 — 책 위쪽 테두리에 여백 없이 딱 붙은 실제 인덱스 탭.
+   아래 여백 0이라 책 테두리와 맞닿고, 음수 마진·translateY로 종이 안을 파고들지 않는다.
+   아래쪽은 직각 + border-bottom 없음 → 책 표지선이 탭 밑에서 끊기지 않고 종이로 이어진다.
+   활성 탭은 책 종이색(#FFFCF4)으로 끝나 책 위에 얹힌 듯 이어지고, z-index로 책 테두리선을 덮는다. */
+.bmtabs{display:flex;align-items:flex-end;gap:6px;margin:0 0 0 18px;position:relative;z-index:3}
+.bmtab{height:30px;padding:0 16px;border-radius:9px 9px 0 0;font-size:12px;color:#7F7969;
+  background:linear-gradient(#F3EEE1,#E9E2D1);border:1px solid rgba(150,132,104,.30);border-bottom:0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),-1px 0 6px -5px rgba(80,60,35,.55);
+  transform:none;transition:background .18s,color .18s,box-shadow .18s,border-color .18s}
+.bmtab:hover{color:#4A463C;border-color:rgba(150,132,104,.40);
+  background:linear-gradient(#FBF7EE,#EDE6D6);
+  box-shadow:inset 0 1px 0 #fff,-1px 0 7px -5px rgba(80,60,35,.55)}
+.bmtab.on{background:linear-gradient(#FFFEFA,#FFFCF4);color:#37342C;font-weight:600;border-color:rgba(146,128,100,.30);
+  box-shadow:inset 0 1px 0 #fff,-1px 0 9px -6px rgba(80,60,35,.6)}
 .bmtab .n{font-size:10px;opacity:.5;margin-left:5px;font-variant-numeric:tabular-nums}
 
 .book{position:relative;background:#FFFCF4;border-radius:4px 9px 9px 4px;perspective:5200px;
@@ -447,8 +451,8 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
   .face.l,.face.r{border-radius:6px;box-shadow:none}
   .spread:before,.spread:after{display:none}
   .leaf,.edge{display:none}
-  .bmtabs{margin-left:14px;margin-bottom:9px}
-  .bmtab{height:28px;padding:0 14px 1px}
+  .bmtabs{margin-left:14px;margin-bottom:0}
+  .bmtab{height:28px;padding:0 14px}
   .face.l .foli{left:20px}
   .face.r .foli{right:20px}
   .bookfoot{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
@@ -594,10 +598,12 @@ var SFX_KEY='bgs.booknook.sfx.v1';
 var SFX_FILES={lift:'sounds/book-lift.wav?v=2',drop:'sounds/book-place.wav?v=2',open:'sounds/book-page-turn.wav?v=2',page:'sounds/book-page-turn.wav?v=2'};
 var SFX_LEAD=0.008;  /* 재생 예약 여유 — 버퍼 언더런으로 생기는 초입 클릭을 막는다 */
 /* 파일 피크는 다듬을 때 이미 맞춰 두었고, 여기서는 '얼마나 크게 들릴지'만 조절한다 */
-var SFX_MIX={lift:0.60,drop:1.00,open:1.00,page:1.00};
+var SFX_MIX={lift:0.75,drop:1.00,open:1.00,page:1.00};
 var SFX={on:true,ctx:null,buf:{},loading:false,loaded:false,fail:0,
          lastLift:0,lastDrop:0,hoverEl:null,hoverAt:0,dropTimer:null,muteUntil:0};
-var SFX_GAIN=1.0;    /* 마스터 최종 게인 */
+/* 마스터 최종 게인 — 원본 WAV 피크가 −17 ~ −18.5 dBFS 라 1.4배(+2.9 dB)로 올려도
+   실제 기기 스피커에서 또렷하게 들리고 −14 dBFS 아래로 남아 클리핑이 없다 */
+var SFX_GAIN=1.4;
 var SFX_SVG_ON='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.9 6.1h2.2L8.3 3.7v8.6L5.1 9.9H2.9z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M10.5 5.7a3.2 3.2 0 0 1 0 4.6M12.2 4.1a5.5 5.5 0 0 1 0 7.8" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>';
 var SFX_SVG_OFF='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.9 6.1h2.2L8.3 3.7v8.6L5.1 9.9H2.9z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M10.7 6.2 13.9 9.4M13.9 6.2 10.7 9.4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>';
 function sfxLoad(){ try{ if(localStorage.getItem(SFX_KEY)==='0') SFX.on=false; }catch(e){} }
@@ -622,11 +628,18 @@ function sfxEnsureCtx(){
   return c;
 }
 /* AudioContext 를 깨우는 한 곳 — suspended·iOS interrupted 모두 여기를 거친다.
-   이미 깨우는 중이면 같은 Promise 를 돌려줘 resume 이 겹치지 않는다. */
+   주의: 제스처(클릭·터치) 밖에서 부른 resume() 은 크롬이 영영 pending 인 Promise 로 붙들어 두기도 한다.
+   그 Promise 를 계속 재사용하면 이후 진짜 클릭이 와도 resume 을 다시 시도하지 못해 소리가 영영 안 난다.
+   그래서 같은 Promise 는 400ms 까지만 재사용하고, 그 뒤에는 버려서 다음 제스처에서 새로 시도한다. */
 function sfxResume(c){
   c=c||sfxEnsureCtx(); if(!c) return Promise.resolve(false);
   if(c.state==='running') return Promise.resolve(true);
-  if(c.__bnResuming) return c.__bnResuming;
+  var now=Date.now();
+  /* 사용자 제스처가 살아 있는 동안(클릭·탭·키)에는 대기 중인 Promise 가 있어도 반드시 새로 resume() 한다.
+     그 순간이 아니면(호버 등) 영영 pending 인 Promise 로 붙들리지 않도록 400ms 뒤 버린다. */
+  var act=!!(navigator.userActivation && navigator.userActivation.isActive);
+  if(!act && c.__bnResuming && now-(c.__bnResumeAt||0)<400) return c.__bnResuming;
+  c.__bnResumeAt=now;
   var p; try{ p=c.resume(); }catch(e){ p=null; }
   c.__bnResuming=Promise.resolve(p).then(function(){ c.__bnResuming=null; return c.state==='running'; },
                                         function(){ c.__bnResuming=null; return false; });
@@ -654,12 +667,18 @@ function sfxPreload(){
       .then(function(){ if(--left===0){ SFX.loaded=true; SFX.loading=false; } });
   });
 }
-function sfxUnlock(){ sfxCtx(); sfxResume(); sfxPreload(); }
+function sfxUnlock(){
+  var c=sfxEnsureCtx(); if(!c) return;
+  sfxResume(c); sfxPreload();
+}
 /* 녹음 한 겹 재생 — 속도는 원본 그대로(playbackRate 1.0).
-   짧은 버퍼를 재생마다 리샘플링하면 사파리·모바일에서 미세 클릭·깨짐이 생길 수 있어 흔들지 않는다. */
+   짧은 버퍼를 재생마다 리샘플링하면 사파리·모바일에서 미세 클릭·깨짐이 생길 수 있어 흔들지 않는다.
+   컨텍스트가 잠들어 있어도 '지금 이 제스처 안에서' 예약한다 — resume() 완료를 기다렸다가 예약하면
+   첫 클릭·터치의 사용자 제스처가 끊겨 소리가 통째로 사라진다(2026-11-28 수정). */
 function sfxSample(name,c,at){
   var b=SFX.buf[name]; if(!b) return false;
-  if(c.state!=='running') return false;
+  var asleep=(c.state!=='running');
+  if(asleep) sfxResume(c);
   var s=c.createBufferSource(), g=c.createGain();
   var t=c.currentTime+(at==null?SFX_LEAD:at);
   s.buffer=b;
@@ -668,6 +687,9 @@ function sfxSample(name,c,at){
   s.connect(g); g.connect(sfxBus(c).in);
   s.start(t);
   s.onended=function(){ try{ s.disconnect(); g.disconnect(); }catch(e){} };
+  /* 정말 깨어나지 못한 경우(제스처 없는 호버뿐이었을 때 등)에는 0.5초 뒤 버려
+     나중에 엉뚱한 시점에 뒤늦게 울리는 일이 없게 한다 */
+  if(asleep) setTimeout(function(){ if(c.state!=='running'){ try{ s.stop(); }catch(e){} } },500);
   return true;
 }
 /* 이벤트별 재생 — 네 소리 모두 사용자가 직접 녹음한 책 소리를 그대로 쓴다.
@@ -678,9 +700,8 @@ function sfxPlay(name,c,base){
 function sfx(name){
   if(!SFX.on) return null;
   var c=sfxCtx(); if(!c) return null;
-  if(c.state==='running'){ sfxPlay(name,c); return c; }
-  /* 멈쳤거나(iOS 'interrupted' 포함) 잠든 상태 — resume 이 끝난 뒤에만 한 번 재생한다 */
-  sfxResume(c).then(function(){ if(SFX.on && SFX.ctx===c && c.state==='running') sfxPlay(name,c); });
+  /* 제스처 안에서 동기로 예약한다 — resume() 결과를 기다리지 않는다 */
+  sfxPlay(name,c);
   return c;
 }
 /* 책등을 살짝 들어올릴 때 — 아주 짧고 여린 스침 (이미 깨워둔 상태에서만) */

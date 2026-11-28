@@ -314,8 +314,6 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
 .pvlbl.runtitle{font-size:11px;letter-spacing:.04em;text-transform:none;color:var(--mute);min-width:0;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pvst{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--mute);letter-spacing:.02em}
 .pvst .dotx{width:6px;height:6px}
-.pvh{font-family:var(--serif);font-size:19px;font-weight:700;margin:0 0 4px;letter-spacing:.01em}
-.pvsub{font-size:11.5px;color:var(--mute);margin:0 0 14px;line-height:1.6}
 .cflds{display:flex;flex-direction:column;gap:11px;min-width:0}
 .cflds .bigf,.cflds .fld{min-width:0}
 .cflds .grid2{gap:10px 14px}
@@ -1429,8 +1427,6 @@ function tocFace(b){
   if(b.finishedAt) meta.push('<span>완독 <b>'+esc(String(b.finishedAt).replace(/-/g,'.'))+'</b></span>');
   return '<div class="pvhead"><span class="pvlbl">목차</span>'
       +'<button type="button" class="pillbtn" id="addCh">+ 장 추가</button></div>'
-    +'<h2 class="pvh">차례</h2>'
-    +'<p class="pvsub">장을 적으면 그 장에 들어가는 페이지가 목차 아래에 차례로 묶여요. 장 번호나 쪽수를 누르면 첫 페이지로 넘어가요.</p>'
     +(b.chapters.length?'<ol class="chlist">'+chapterRows(b)+'</ol>'
       :'<div class="blank">아직 목차가 없어요. <b>+ 장 추가</b>로 첫 장을 적어 보세요.</div>')
     +'<div class="pcolophon">'+meta.join('')+'</div>';

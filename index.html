@@ -74,7 +74,7 @@ img{-webkit-user-drag:none}
 .appbar-in{max-width:1380px;margin:0 auto;padding:13px 22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{display:flex;flex-direction:column;gap:1px;margin-right:4px;min-width:0}
 .brand b{font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.005em;white-space:nowrap}
-.brand span{font-size:9px;letter-spacing:.24em;color:var(--mute);white-space:nowrap}
+.brand span{font-size:9px;letter-spacing:.16em;color:var(--mute);white-space:nowrap}
 .search{position:relative;display:flex;align-items:center;gap:8px;width:236px;height:38px;padding:0 14px;background:var(--card);border:1px solid var(--line);border-radius:999px;transition:border-color .18s,box-shadow .18s}
 .search:focus-within{border-color:#C9D6CE;box-shadow:0 0 0 3px rgba(120,145,130,.12)}
 .search svg{flex:0 0 auto;opacity:.45}
@@ -88,6 +88,7 @@ img{-webkit-user-drag:none}
 .fpill.on .cnt{opacity:.8}
 .dotx{width:6px;height:6px;border-radius:50%;flex:0 0 auto}
 .spacer{flex:1 1 auto;min-width:8px}
+.appbar-actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex:0 0 auto}
 .syncbtn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12px;color:var(--ink2);max-width:230px;transition:border-color .16s,background .16s}
 .syncbtn:hover{border-color:var(--line3);background:#FCFBF8}
 .syncbtn .sd{width:6px;height:6px;border-radius:50%;background:#B9C4BD;flex:0 0 auto}
@@ -468,7 +469,7 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
   .footline{font-size:10.5px}
 }
 @media (max-width:560px){
-  .brand span{display:none}
+  .brand span{display:block;font-size:8px;letter-spacing:.12em}
   #addBook{margin-left:auto}
   .bv-meta{display:none}
   .ordgrp{padding-left:6px}
@@ -513,8 +514,10 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
     </div>
     <div class="spacer"></div>
     <button class="syncbtn" id="syncBtn" type="button" aria-haspopup="menu"></button>
-    <button class="primary" id="addBook" type="button">+ 새 책 추가</button>
-    <button class="iconbtn" id="moreBtn" type="button" aria-label="더 보기" aria-haspopup="menu">⋯</button>
+    <div class="appbar-actions">
+      <button class="primary" id="addBook" type="button">+ 새 책 추가</button>
+      <button class="iconbtn" id="moreBtn" type="button" aria-label="더 보기" aria-haspopup="menu">⋯</button>
+    </div>
   </div>
 </header>
 

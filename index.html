@@ -81,11 +81,11 @@ img{-webkit-user-drag:none}
 /* ---------- 상단 바 ---------- */
 .appbar{position:sticky;top:0;z-index:40;background:rgba(239,236,230,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .appbar-in{max-width:1380px;margin:0 auto;padding:13px 22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:9px;margin-right:4px;min-width:0}
+.brand{display:flex;align-items:center;gap:9px;margin-right:4px;min-width:0;text-align:left}
 .brandico{flex:0 0 auto;width:33px;height:33px;border-radius:9px;display:block;box-shadow:0 1px 2px rgba(60,50,35,.13);-webkit-user-select:none;user-select:none}
 .brandtxt{display:flex;flex-direction:column;gap:1px;min-width:0}
 .brand b{font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.005em;white-space:nowrap}
-.brand span{font-size:9px;letter-spacing:.16em;color:var(--mute);white-space:nowrap}
+.brand .brandsub{font-size:9px;letter-spacing:.16em;color:var(--mute);white-space:nowrap}
 .search{position:relative;display:flex;align-items:center;gap:8px;width:236px;height:38px;padding:0 14px;background:var(--card);border:1px solid var(--line);border-radius:999px;transition:border-color .18s,box-shadow .18s}
 .search:focus-within{border-color:#C9D6CE;box-shadow:0 0 0 3px rgba(120,145,130,.12)}
 .search svg{flex:0 0 auto;opacity:.45}
@@ -199,17 +199,14 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
 /* ---------- 책 뷰 ---------- */
 #bookScreen{animation:bookOpen .46s cubic-bezier(.2,.72,.24,1) both;transform-origin:left center}
 @keyframes bookOpen{from{opacity:0;transform:perspective(1500px) rotateY(-8deg) translateY(10px) scale(.987)}to{opacity:1;transform:none}}
-.bv-top{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
-.bv-crumb{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);min-width:0}
-.bv-crumb .t{color:var(--ink2);font-weight:600;font-family:var(--serif);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}
-.bv-crumb .sep{color:var(--line3)}
-.bv-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.bv-meta{font-size:11.5px;color:var(--mute);font-variant-numeric:tabular-nums}
-.ordgrp{display:inline-flex;align-items:center;gap:2px;height:30px;padding:0 4px 0 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:11px;color:var(--mute)}
-.ordgrp span{padding-right:4px}
-.ordgrp button{width:24px;height:24px;border-radius:7px;color:var(--ink2);font-size:12px;display:grid;place-items:center}
-.ordgrp button:hover:not(:disabled){background:var(--bg2)}
-.ordgrp button:disabled{opacity:.3;cursor:default}
+.bv-top{display:flex;align-items:center;gap:12px 10px;margin-bottom:16px}
+.bv-crumb{flex:1 1 auto;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);min-width:0}
+.bv-crumb .st{flex:0 0 auto;white-space:nowrap}
+.bv-crumb .t{flex:0 1 auto;min-width:0;color:var(--ink2);font-weight:600;font-family:var(--serif);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
+.bv-crumb .a{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:26vw}
+.bv-crumb .sep{flex:0 0 auto;color:var(--line3)}
+.bv-right{flex:0 0 auto;margin-left:auto;display:flex;align-items:center;gap:10px}
+.bv-meta{font-size:11.5px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* ---------- 펼친 책 (book spread) ---------- */
 .bookstage{position:relative;margin:2px auto 0;max-width:1160px}
@@ -499,19 +496,18 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
   .footline{font-size:10.5px}
 }
 @media (max-width:560px){
-  .brand span{display:block;font-size:8px;letter-spacing:.12em}
+  .brand .brandsub{display:block;font-size:8px;letter-spacing:.12em}
   .brand{gap:7px}
   .brandico{width:26px;height:26px;border-radius:7px}
   #addBook{margin-left:auto}
   .bv-meta{display:none}
-  .ordgrp{padding-left:6px}
-  .ordgrp span{display:none}
   .filters{gap:5px;width:100%;order:6}
   .fpill{height:31px;padding:0 10px;font-size:11.5px}
   .syncbtn{height:31px;font-size:11px;padding:0 10px}
   .primary{height:33px;padding:0 13px;font-size:12px}
   .iconbtn{width:31px;height:31px}
-  .bv-crumb .t{max-width:46vw}
+  .bv-crumb .t{max-width:42vw}
+  .bv-crumb .a{max-width:22vw}
   .page{padding:16px 14px 14px}
   .qtext{font-size:16px}
   .chrow{flex-wrap:wrap;gap:6px 8px}
@@ -533,7 +529,7 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
 <body>
 <header class="appbar">
   <div class="appbar-in">
-    <div class="brand"><img class="brandico" src="favicon.png?v=2" alt="" width="33" height="33" aria-hidden="true"><div class="brandtxt"><b>방구석 작업실</b><span>READ • THINK • REMEMBER</span></div></div>
+    <button type="button" class="brand" id="homeBtn" aria-label="서재로 돌아가기" title="서재로"><img class="brandico" src="favicon.png?v=2" alt="" width="33" height="33" aria-hidden="true"><span class="brandtxt"><b>방구석 작업실</b><span class="brandsub">READ • THINK • REMEMBER</span></span></button>
     <label class="search">
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.6" stroke="currentColor" stroke-width="1.3"/><path d="M10.4 10.4 14 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
       <input id="q" type="search" placeholder="제목 · 저자로 찾기" aria-label="제목이나 저자로 찾기" autocomplete="off">
@@ -1231,10 +1227,6 @@ function backToShelf(){
 /* ============================================================
    3) 책 뷰 — 표지 / 목차 / 내용
    ============================================================ */
-function bookIndex(id){
-  for(var i=0;i<S.books.length;i++){ if(S.books[i].id===id) return i; }
-  return -1;
-}
 function dateVal(v){ return /^\d{4}-\d{2}-\d{2}$/.test(String(v||''))?v:''; }
 
 function renderBook(){
@@ -1242,19 +1234,13 @@ function renderBook(){
   if(!b){ backToShelf(); return; }
   clampPos(b);
   var st=STATUS[b.status]||STATUS.want;
-  var idx=bookIndex(b.id);
   var bs=$('#bookScreen');
   bs.innerHTML=
     '<div class="bv-top">'
-      +'<button type="button" class="pillbtn" id="backBtn">‹ 서재로</button>'
-      +'<div class="bv-crumb"><span class="dotx" style="background:'+st.dot+'"></span><span>'+st.label+'</span>'
-        +'<span class="sep">·</span><span class="t" id="crumbTitle">'+esc(b.title||'제목 없는 책')+'</span>'
-        +(b.author?'<span class="sep">·</span><span>'+esc(b.author)+'</span>':'')+'</div>'
-      +'<div class="bv-right"><span class="bv-meta">필사 '+b.notes.length+'장</span>'
-        +'<div class="ordgrp" role="group" aria-label="서재 순서"><span>서재 순서</span>'
-          +'<button type="button" data-ord="-1" aria-label="서재에서 앞으로"'+(idx<=0?' disabled':'')+'>←</button>'
-          +'<button type="button" data-ord="1" aria-label="서재에서 뒤로"'+(idx>=S.books.length-1?' disabled':'')+'>→</button>'
-        +'</div></div>'
+      +'<div class="bv-crumb"><span class="dotx" style="background:'+st.dot+'"></span><span class="st">'+st.label+'</span>'
+        +'<span class="sep">·</span><span class="t" id="crumbTitle" title="'+esc(b.title||'제목 없는 책')+'">'+esc(b.title||'제목 없는 책')+'</span>'
+        +(b.author?'<span class="sep">·</span><span class="a">'+esc(b.author)+'</span>':'')+'</div>'
+      +'<div class="bv-right"><span class="bv-meta">필사 '+b.notes.length+'장</span></div>'
     +'</div>'
     +'<div class="bookstage">'
       +'<div class="bmtabs" id="bookTabs" role="tablist">'+tabsHTML(b)+'</div>'
@@ -1625,14 +1611,6 @@ function setStatus(b,k){
   if(!b||!STATUS[k]||b.status===k) return;
   b.status=k; touch(); renderBook();
   toast('‘'+STATUS[k].label+'’으로 바꿨어요.');
-}
-function moveBookBy(d){
-  var b=curBook(); if(!b) return;
-  var i=bookIndex(b.id), j=i+d;
-  if(i<0||j<0||j>=S.books.length) return;
-  S.books.splice(j,0,S.books.splice(i,1)[0]);
-  touch(); renderBook();
-  toast('서재에서 '+(j+1)+'번째로 옮겼어요.');
 }
 function addChapter(){
   var b=curBook(); if(!b) return;
@@ -2483,7 +2461,7 @@ function setColor(c){
 function onClick(e){
   var t=e.target, el;
   if(chLastDrag && Date.now()-chLastDrag<350){ chLastDrag=0; return; }
-  if((el=t.closest("#backBtn"))){ backToShelf(); return; }
+  if((el=t.closest("#homeBtn"))){ if(ui.openId) backToShelf(); else window.scrollTo({top:0,behavior:reduced()?'auto':'smooth'}); return; }
   if((el=t.closest("#addBook"))){ addBook(); return; }
   if((el=t.closest("#moreBtn"))){ toggleMenu(el); return; }
   if((el=t.closest("#sfxBtn"))){ sfxToggle(); return; }
@@ -2509,7 +2487,6 @@ function onClick(e){
   if((el=t.closest("#coverPick"))){ var cf=$("#coverFile"); if(cf) cf.click(); return; }
   if((el=t.closest("#coverClear"))){ var b=curBook(); if(b){ b.cover=""; touch(); renderBook(); toast("표지 사진을 지웠어요."); } return; }
   if((el=t.closest("#delBook"))){ delBook(); return; }
-  if((el=t.closest("[data-ord]"))){ moveBookBy(Number(el.getAttribute("data-ord"))); return; }
   if((el=t.closest("#addCh"))){ addChapter(); return; }
   if((el=t.closest("[data-cadd]"))){ addNote({chapterId:el.getAttribute("data-cadd")}); return; }
   if((el=t.closest("[data-cjump]"))){ goChapter(el.getAttribute("data-cjump")); return; }

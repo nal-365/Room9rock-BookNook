@@ -1529,6 +1529,53 @@ function turnBy(d){
   goPage(to,d);
 }
 
+/* ---------- 손가락으로 좌우로 밀어 장 넘기기 (터치 기기) ----------
+   책 펼침·단면 면 위를 왼쪽으로 밀면 다음, 오른쪽으로 밀면 이전 장(넓은 화면은 이전·다음 펼침)으로 넘어간다.
+   · 목차 드래그 핸들·입력 칸·가로 스크롤 상자 안에서는 손대지 않는다
+   · 세로로 더 움직이면 스크롤 의도로 보고 스와이프를 포기한다 */
+var swipe={id:null,x0:0,y0:0,axis:''};
+function swipeBlocked(el){
+  if(!el||!el.closest||!el.closest('#bookFrame')) return true;
+  if(el.closest('.chdrag,input,select,a,button,[contenteditable="true"]')) return true;
+  var ta=el.closest('textarea');
+  if(ta&&ta===document.activeElement) return true;   /* 입력 중인 글상자는 건드리지 않는다 */
+  for(var n=el;n&&n.id!=='bookFrame';n=n.parentElement){
+    if(n.scrollWidth>n.clientWidth+4){
+      var ox='';
+      try{ ox=getComputedStyle(n).overflowX; }catch(err){}
+      if(ox==='auto'||ox==='scroll'||n.tagName==='TEXTAREA') return true;
+    }
+  }
+  return false;
+}
+document.addEventListener('touchstart',function(e){
+  if(e.touches.length!==1||!ui.openId){ swipe.id=null; return; }
+  if(swipeBlocked(e.target)){ swipe.id=null; return; }
+  var t=e.touches[0];
+  swipe.id=t.identifier; swipe.x0=t.clientX; swipe.y0=t.clientY; swipe.axis='';
+},{passive:true});
+document.addEventListener('touchmove',function(e){
+  if(swipe.id===null) return;
+  if(e.touches.length>1){ swipe.id=null; return; }   /* 두 손가락(확대·축소)은 넘긴다 */
+  var t=null;
+  for(var i=0;i<e.touches.length;i++){ if(e.touches[i].identifier===swipe.id){ t=e.touches[i]; break; } }
+  if(!t){ swipe.id=null; return; }
+  var dx=t.clientX-swipe.x0, dy=t.clientY-swipe.y0;
+  if(!swipe.axis&&(Math.abs(dx)>8||Math.abs(dy)>8)) swipe.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';
+  if(swipe.axis==='y') swipe.id=null;   /* 세로로 더 움직이면 스크롤에 양보 */
+},{passive:true});
+document.addEventListener('touchend',function(e){
+  if(swipe.id===null) return;
+  var t=null;
+  for(var i=0;i<e.changedTouches.length;i++){ if(e.changedTouches[i].identifier===swipe.id){ t=e.changedTouches[i]; break; } }
+  var axis=swipe.axis; swipe.id=null;
+  if(!t||axis!=='x') return;
+  var dx=t.clientX-swipe.x0, dy=t.clientY-swipe.y0;
+  if(Math.abs(dx)<52||Math.abs(dx)<Math.abs(dy)*1.15) return;
+  turnBy(dx<0?1:-1);   /* 왼쪽으로 밀면 다음, 오른쪽으로 밀면 이전 */
+},{passive:true});
+document.addEventListener('touchcancel',function(){ swipe.id=null; },{passive:true});
+
 
 /* ---------- 표지 필드 헬퍼 ---------- */
 function fld(label,key,ph,type,val){
@@ -2442,7 +2489,12 @@ function onClick(e){
   if((el=t.closest("#sfxBtn"))){ sfxToggle(); return; }
   if((el=t.closest("#syncBtn"))){ if(!cloud.user) cloudSignIn(false); else toggleMenu(el); return; }
   if((el=t.closest("[data-m]"))){ menuAction(el.getAttribute("data-m")); return; }
-  if((el=t.closest("#filters .fpill"))){ ui.filter=el.getAttribute("data-filter"); renderShelf(); return; }
+  /* 상단 상태 필터 — 책을 보고 있어도 누르면 서재 목록으로 돌아가 그 필터를 바로 적용한다 */
+  if((el=t.closest("#filters .fpill"))){
+    ui.filter=el.getAttribute("data-filter");
+    if(ui.openId) backToShelf(); else renderShelf();
+    return;
+  }
   if((el=t.closest("[data-act]"))){ doAct(el.getAttribute("data-act")); return; }
   if((el=t.closest("[data-tab]"))){
     var which=el.getAttribute("data-tab"), cb=curBook(); if(!cb) return;

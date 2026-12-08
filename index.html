@@ -205,7 +205,7 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
 .bcov-matte:before{content:"";position:absolute;left:calc(9px * var(--cs,1));top:0;bottom:0;width:1px;background:rgba(0,0,0,.07)}
 .bcov-t{font-family:var(--serif);font-weight:700;font-size:var(--tfs,calc(16px * var(--cs,1)));line-height:1.5;
   color:#3E3A33;word-break:keep-all;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;
-  -webkit-line-clamp:5}
+  -webkit-line-clamp:5;flex:0 0 auto}
 .bcov-rule{width:calc(26px * var(--cs,1));height:1px;background:rgba(60,55,45,.25);flex:0 0 auto}
 .bcov-a{font-size:calc(10.5px * var(--cs,1));color:#6D675D;letter-spacing:.02em;max-width:100%;overflow:hidden;
   white-space:nowrap;text-overflow:ellipsis}
@@ -1191,6 +1191,39 @@ function emptyCard(kind){
     +'<p>읽고 있는 책, 읽고 싶은 책을<br>한 권씩 꽂아 보세요.</p>'
     +'<div class="row"><button class="pillbtn primary" data-act="add-book">+ 첫 책 꽂기</button></div></div>';
 }
+/* 표지 카드 제목 — 실제로 그려진 줄 수를 재서, 카드 밖으로 잘리면 그만큼만 글자를 줄인다.
+   canvas 추정은 웹폰트(Gowun Batang) 폭과 어긋나 긴 제목이 한 줄 잘리기 때문에 렌더 후 한 번 보정한다. */
+function coverLines(t){
+  try{
+    var r=document.createRange(); r.selectNodeContents(t);
+    var rects=r.getClientRects(), n=0, last=null, i, y;
+    for(i=0;i<rects.length;i++){
+      y=Math.round(rects[i].top);
+      if(y!==last){ n++; last=y; }
+    }
+    return Math.max(1,n);
+  }catch(e){ return 1; }
+}
+function fitCovers(area){
+  $$('.bcov-matte',area).forEach(function(m){
+    var t=m.querySelector('.bcov-t'); if(!t) return;
+    var ru=m.querySelector('.bcov-rule'), a=m.querySelector('.bcov-a');
+    var cs=getComputedStyle(m);
+    var gap=parseFloat(cs.gap)||0;
+    var fixed=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)
+      +(ru?ru.getBoundingClientRect().height:0)
+      +(a?a.getBoundingClientRect().height:0)
+      +gap+(a?gap:0);
+    var avail=m.clientHeight-fixed;
+    var fs=parseFloat(getComputedStyle(t).fontSize)||10, lh=fs*1.5, guard=0;
+    while(guard++<14){
+      lh=parseFloat(getComputedStyle(t).lineHeight)||(fs*1.5);
+      if(coverLines(t)*lh<=avail+0.5 || fs<=6.5) break;
+      fs=Math.round((fs-0.4)*10)/10;
+      t.style.setProperty('--tfs',fs+'px');
+    }
+  });
+}
 /* 실제 렌더 폭을 재서 삐져나온 제목은 글자를 조금씩 줄여 1~2줄에 맞춘다 */
 function fitSpines(area){
   $$('.spine-t',area).forEach(function(t){
@@ -1224,7 +1257,7 @@ function renderShelf(){
   }
   if(!list.length) html+=emptyCard(S.books.length?'filter':'empty');
   area.innerHTML=html;
-  if(!cov) fitSpines(area);
+  if(cov) fitCovers(area); else fitSpines(area);
   renderCounts();
   syncViewSeg();
   var hint=$('#shelfHint');

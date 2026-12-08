@@ -135,6 +135,13 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
 .libhead .sub{margin:3px 0 0;font-size:11.5px;color:var(--mute)}
 .legend{display:flex;gap:12px;font-size:11px;color:var(--mute);align-items:center}
 .legend i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.libhead-r{display:flex;align-items:center;gap:12px;flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end}
+/* 보기 전환 — 책등 / 표지 (컴팩트 세그먼트) */
+.viewseg{display:inline-flex;align-items:center;gap:1px;padding:2px;border-radius:999px;background:#F1EDE4;border:1px solid var(--line);flex:0 0 auto}
+.vsg{height:24px;padding:0 11px;border-radius:999px;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.01em;
+  color:var(--mute);white-space:nowrap;transition:background .16s,color .16s,box-shadow .16s}
+.vsg:hover{color:var(--ink2)}
+.vsg.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(60,50,35,.10),0 0 0 1px rgba(216,210,198,.9)}
 .shelfarea{position:relative;padding:4px 0 2px}
 .shelf{position:relative;padding-top:16px;margin-bottom:22px}
 .shelf:last-child{margin-bottom:6px}
@@ -172,6 +179,42 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
 .drag-ghost{position:fixed;z-index:90;pointer-events:none;width:var(--w);height:var(--h);background:var(--c);border-radius:2px 3px 3px 2px;
   display:flex;justify-content:center;padding:12px 3px 18px;box-shadow:0 22px 30px -14px rgba(70,50,25,.55),0 0 0 1px rgba(0,0,0,.04);
   transform:rotate(-1.5deg) scale(1.03);opacity:.96}
+
+/* ---------- 책표지 보기 ---------- */
+/* 나무 선반 위에 표지가 앞을 보고 나란히 꽂힌 모습. 비율은 3:4 고정. */
+.bcov{position:relative;flex:0 0 auto;width:var(--w);height:var(--h);background:var(--c);border-radius:2px 5px 5px 2px;
+  cursor:grab;touch-action:pan-y;overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.20),inset -3px 0 5px -4px rgba(60,45,25,.55),
+             1px 0 0 rgba(0,0,0,.05),2px 4px 9px -4px rgba(88,66,38,.42),5px 9px 20px -14px rgba(88,66,38,.40);
+  transition:transform .24s cubic-bezier(.2,.7,.3,1),box-shadow .24s,opacity .2s}
+.bcov:hover{transform:translateY(-8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset -3px 0 5px -4px rgba(60,45,25,.45),
+             1px 0 0 rgba(0,0,0,.05),4px 12px 18px -8px rgba(88,66,38,.50)}
+.bcov.pulling{transform:translateY(-14px) scale(1.02);box-shadow:0 16px 22px -12px rgba(88,66,38,.5);z-index:4}
+.bcov.lifted{opacity:.28}
+.bcov.dragging{opacity:.9;cursor:grabbing;transform:translateY(-12px) rotate(-1.2deg);transition:none}
+.bcov img{width:100%;height:100%;object-fit:cover;display:block}
+/* 책등 접힘·종이 결 — 표지 사진 위에도 얇게 얹어 종이책 느낌을 준다 */
+.bcov-shade{position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(90deg,rgba(55,40,22,.24),rgba(55,40,22,0) 10%,rgba(255,255,255,0) 86%,rgba(255,255,255,.18)),
+             linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 34%,rgba(70,50,25,.07))}
+.bcov-matte{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:6px;padding:16px 11px 20px;text-align:center}
+.bcov-matte:before{content:"";position:absolute;left:7px;top:9px;bottom:9px;width:1px;background:rgba(0,0,0,.10)}
+.bcov-t{font-family:var(--serif);font-weight:700;font-size:var(--tfs,12px);line-height:1.42;letter-spacing:.005em;
+  color:#332F29;word-break:keep-all;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;
+  -webkit-line-clamp:5;text-shadow:0 1px 0 rgba(255,255,255,.32)}
+.bcov-a{font-size:9.5px;line-height:1.3;color:#5E584E;letter-spacing:.01em;max-width:100%;overflow:hidden;
+  white-space:nowrap;text-overflow:ellipsis;text-shadow:0 1px 0 rgba(255,255,255,.26)}
+.bcov-dot{position:absolute;right:7px;bottom:7px;width:5px;height:5px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.62)}
+.bcov-ribbon{position:absolute;left:50%;top:0;transform:translateX(-50%);width:6px;height:23px;
+  background:linear-gradient(#D3B78B,#BF9E6E);box-shadow:0 1px 2px rgba(90,70,40,.28);pointer-events:none}
+.bcov-ribbon:after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;
+  background:linear-gradient(#D3B78B,#BF9E6E);clip-path:polygon(0 0,100% 0,50% 100%)}
+.bcov.drop-l:before,.bcov.drop-r:before{content:"";position:absolute;top:7px;bottom:5px;width:3px;background:var(--done);border-radius:2px;z-index:3;box-shadow:0 0 0 2px rgba(110,139,123,.16)}
+.bcov.drop-l:before{left:0}
+.bcov.drop-r:before{right:0}
+.drag-ghost.cov{display:block;padding:0;overflow:hidden;border-radius:2px 5px 5px 2px}
+.drag-ghost.cov img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* ---------- 빈 서재 ---------- */
 .emptystate{position:absolute;left:50%;top:50%;transform:translate(-50%,-48%);z-index:5;width:min(340px,86%);
@@ -493,6 +536,8 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
   .bigtitle{font-size:22px}
   .grid2{grid-template-columns:1fr 1fr;gap:12px 16px}
   .shelf-books{padding:0 8px}
+  .libhead{gap:10px}
+  .vsg{height:23px;padding:0 9px;font-size:10.5px}
   .footline{font-size:10.5px}
 }
 @media (max-width:560px){
@@ -518,6 +563,11 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
   .chdrag{width:24px;height:30px;margin:0 -5px 0 -7px}
   .notebar{gap:8px}
   .ordergrp2{font-size:10.5px}
+}
+@media (max-width:540px){
+  /* 좁은 화면: 상태 범례는 접고(책마다 색 점이 있어 중복) 보기 전환만 남긴다 */
+  .legend{display:none}
+  .libhead-r{gap:0}
 }
 @media (prefers-reduced-motion:reduce){
   .page,#bookScreen,.pane,.menupop,.modal .sheet,.toast,.narrow-turn,.narrow-back{animation:none!important}
@@ -558,10 +608,16 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
           <h1>방구석 서재</h1>
           <p class="sub" id="libSub">아직 꽂힌 책이 없어요</p>
         </div>
-        <div class="legend" aria-hidden="true">
-          <span><i style="background:var(--reading)"></i>읽는 중</span>
-          <span><i style="background:var(--done)"></i>완독</span>
-          <span><i style="background:var(--want)"></i>읽고 싶은</span>
+        <div class="libhead-r">
+          <div class="legend" aria-hidden="true">
+            <span><i style="background:var(--reading)"></i>읽는 중</span>
+            <span><i style="background:var(--done)"></i>완독</span>
+            <span><i style="background:var(--want)"></i>읽고 싶은</span>
+          </div>
+          <div class="viewseg" role="group" aria-label="서재 보기 방식">
+            <button type="button" class="vsg" data-view="spine" aria-pressed="true">책등</button>
+            <button type="button" class="vsg" data-view="cover" aria-pressed="false">표지</button>
+          </div>
         </div>
       </div>
       <div id="shelfArea" class="shelfarea"></div>
@@ -818,7 +874,7 @@ var STATUS={
 var COLORS=['#E7DCCB','#DED4C3','#ECE6D8','#D7DED2','#CBD6CC','#DFD6D1','#D2D8E0','#E7DAC7','#D9CCB8','#DEE3DA','#EBE0D1','#C9D1CF'];
 
 /* ---------- 상태 ---------- */
-var ui={filter:'all',q:'',openId:null,tab:'front',noteIdx:0,pos:0};
+var ui={filter:'all',q:'',openId:null,tab:'front',noteIdx:0,pos:0,view:'spine'};
 
 function blankState(){return {v:1,books:[],savedAt:'',updatedAt:''}}
 function nBook(b){
@@ -1049,6 +1105,72 @@ function spineHTML(b,wide){
     +'<span class="spine-dot" style="background:'+st.dot+'" aria-hidden="true"></span>'
     +'</button>';
 }
+/* ---------- 표지 보기 (책등과 같은 순서·같은 드래그 규칙을 쓴다) ---------- */
+var COVER={wide:{w0:88,wv:8},narrow:{w0:76,wv:8}};
+var VIEW_KEY=K+'.view';
+function viewLoad(){ var v=lsGet(VIEW_KEY); return v==='cover'?'cover':'spine'; }
+function setView(v){
+  v=(v==='cover')?'cover':'spine';
+  if(ui.view===v) return;
+  ui.view=v; lsSet(VIEW_KEY,v);
+  renderShelf();
+}
+function syncViewSeg(){
+  $$('#shelfScreen .vsg').forEach(function(el){
+    var on=el.getAttribute('data-view')===ui.view;
+    el.classList.toggle('on',on);
+    el.setAttribute('aria-pressed',on?'true':'false');
+  });
+}
+/* 700 굵기 세리프 기준 1em(=100px) 폭 — 표지 제목 줄바꿈을 재는 데 쓴다 */
+function strEm(t){
+  try{
+    if(!_mctx){ var cv=document.createElement('canvas'); _mctx=cv.getContext('2d'); }
+    _mctx.font='700 100px '+SERIF_STACK;
+    return _mctx.measureText(t).width/100;
+  }catch(err){ return t.length*0.95; }
+}
+function wrapLines(t,f,maxW){
+  var lines=1, start=0, i;
+  for(i=1;i<=t.length;i++){
+    if(strEm(t.slice(start,i))*f>maxW && i-start>1){ lines++; start=i-1; }
+  }
+  return lines;
+}
+/* 표지 제목이 5줄 안에 들어가는 가장 큰 글자 크기 */
+function coverFont(title,w,h){
+  var innerW=w-24, availH=h-58, maxF=Math.round(Math.max(9.5,Math.min(13.5,w*0.145))*10)/10;
+  var f=maxF;
+  for(var k=0;k<12 && f>=8.6;k++,f=Math.round((f-0.45)*10)/10){
+    var ln=wrapLines(title,f,innerW);
+    if(ln<=5 && ln*f*1.42<=availH) return f<8.6?8.6:f;
+  }
+  return 8.6;
+}
+function coverHTML(b,wide){
+  var seed=hash(b.id), P=wide?COVER.wide:COVER.narrow;
+  var w=P.w0+(seed%P.wv), h=Math.round(w*4/3);
+  var title=b.title||'제목 없는 책';
+  var st=STATUS[b.status]||STATUS.want;
+  var face;
+  if(b.cover){
+    face='<img src="'+esc(b.cover)+'" alt="" decoding="async">';
+  }else{
+    var tfs=coverFont(title,w,h);
+    face='<span class="bcov-matte">'
+      +'<span class="bcov-t" style="--tfs:'+tfs+'px">'+esc(title)+'</span>'
+      +(b.author?'<span class="bcov-a">'+esc(b.author)+'</span>':'')
+      +'</span>';
+  }
+  return '<button type="button" class="bcov" data-id="'+b.id+'" title="'+esc(title)+(b.author?' · '+esc(b.author):'')+'"'
+    +' aria-label="'+esc(title)+', '+st.label+'"'
+    +' style="--w:'+w+'px;--h:'+h+'px;--c:'+b.color+'">'
+    +face
+    +'<span class="bcov-shade" aria-hidden="true"></span>'
+    +(b.status==='reading'?'<span class="bcov-ribbon" aria-hidden="true"></span>':'')
+    +'<span class="bcov-dot" style="background:'+st.dot+'" aria-hidden="true"></span>'
+    +'</button>';
+}
 function emptyCard(kind){
   if(kind==='filter'){
     return '<div class="emptystate"><h2>조건에 맞는 책이 없어요</h2><p>다른 상태를 골라 보거나 검색어를 지워 보세요.</p>'
@@ -1072,38 +1194,44 @@ function renderShelf(){
   var area=$('#shelfArea'); if(!area) return;
   var w=area.clientWidth||1000;
   var wide=window.innerWidth>=900;
-  var gap=wide?5:4;
-  var avg=SPINE_MAXW[wide?'wide':'narrow']+gap+2;
+  var cov=ui.view==='cover';
+  var gap=wide?(cov?7:5):(cov?6:4);
+  var avg;
+  if(cov){ var P=wide?COVER.wide:COVER.narrow; avg=P.w0+P.wv-1+gap+2; }
+  else { avg=SPINE_MAXW[wide?'wide':'narrow']+gap+2; }
   var cap=Math.max(3, Math.floor((w-24+gap)/avg));
-  var sh=wide?206:144;
+  var sh=cov?(wide?146:126):(wide?206:144);
   var list=filtered();
   var rows=Math.max(3, Math.ceil(list.length/cap));
   var html='';
   for(var r=0;r<rows;r++){
     var slice=list.slice(r*cap,(r+1)*cap);
-    var inner=slice.map(function(b){return spineHTML(b,wide)}).join('');
+    var inner=slice.map(function(b){ return cov?coverHTML(b,wide):spineHTML(b,wide); }).join('');
     html+='<div class="shelf"><div class="shelf-back"></div>'
       +'<div class="shelf-books" style="--gap:'+gap+'px;--sh:'+sh+'px">'+inner+'</div>'
       +'<div class="shelf-board"></div></div>';
   }
   if(!list.length) html+=emptyCard(S.books.length?'filter':'empty');
   area.innerHTML=html;
-  fitSpines(area);
+  if(!cov) fitSpines(area);
   renderCounts();
+  syncViewSeg();
   var hint=$('#shelfHint');
   if(hint){
     hint.textContent = dragLocked()
       ? '순서를 바꾸려면 전체 보기에서 검색어를 지워 주세요.'
-      : '책등을 끌어 순서를 바꾸고, 누르면 한 장씩 넘겨 볼 수 있어요.';
+      : (cov ? '표지를 끌어 순서를 바꾸고, 누르면 한 장씩 넘겨 볼 수 있어요.'
+             : '책등을 끌어 순서를 바꾸고, 누르면 한 장씩 넘겨 볼 수 있어요.');
   }
 }
-
 /* ---------- 책등 드래그로 순서 바꾸기 ---------- */
 var drag=null, lastDragEnd=0;
+var BK_SEL='.spine,.bcov';
+function bkEl(n){ return (n&&n.closest)?n.closest(BK_SEL):null; }
 function dragLocked(){ return ui.filter!=='all' || !!ui.q.trim(); }
 function spineDown(e){
   if(e.pointerType==='mouse' && e.button!==0) return;
-  var sp=e.target.closest('.spine'); if(!sp) return;
+  var sp=bkEl(e.target); if(!sp) return;
   if(dragLocked()) return;
   drag={id:sp.dataset.id,el:sp,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,pid:e.pointerId,live:false,ghost:null,offX:0,offY:0};
   window.addEventListener('pointermove',spineMove,{passive:false});
@@ -1117,7 +1245,7 @@ function startLive(){
   drag.offX=drag.x0-r.left; drag.offY=drag.y0-r.top;
   var cs=getComputedStyle(drag.el);
   var g=drag.el.cloneNode(true);
-  g.className='drag-ghost';
+  g.className='drag-ghost'+(drag.el.classList.contains('bcov')?' cov':'');
   g.removeAttribute('data-id');
   g.style.left=r.left+'px'; g.style.top=r.top+'px';
   g.style.setProperty('--w',r.width+'px');
@@ -1130,7 +1258,7 @@ function startLive(){
   document.body.classList.add('is-dragging');
 }
 function dropIndex(){
-  var all=$$('.spine',$('#shelfArea')).filter(function(el){return el!==drag.el});
+  var all=$$(BK_SEL,$('#shelfArea')).filter(function(el){return el!==drag.el});
   var idx=all.length;
   for(var i=0;i<all.length;i++){
     var r=all[i].getBoundingClientRect();
@@ -2494,7 +2622,11 @@ function onClick(e){
   if((el=t.closest("#addNote"))){ addNote(); return; }
   if((el=t.closest("[data-nmove]"))){ moveNote(Number(el.getAttribute("data-nmove"))); return; }
   if((el=t.closest("#delNote"))){ delNote(); return; }
-  if((el=t.closest(".spine"))){
+  if((el=t.closest("[data-view]"))){
+    setView(el.getAttribute("data-view"));
+    return;
+  }
+  if((el=bkEl(t))){
     if(Date.now()-lastDragEnd<350) return;
     pullAndOpen(el.dataset.id,el);
     return;
@@ -2550,7 +2682,7 @@ function init(){
   /* 책등에 들어가면 들기 소리, 빠져나가면 잠깐 뒤 내려놓는 소리 */
   document.addEventListener("pointerover",function(e){
     if(drag) return;
-    var sp=e.target&&e.target.closest?e.target.closest(".spine"):null;
+    var sp=bkEl(e.target);
     if(!sp){ sfxArmDrop(); return; }
     if(sp===SFX.hoverEl) return;
     if(SFX.dropTimer){ clearTimeout(SFX.dropTimer); SFX.dropTimer=null; }
@@ -2559,9 +2691,9 @@ function init(){
   },{passive:true});
   document.addEventListener("pointerout",function(e){
     if(drag) return;
-    var sp=e.target&&e.target.closest?e.target.closest(".spine"):null;
+    var sp=bkEl(e.target);
     if(!sp) return;
-    var to=e.relatedTarget&&e.relatedTarget.closest?e.relatedTarget.closest(".spine"):null;
+    var to=bkEl(e.relatedTarget);
     if(to) return;   /* 옆 책등으로 넘어간 경우는 내려놓기 없이 새 들기 소리만 */
     if(sp===SFX.hoverEl) sfxArmDrop();
   },{passive:true});
@@ -2614,6 +2746,7 @@ function init(){
   });
   window.addEventListener("pagehide",function(){ if(saveTimer) saveNow(); });
   document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="hidden"&&saveTimer) saveNow(); });
+  ui.view=viewLoad();
   driveLoadMeta();
   renderAll();
   /* 웹폰트가 늦게 오면 책등 제목 크기를 다시 맞춰요 */

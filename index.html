@@ -1108,11 +1108,13 @@ function spineHTML(b,wide){
 /* ---------- 표지 보기 (책등과 같은 순서·같은 드래그 규칙을 쓴다) ---------- */
 var COVER={wide:{w0:88,wv:8},narrow:{w0:76,wv:8}};
 var VIEW_KEY=K+'.view';
-function viewLoad(){ var v=lsGet(VIEW_KEY); return v==='cover'?'cover':'spine'; }
+/* 보기 방식은 기기에 저장해 새로고침해도 유지한다 — 저장소 도우미에 기대지 않고 스스로 처리 */
+function viewLoad(){ try{ return localStorage.getItem(VIEW_KEY)==='cover'?'cover':'spine'; }catch(e){ return 'spine'; } }
+function viewSave(v){ try{ localStorage.setItem(VIEW_KEY,v); }catch(e){} }
 function setView(v){
   v=(v==='cover')?'cover':'spine';
   if(ui.view===v) return;
-  ui.view=v; lsSet(VIEW_KEY,v);
+  ui.view=v; viewSave(v);
   renderShelf();
 }
 function syncViewSeg(){

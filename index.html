@@ -497,20 +497,20 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
 .pfoot input[type=date]{height:28px;border:1px solid var(--line2);border-radius:7px;font-size:11.5px;padding:0 6px;outline:0;background:#FCFBF8;color:var(--ink2)}
 /* 필사 페이지 — 목차(위) + 제목·날짜(아래) + 자유 노트
    목차 줄이 먼저 오고, 그 아래 제목·날짜 줄이 온 뒤 그 밑에 실선으로 노트와 나뉜다. */
-.pline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;flex-wrap:wrap}
+.pline{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:0 0 10px;flex-wrap:wrap}
 .phead{display:flex;align-items:flex-end;gap:14px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line2)}
 .ptitle{flex:1 1 auto;min-width:0;border:0;border-bottom:1px solid var(--line2);font-family:var(--serif);font-size:17.5px;font-weight:700;letter-spacing:.005em;padding:2px 0 8px;outline:0;background:transparent}
 .ptitle:focus{border-bottom-color:#B9C9BF}
 .pdate{flex:0 0 auto;height:30px;border:1px solid var(--line2);border-radius:8px;font-size:11.5px;color:var(--ink2);background:#FCFBF8;padding:0 7px;outline:0;font-variant-numeric:tabular-nums}
-.pline .chlabel{display:flex;align-items:center;gap:5px;max-width:100%;min-width:0;font-size:10.5px;letter-spacing:.08em;color:var(--mute);white-space:nowrap;overflow:hidden}
-.pline .chlabel .chseg{display:inline-flex;align-items:center;gap:4px;min-width:0;flex:0 1 auto}
-.pline .chlabel .chseg.seg-part{flex-shrink:6}
-.pline .chlabel .chseg.seg-ch{flex-shrink:3}
-.pline .chlabel .chseg.seg-sec{flex-shrink:1}
+/* 목차 경로 — 대단원 / 장 / 소단원을 각 계층 한 줄씩 쌓는다. 긴 제목은 그 줄 안에서 말줄임 */
+.pline .chlabel{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;max-width:100%;min-width:0;font-size:10.5px;letter-spacing:.08em;color:var(--mute);white-space:nowrap}
+.pline .chlabel .chseg{display:flex;align-items:baseline;gap:5px;width:100%;max-width:100%;min-width:0;line-height:1.5}
+.pline .chlabel .chseg.seg-part{font-size:9.5px;letter-spacing:.13em;color:var(--mute2)}
+.pline .chlabel .chseg.seg-ch{font-size:11px;letter-spacing:.07em;color:var(--mute)}
+.pline .chlabel .chseg.seg-sec{font-size:11px;letter-spacing:.05em;color:var(--ink2)}
 .pline .chlabel b{flex:0 0 auto;font-family:var(--serif);font-weight:700;font-size:11.5px;letter-spacing:.05em;color:var(--sageink)}
 .pline .chlabel .chseg.seg-part b{color:var(--mute)}
-.pline .chlabel i{flex:0 0 auto;font-style:normal;color:var(--mute2);opacity:.7;letter-spacing:0}
-.pline .chlabel .chtxt{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pline .chlabel .chtxt{overflow:hidden;text-overflow:ellipsis;min-width:0;white-space:nowrap}
 .ntext{display:block;width:100%;min-height:300px;border:0;outline:0;background:transparent;resize:vertical;
   font-family:var(--serif);font-size:15.5px;line-height:30px;color:#33302A;
   background-image:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 29px,#EDE8DF 29px 30px);background-position:0 0}
@@ -607,9 +607,8 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
   .chsub{padding-left:22px}
   .chdrag{width:24px;height:30px;margin:0 -5px 0 -7px}
   .chitem.part>.chline .chtitle{font-size:14px}
-  .pline .chlabel{white-space:normal;flex-wrap:wrap;row-gap:1px}
+  .pline .chlabel{gap:1px}
   .pline .chlabel .chseg{max-width:100%}
-  .pline .chlabel .chtxt{white-space:nowrap}
   .parttag{font-size:8.5px;padding:3px 6px}
   .chlist.inner,.seclist{margin-left:6px;padding-left:6px}
   .notelink{padding-left:20px;font-size:11.5px}
@@ -1866,7 +1865,7 @@ function blankFace(b){
     +'<button type="button" class="pillbtn primary" data-act="add-note">+ 페이지 추가</button>'
   +'</div>';
 }
-/* 필사 페이지 위의 목차 경로 — 있는 계층만 점(·)으로 잇는다: 대단원 · 01 장 · 1-1 소단원 */
+/* 필사 페이지 위의 목차 경로 — 있는 계층만 각각 한 줄씩: 대단원 / 01 장 / 1-1 소단원 */
 function notePath(b,n){
   var f=findChapter(b,n.chapterId); if(!f) return [];
   var segs=[], cn=chapterNum(b,n.chapterId); if(cn<0) cn=1;
@@ -1883,7 +1882,7 @@ function noteChapterLine(b,n){
   var tip=segs.map(function(s){ return (s.num?s.num+' ':'')+s.text; }).join(' · ');
   var html=segs.map(function(s){
     return '<span class="chseg seg-'+s.k+'">'+(s.num?'<b>'+esc(s.num)+'</b>':'')+'<span class="chtxt">'+esc(s.text)+'</span></span>';
-  }).join('<i>·</i>');
+  }).join('');
   return '<div class="pline"><span class="chlabel" title="'+esc(tip)+'">'+html+'</span></div>';
 }
 function noteFace(b,n,idx){

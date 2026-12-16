@@ -385,11 +385,10 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
 .coverrow .sw{width:16px;height:16px}
 .pcolophon{margin-top:auto;padding-top:20px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11px;color:var(--mute2);border-top:1px solid var(--line2)}
 .pcolophon b{color:var(--mute);font-weight:600;font-variant-numeric:tabular-nums}
-/* 목차 — 대단원(파트) > 장 > 소단원 3단 계층. 순서는 왼쪽 ⠿를 끌어서 바꾼다 */
+/* 목차 — 장 > 소단원 2단 계층. 순서는 왼쪽 ⠿를 끌어서 바꾼다 */
 .chitem{position:relative;padding:9px 2px 8px;border-bottom:1px solid var(--line2)}
 .chline{display:flex;align-items:center;gap:6px;border-radius:7px;transition:background .14s}
 .chline:hover{background:#FDFBF4}
-.chsub{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:2px;padding-left:23px;flex-wrap:wrap}
 .chitem .chtitle{flex:1 1 auto;min-width:0;order:3}
 .chdrag{flex:0 0 auto;order:0;width:20px;height:26px;margin:0 -3px 0 -5px;display:grid;place-items:center;border-radius:6px;color:var(--mute2);opacity:.5;font-size:13px;line-height:1;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:opacity .14s,color .14s,background .14s}
 .chdrag:hover{opacity:.95;background:var(--bg2)}
@@ -398,35 +397,25 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
 .chitem.drop-t{box-shadow:inset 0 2px 0 var(--done)}
 .chitem.drop-b{box-shadow:inset 0 -2px 0 var(--done)}
 .chitem.drop-in{background:var(--sage);border-radius:9px}
-.chdel{flex:0 0 auto;order:5;width:22px;height:22px;border-radius:6px;color:var(--mute2);font-size:10.5px;display:grid;place-items:center;opacity:.45;transition:opacity .14s,background .14s}
-.chitem:hover .chdel,.chitem:focus-within .chdel{opacity:1}
-.chdel:hover{background:var(--bg2);color:var(--ink2)}
-.chpg{flex:0 1 auto;font-size:10.5px;color:var(--mute2);letter-spacing:.02em;padding:2px 5px;border-radius:6px;font-variant-numeric:tabular-nums;text-align:left;white-space:nowrap}
+.chmore{flex:0 0 auto;order:5;width:24px;height:24px;border-radius:6px;color:var(--mute);font-size:14px;line-height:1;display:grid;place-items:center;opacity:.62;transition:opacity .14s,background .14s,color .14s}
+.chitem:hover .chmore,.chitem:focus-within .chmore,.chmore[aria-expanded="true"]{opacity:1}
+.chmore:hover,.chmore[aria-expanded="true"]{background:var(--bg2);color:var(--ink2)}
+.chpg{flex:0 1 auto;order:4;font-size:10.5px;color:var(--mute2);letter-spacing:.02em;padding:2px 5px;border-radius:6px;font-variant-numeric:tabular-nums;text-align:left;white-space:nowrap}
 .chpg:hover:not(:disabled){color:var(--sageink);background:var(--bg2)}
 .chpg:disabled{opacity:.45;cursor:default}
-.chacts{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end}
-.chadd{flex:0 0 auto;font-size:10.5px;color:var(--mute);padding:2px 8px;border:1px solid var(--line2);border-radius:999px;background:#FCFBF8;white-space:nowrap;transition:border-color .14s,color .14s,background .14s}
-.chadd:hover{color:var(--sageink);border-color:var(--sage);background:var(--bg2)}
 .chghost{position:fixed;z-index:90;pointer-events:none;box-sizing:border-box;list-style:none;margin:0;padding:9px 2px 8px;border:1px solid var(--line);border-radius:11px;background:#FDFBF4;box-shadow:0 18px 28px -16px rgba(60,50,35,.5);transform:rotate(-.5deg) scale(1.01);opacity:.98}
 .chghost::marker{content:none}
 .chghost .chdrag{cursor:grabbing}
-/* 계층 — 대단원 · 장 · 소단원 */
+/* 계층 — 장 · 소단원 */
 .chtog{flex:0 0 auto;order:1;width:20px;height:24px;display:grid;place-items:center;border-radius:6px;color:var(--mute);font-size:10px;line-height:1;transition:background .14s,color .14s}
 .chtog:hover{background:var(--bg2);color:var(--ink2)}
 .chtog .tg{display:block;transition:transform .16s}
 .chitem.collapsed>.chline .chtog .tg{transform:rotate(-90deg)}
 .chitem.collapsed>.chlist,.chitem.collapsed>.seclist,.chitem.collapsed>.notelist{display:none}
 .chtog-sp{flex:0 0 auto;order:1;width:20px;height:24px;display:block}
-.chitem.part{padding-top:13px;border-bottom-color:var(--line3)}
-.chitem.part>.chline{padding:1px 0 2px}
-.chitem.part>.chline .chtitle{font-weight:700;font-size:15px;letter-spacing:.01em;border-bottom-color:transparent}
-.chitem.part>.chline .chtitle:focus{border-bottom:1px solid #B9C9BF}
-.parttag{flex:0 0 auto;order:2;font-size:9px;font-weight:700;letter-spacing:.12em;color:var(--sageink);background:var(--sage);border-radius:999px;padding:3px 7px;line-height:1}
-.chlist.inner,.seclist{margin:1px 0 3px 10px;padding:0 0 0 8px;border-left:1px solid var(--line2)}
-.seclist{margin-top:4px}
+.seclist{margin:4px 0 3px 10px;padding:0 0 0 8px;border-left:1px solid var(--line2)}
 .chitem.section{padding:7px 2px 6px}
 .chitem.section>.chline .chtitle{font-size:12.5px;padding-top:2px;padding-bottom:3px}
-.chitem.section>.chsub{padding-left:23px}
 .secnum{flex:0 0 auto;order:2;font-family:var(--serif);font-size:11.5px;color:var(--mute2);letter-spacing:.02em;border-radius:5px;padding:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .secnum:hover{color:var(--sageink)}
 /* 목차 안의 필사 페이지 목록 */
@@ -445,8 +434,14 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
 .tocact:hover{color:var(--sageink);border-color:var(--sage);background:var(--bg2)}
 .tocact.plus{height:28px;padding:0 11px;font-size:11px;color:var(--ink2);border-color:var(--line3);background:var(--card)}
 .tocact.plus:hover{color:var(--sageink);border-color:var(--sage)}
-.tocsep{width:1px;height:16px;background:var(--line2);margin:0 1px}
+.tocact:disabled{opacity:.45;cursor:default}
 .tochead{align-items:center}
+/* 목차 줄 끝 ⋯ 메뉴 */
+.tocpop{width:auto;min-width:168px;padding:6px}
+.tocpop button.mitem{padding:8px 10px;font-size:12.5px}
+.tocpop button.mitem.danger{color:#9A6459}
+.tocpop button.mitem.danger:hover{background:#FDF3F0}
+.tocpop hr{margin:5px 4px}
 /* 비어 있는 책장 */
 .blankface{height:100%;min-height:430px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px}
 .blankface .bi{width:34px;height:34px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;color:var(--mute2);font-size:15px}
@@ -502,14 +497,12 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
 .ptitle{flex:1 1 auto;min-width:0;border:0;border-bottom:1px solid var(--line2);font-family:var(--serif);font-size:17.5px;font-weight:700;letter-spacing:.005em;padding:2px 0 8px;outline:0;background:transparent}
 .ptitle:focus{border-bottom-color:#B9C9BF}
 .pdate{flex:0 0 auto;height:30px;border:1px solid var(--line2);border-radius:8px;font-size:11.5px;color:var(--ink2);background:#FCFBF8;padding:0 7px;outline:0;font-variant-numeric:tabular-nums}
-/* 목차 경로 — 대단원 / 장 / 소단원을 각 계층 한 줄씩 쌓는다. 긴 제목은 그 줄 안에서 말줄임 */
+/* 목차 경로 — 장 / 소단원을 각 계층 한 줄씩 쌓는다. 긴 제목은 그 줄 안에서 말줄임 */
 .pline .chlabel{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;max-width:100%;min-width:0;font-size:10.5px;letter-spacing:.08em;color:var(--mute);white-space:nowrap}
 .pline .chlabel .chseg{display:flex;align-items:baseline;gap:5px;width:100%;max-width:100%;min-width:0;line-height:1.5}
-.pline .chlabel .chseg.seg-part{font-size:9.5px;letter-spacing:.13em;color:var(--mute2)}
 .pline .chlabel .chseg.seg-ch{font-size:11px;letter-spacing:.07em;color:var(--mute)}
 .pline .chlabel .chseg.seg-sec{font-size:11px;letter-spacing:.05em;color:var(--ink2)}
 .pline .chlabel b{flex:0 0 auto;font-family:var(--serif);font-weight:700;font-size:11.5px;letter-spacing:.05em;color:var(--sageink)}
-.pline .chlabel .chseg.seg-part b{color:var(--mute)}
 .pline .chlabel .chtxt{overflow:hidden;text-overflow:ellipsis;min-width:0;white-space:nowrap}
 .ntext{display:block;width:100%;min-height:300px;border:0;outline:0;background:transparent;resize:vertical;
   font-family:var(--serif);font-size:15.5px;line-height:30px;color:#33302A;
@@ -604,16 +597,14 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
   .qtext{font-size:16px}
   .chrow{flex-wrap:wrap;gap:6px 8px}
   .chitem .chtitle{flex:1 1 auto;min-width:0}
-  .chsub{padding-left:22px}
   .chdrag{width:24px;height:30px;margin:0 -5px 0 -7px}
-  .chitem.part>.chline .chtitle{font-size:14px}
+  .chline{gap:5px}
+  .chmore{width:26px;height:26px;font-size:15px}
+  .chpg{padding:2px 3px}
   .pline .chlabel{gap:1px}
   .pline .chlabel .chseg{max-width:100%}
-  .parttag{font-size:8.5px;padding:3px 6px}
-  .chlist.inner,.seclist{margin-left:6px;padding-left:6px}
+  .seclist{margin-left:6px;padding-left:6px}
   .notelink{padding-left:20px;font-size:11.5px;min-height:25px}
-  .chacts{gap:3px}
-  .chadd{padding:2px 7px}
   .tocact{height:25px;padding:0 8px;font-size:10px}
   .tocact.plus{height:27px;padding:0 9px;font-size:10.5px}
   .notebar{gap:8px}
@@ -687,6 +678,7 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
 </main>
 
 <div id="menupop" class="menupop" role="menu" hidden></div>
+<div id="tocpop" class="menupop tocpop" role="menu" hidden></div>
 <div id="modal" class="modal" hidden></div>
 <div id="toast" class="toast" hidden></div>
 <input type="file" id="importFile" accept="application/json,.json" hidden>
@@ -941,7 +933,7 @@ function nBook(b){
     startedAt:b.startedAt||'', finishedAt:b.finishedAt||'',
     status:(STATUS[b.status]?b.status:'want'),
     reason:b.reason||'', color:b.color||COLORS[0], cover:b.cover||'',
-    chapters:(Array.isArray(b.chapters)?b.chapters:[]).map(normNode),
+    chapters:flattenChapters(b.chapters),
     notes:(Array.isArray(b.notes)?b.notes:[]).map(function(n){
       /* 예전 기록(quote/memo)이 있으면 한 장의 글로 합쳐 둔다 */
       var body=(n.body!=null)?String(n.body):[n.quote,n.memo].filter(function(x){return !!x}).join('\n\n');
@@ -952,39 +944,33 @@ function nBook(b){
   return migrateChapters(book);
 }
 
-/* ---------- 목차 나무(대단원 > 장 > 소단원) ↔ 페이지 소속 ----------
-   b.chapters 는 지금처럼 최상위 목록이고, 항목은 '장' 이거나 type:'part'(대단원)이다.
-   대단원은 chapters 에 장을 품고, 장은 sections 에 소단원을 품는다.
-   기존 책(대단원·소단원 없음)은 그대로 평면 장 목록으로 동작한다.
+/* ---------- 목차 나무(장 > 소단원) ↔ 페이지 소속 ----------
+   b.chapters 는 최상위 장 목록이고, 장은 sections 에 소단원을 품는다.
+   예전 버전의 대단원(type:'part')은 없앴다 — 불러올 때 part.chapters 안의 장들을
+   그 자리의 최상위 chapters 로 평탄화(승격)해 장·필사 노트가 하나도 사라지지 않는다.
    페이지(필사 노트)는 chapterId 로 장에, sectionId 로 소단원에 붙는다(없으면 장에 바로). */
-function isPart(n){ return !!(n && n.type==='part'); }
 function normSection(s){ s=s||{}; return {id:s.id||uid('s'),title:s.title||''}; }
 function normChapter(c){
   c=c||{};
   return {id:c.id||uid('c'),title:c.title||'',page:c.page==null?'':String(c.page),noteId:c.noteId||'',
           sections:(Array.isArray(c.sections)?c.sections:[]).map(normSection)};
 }
-function normNode(n){
-  n=n||{};
-  if(n.type==='part') return {id:n.id||uid('p'),type:'part',title:n.title||'',chapters:(Array.isArray(n.chapters)?n.chapters:[]).map(normChapter)};
-  return normChapter(n);
-}
-function allChapters(b){
+/* 장 목록을 정규화하되, 예전 대단원(type:'part')은 그 자리에 품고 있던 장들을 펼쳐 승격한다 */
+function flattenChapters(list){
   var out=[];
-  b.chapters.forEach(function(node){ if(isPart(node)){ node.chapters.forEach(function(c){ out.push(c); }); } else out.push(node); });
+  (Array.isArray(list)?list:[]).forEach(function(n){
+    n=n||{};
+    if(n.type==='part'){ out=out.concat(flattenChapters(n.chapters)); }
+    else out.push(normChapter(n));
+  });
   return out;
 }
-function findPart(b,pid){
-  for(var i=0;i<b.chapters.length;i++){ if(isPart(b.chapters[i]) && b.chapters[i].id===pid) return {part:b.chapters[i],ti:i}; }
-  return null;
+function hasPartNode(list){
+  return (Array.isArray(list)?list:[]).some(function(n){ return !!(n && n.type==='part'); });
 }
+function allChapters(b){ return b.chapters||[]; }
 function findChapter(b,cid){
-  for(var i=0;i<b.chapters.length;i++){
-    var node=b.chapters[i];
-    if(isPart(node)){
-      for(var j=0;j<node.chapters.length;j++){ if(node.chapters[j].id===cid) return {ch:node.chapters[j],part:node,ci:j,ti:i}; }
-    } else if(node.id===cid) return {ch:node,part:null,ci:i,ti:i};
-  }
+  for(var i=0;i<b.chapters.length;i++){ if(b.chapters[i].id===cid) return {ch:b.chapters[i],ci:i,ti:i}; }
   return null;
 }
 function findSection(b,sid){
@@ -996,7 +982,6 @@ function findSection(b,sid){
   return null;
 }
 function nodeKind(b,id){
-  if(findPart(b,id)) return 'part';
   if(findChapter(b,id)) return 'chapter';
   if(findSection(b,id)) return 'section';
   return '';
@@ -1033,10 +1018,7 @@ function chapterIndexes(b,ch){
 }
 function subtreeIndexes(b,kind,id){
   var out=[];
-  if(kind==='part'){
-    var p=findPart(b,id); if(!p) return out;
-    p.part.chapters.forEach(function(ch){ out=out.concat(chapterIndexes(b,ch)); });
-  } else if(kind==='chapter'){
+  if(kind==='chapter'){
     var f=findChapter(b,id); if(!f) return out;
     out=chapterIndexes(b,f.ch);
   } else if(kind==='section'){
@@ -1052,7 +1034,7 @@ function rangeLabel(idxs){
   var a=notePageNo(idxs[0]), z=notePageNo(idxs[idxs.length-1]);
   return 'p. '+(a===z? a : a+'–'+z)+' · '+idxs.length+'장';
 }
-/* 순서: 미분류(목차 없음) → 대단원 순서 → 장 순서 → (장에 바로 붙은 페이지 → 소단원 순서) */
+/* 순서: 미분류(목차 없음) → 장 순서 → (장에 바로 붙은 페이지 → 소단원 순서) */
 function orderNotes(b){
   var chs=allChapters(b), byId={}, secOwner={};
   chs.forEach(function(ch){
@@ -1093,8 +1075,11 @@ function bucketInsertIndex(b,cid,sid){
   }
   return b.notes.length;
 }
-/* 예전 자료 호환: 장마다 noteId로 가리키던 페이지부터 다음 장 시작 전까지를 그 장에 넣는다 */
+/* 예전 자료 호환: 남아 있는 대단원은 이 자리에서 장으로 평탄화하고,
+   장마다 noteId로 가리키던 페이지부터 다음 장 시작 전까지를 그 장에 넣는다 */
 function migrateChapters(b){
+  if(!Array.isArray(b.chapters)) b.chapters=[];
+  if(hasPartNode(b.chapters)) b.chapters=flattenChapters(b.chapters);
   var chs=allChapters(b), linked=false;
   chs.forEach(function(c){ if(c.noteId) linked=true; });
   if(linked){
@@ -1553,6 +1538,7 @@ function dateVal(v){ return /^\d{4}-\d{2}-\d{2}$/.test(String(v||''))?v:''; }
 function renderBook(){
   var b=curBook();
   if(!b){ backToShelf(); return; }
+  closeTocMenu();
   clampPos(b);
   var st=STATUS[b.status]||STATUS.want;
   var bs=$('#bookScreen');
@@ -1728,6 +1714,23 @@ function foldLoad(){ try{ var o=JSON.parse(localStorage.getItem(TOCFOLD_KEY)||'{
 function foldSave(){ try{ localStorage.setItem(TOCFOLD_KEY,JSON.stringify(ui.folded||{})); }catch(e){} }
 function isFolded(id){ return !!(ui.folded && ui.folded[id]); }
 function setFolded(id,on){ if(!ui.folded) ui.folded={}; if(on) ui.folded[id]=1; else delete ui.folded[id]; foldSave(); }
+/* 접을 것이 있는 장 — 소단원이나 장에 바로 붙은 필사 페이지가 있는 장 */
+function foldableChapters(b){
+  return b.chapters.filter(function(ch){ return (ch.sections&&ch.sections.length)||bucketNotes(b,ch.id,'').length; });
+}
+function anyExpanded(b){
+  var fs=foldableChapters(b);
+  for(var i=0;i<fs.length;i++){ if(!isFolded(fs[i].id)) return true; }
+  return false;
+}
+/* 상단 전체 접기/펼치기 토글 1개 — 하나라도 펼쳐져 있으면 '모두 접기', 모두 접혀 있으면 '모두 펼치기' */
+function updateFoldBtn(b){
+  b=b||curBook(); var btn=$('#foldAllBtn'); if(!b||!btn) return;
+  var exp=anyExpanded(b);
+  btn.textContent=exp?'모두 접기':'모두 펼치기';
+  btn.setAttribute('data-foldall',exp?'1':'0');
+  btn.disabled=!foldableChapters(b).length;
+}
 function toggleFold(id){
   var on=!isFolded(id); setFolded(id,on);
   $$('#paneWrap .chitem[data-cid="'+id+'"]').forEach(function(el){
@@ -1738,17 +1741,13 @@ function toggleFold(id){
     b.setAttribute('aria-expanded',on?'false':'true');
     var t=on?'펼치기':'접기'; b.title=t; b.setAttribute('aria-label',t);
   });
+  updateFoldBtn();
 }
 function foldAll(on){
   var b=curBook(); if(!b) return;
   ui.folded={};
   if(on){
-    b.chapters.forEach(function(node){
-      if(isPart(node)){
-        if(node.chapters.length) ui.folded[node.id]=1;
-        node.chapters.forEach(function(ch){ if((ch.sections&&ch.sections.length)||bucketNotes(b,ch.id,'').length) ui.folded[ch.id]=1; });
-      } else if((node.sections&&node.sections.length)||bucketNotes(b,node.id,'').length) ui.folded[node.id]=1;
-    });
+    foldableChapters(b).forEach(function(ch){ ui.folded[ch.id]=1; });
   }
   foldSave(); renderBook();
 }
@@ -1778,83 +1777,50 @@ function sectionHTML(b,ch,sec,si){
       +'<span class="chdrag" role="button" tabindex="0" title="끌어서 순서 바꾸기" aria-label="'+esc(sn)+' 소단원 순서 바꾸기">⠿</span>'
       +'<button type="button" class="secnum" data-cjump="'+sec.id+'" title="이 소단원의 첫 페이지로">'+esc(sn)+'</button>'
       +'<input class="chtitle sectitle" data-sf="title" data-cid="'+sec.id+'" value="'+esc(sec.title)+'" placeholder="소단원 제목" aria-label="'+esc(sn)+' 소단원 제목">'
-      +'<button type="button" class="chdel" data-cdel="'+sec.id+'" title="소단원 지우기" aria-label="소단원 지우기">✕</button>'
-    +'</div>'
-    +'<div class="chsub">'
       +'<button type="button" class="chpg" data-cjump="'+sec.id+'"'+(idxs.length?'':' disabled')+' title="이 소단원의 첫 페이지로">'+rangeLabel(idxs)+'</button>'
-      +'<span class="chacts"><button type="button" class="chadd" data-addpage="'+ch.id+'" data-sec="'+sec.id+'" title="이 소단원에 페이지를 더해요">+ 페이지</button></span>'
+      +'<button type="button" class="chmore" data-cmore="'+sec.id+'" aria-haspopup="menu" aria-expanded="false" aria-label="'+esc(sn)+' 소단원 메뉴" title="소단원 메뉴">⋯</button>'
     +'</div>'
     +noteListHTML(b,ch.id,sec.id)
   +'</li>';
 }
-function chapterHTML(b,ch,part){
+function chapterHTML(b,ch){
   var cn=chapterNum(b,ch.id), idxs=chapterIndexes(b,ch);
   var hasBelow=(ch.sections&&ch.sections.length)||bucketNotes(b,ch.id,'').length;
   var folded=!!hasBelow&&isFolded(ch.id);
-  var pid=part?part.id:'';
   var secs=(ch.sections||[]).map(function(s,si){ return sectionHTML(b,ch,s,si); }).join('');
-  return '<li class="chitem chapter'+(folded?' collapsed':'')+'" data-kind="chapter" data-cid="'+ch.id+'" data-pid="'+pid+'"'+(part?'':' data-top="1"')+'>'
+  return '<li class="chitem chapter'+(folded?' collapsed':'')+'" data-kind="chapter" data-cid="'+ch.id+'" data-top="1">'
     +'<div class="chline">'
       +'<span class="chdrag" role="button" tabindex="0" title="끌어서 순서 바꾸기" aria-label="'+pad2(cn>0?cn:1)+' 장 순서 바꾸기">⠿</span>'
       +foldBtnHTML(ch.id,folded,hasBelow)
       +'<button type="button" class="num" data-cjump="'+ch.id+'" title="이 장의 첫 페이지로">'+pad2(cn>0?cn:1)+'</button>'
       +'<input class="chtitle" data-cf="title" data-cid="'+ch.id+'" value="'+esc(ch.title)+'" placeholder="장 제목" aria-label="'+pad2(cn>0?cn:1)+' 장 제목">'
-      +'<button type="button" class="chdel" data-cdel="'+ch.id+'" title="장 지우기" aria-label="장 지우기">✕</button>'
-    +'</div>'
-    +'<div class="chsub">'
       +'<button type="button" class="chpg" data-cjump="'+ch.id+'"'+(idxs.length?'':' disabled')+' title="이 장의 첫 페이지로">'+rangeLabel(idxs)+'</button>'
-      +'<span class="chacts">'
-        +'<button type="button" class="chadd" data-addsec="'+ch.id+'" title="이 장 아래에 소단원을 더해요">+ 소단원</button>'
-        +'<button type="button" class="chadd" data-addpage="'+ch.id+'" title="이 장에 페이지를 더해요">+ 페이지</button>'
-      +'</span>'
+      +'<button type="button" class="chmore" data-cmore="'+ch.id+'" aria-haspopup="menu" aria-expanded="false" aria-label="'+pad2(cn>0?cn:1)+' 장 메뉴" title="장 메뉴">⋯</button>'
     +'</div>'
     +noteListHTML(b,ch.id,'')
     +(secs?'<ol class="chlist seclist">'+secs+'</ol>':'')
   +'</li>';
 }
-function partHTML(b,p){
-  var idxs=subtreeIndexes(b,'part',p.id);
-  var hasBelow=p.chapters.length>0;
-  var folded=hasBelow&&isFolded(p.id);
-  var kids=p.chapters.map(function(ch){ return chapterHTML(b,ch,p); }).join('');
-  return '<li class="chitem part'+(folded?' collapsed':'')+'" data-kind="part" data-cid="'+p.id+'" data-top="1">'
-    +'<div class="chline">'
-      +'<span class="chdrag" role="button" tabindex="0" title="끌어서 순서 바꾸기" aria-label="대단원 순서 바꾸기">⠿</span>'
-      +foldBtnHTML(p.id,folded,hasBelow)
-      +'<span class="parttag" aria-hidden="true">PART</span>'
-      +'<input class="chtitle parttitle" data-pf="title" data-cid="'+p.id+'" value="'+esc(p.title)+'" placeholder="대단원 제목 (예: Part 1)" aria-label="대단원 제목">'
-      +'<button type="button" class="chdel" data-cdel="'+p.id+'" title="대단원 지우기" aria-label="대단원 지우기">✕</button>'
-    +'</div>'
-    +'<div class="chsub">'
-      +'<button type="button" class="chpg" data-cjump="'+p.id+'"'+(idxs.length?'':' disabled')+' title="이 대단원의 첫 페이지로">'+rangeLabel(idxs)+'</button>'
-      +'<span class="chacts"><button type="button" class="chadd" data-addch="'+p.id+'" title="이 대단원에 장을 더해요">+ 장</button></span>'
-    +'</div>'
-    +(kids?'<ol class="chlist inner">'+kids+'</ol>':'')
-  +'</li>';
-}
 function tocFace(b){
-  var chs=allChapters(b), parts=b.chapters.filter(isPart).length, secs=0;
+  var chs=allChapters(b), secs=0;
   chs.forEach(function(c){ secs+=(c.sections||[]).length; });
   var meta=[];
   meta.push('<span>필사 <b>'+b.notes.length+'</b>장</span>');
-  if(parts) meta.push('<span>대단원 <b>'+parts+'</b></span>');
   meta.push('<span>장 <b>'+chs.length+'</b></span>');
   if(secs) meta.push('<span>소단원 <b>'+secs+'</b></span>');
   if(b.startedAt) meta.push('<span>시작 <b>'+esc(String(b.startedAt).replace(/-/g,'.'))+'</b></span>');
   if(b.finishedAt) meta.push('<span>완독 <b>'+esc(String(b.finishedAt).replace(/-/g,'.'))+'</b></span>');
-  var rows=b.chapters.map(function(node){ return isPart(node)?partHTML(b,node):chapterHTML(b,node,null); }).join('');
+  var rows=b.chapters.map(function(ch){ return chapterHTML(b,ch); }).join('');
   var freeHtml=noteListHTML(b,'','');
+  var exp=anyExpanded(b), hasFold=foldableChapters(b).length>0;
   return '<div class="pvhead tochead"><span class="pvlbl">목차</span>'
       +'<div class="tocacts">'
-        +'<button type="button" class="tocact" id="expandAll" title="모든 대단원·장 펼치기">모두 펼치기</button>'
-        +'<button type="button" class="tocact" id="collapseAll" title="모든 대단원·장 접기">모두 접기</button>'
-        +'<span class="tocsep" aria-hidden="true"></span>'
-        +'<button type="button" class="tocact plus" id="addPart" title="대단원(파트) 추가">+ 대단원</button>'
-        +'<button type="button" class="tocact plus" id="addCh" title="최상위 장 추가">+ 장 추가</button>'
+        +'<button type="button" class="tocact" id="foldAllBtn" data-foldall="'+(exp?'1':'0')+'" title="모든 장 접기/펼치기"'+(hasFold?'':' disabled')+'>'+(exp?'모두 접기':'모두 펼치기')+'</button>'
+        +'<button type="button" class="tocact plus" id="addCh" title="장 추가">+ 장</button>'
       +'</div></div>'
     +(freeHtml?'<div class="tocfree"><div class="tocfree-h">미분류 페이지</div>'+freeHtml+'</div>':'')
     +(rows?'<ol class="chlist">'+rows+'</ol>':'')
-    +(!rows&&!freeHtml?'<div class="blank">아직 목차가 없어요. <b>+ 대단원</b> 또는 <b>+ 장 추가</b>로 첫 목차를 적어 보세요.</div>':'')
+    +(!rows&&!freeHtml?'<div class="blank">아직 목차가 없어요. <b>+ 장</b>으로 첫 목차를 적어 보세요.</div>':'')
     +'<div class="pcolophon">'+meta.join('')+'</div>';
 }
 function blankFace(b){
@@ -1866,11 +1832,10 @@ function blankFace(b){
     +'<button type="button" class="pillbtn primary" data-act="add-note">+ 페이지 추가</button>'
   +'</div>';
 }
-/* 필사 페이지 위의 목차 경로 — 있는 계층만 각각 한 줄씩: 대단원 / 01 장 / 1-1 소단원 */
+/* 필사 페이지 위의 목차 경로 — 있는 계층만 각각 한 줄씩: 01 장 / 1-1 소단원 */
 function notePath(b,n){
   var f=findChapter(b,n.chapterId); if(!f) return [];
   var segs=[], cn=chapterNum(b,n.chapterId); if(cn<0) cn=1;
-  if(f.part) segs.push({k:'part',num:'',text:f.part.title||'제목 없는 대단원'});
   segs.push({k:'ch',num:pad2(cn),text:f.ch.title||'제목 없는 장'});
   if(n.sectionId){
     var sf=findSection(b,n.sectionId);
@@ -2052,27 +2017,13 @@ function setStatus(b,k){
   b.status=k; touch(); renderBook();
   toast('‘'+STATUS[k].label+'’으로 바꿨어요.');
 }
-function addChapter(partId){
+function addChapter(){
   var b=curBook(); if(!b) return;
   var ch={id:uid('c'),title:'',page:'',noteId:'',sections:[]};
-  if(partId){
-    var fp=findPart(b,partId);
-    if(fp){ fp.part.chapters.push(ch); setFolded(partId,false); }
-    else b.chapters.push(ch);
-  } else b.chapters.push(ch);
+  b.chapters.push(ch);
   touch(); ui.pos=isNarrow()?1:0; renderBook();
   setTimeout(function(){
     var el=$('#paneWrap .chitem[data-kind="chapter"][data-cid="'+ch.id+'"]>.chline .chtitle');
-    if(el) el.focus();
-  },40);
-}
-function addPart(){
-  var b=curBook(); if(!b) return;
-  var p={id:uid('p'),type:'part',title:'',chapters:[]};
-  b.chapters.push(p);
-  touch(); ui.pos=isNarrow()?1:0; renderBook();
-  setTimeout(function(){
-    var el=$('#paneWrap .chitem[data-kind="part"][data-cid="'+p.id+'"]>.chline .parttitle');
     if(el) el.focus();
   },40);
 }
@@ -2089,36 +2040,20 @@ function addSection(chapterId){
     if(el) el.focus();
   },40);
 }
-/* 대단원·장·소단원을 지운다 — 페이지는 잃지 않는다 */
+/* 장·소단원을 지운다 — 페이지는 잃지 않는다 */
 function delNode(id){
   var b=curBook(); if(!b) return;
   var kind=nodeKind(b,id); if(!kind) return;
-  if(kind==='part') delPart(b,id);
-  else if(kind==='chapter') delChapter(b,id);
+  if(kind==='chapter') delChapter(b,id);
   else delSection(b,id);
-}
-function delPart(b,pid){
-  var fp=findPart(b,pid); if(!fp) return;
-  var part=fp.part, nch=part.chapters.length, cnt=subtreeIndexes(b,'part',pid).length;
-  var go=function(){
-    var promoted=part.chapters||[];
-    Array.prototype.splice.apply(b.chapters,[fp.ti,1].concat(promoted));
-    delete ui.folded[pid];
-    keepNote(b,function(){ orderNotes(b); });
-    touch(); renderBook(); toast('대단원을 지웠어요.');
-  };
-  if(!part.title && !nch && !cnt){ go(); return; }
-  var msg='‘'+(part.title||'제목 없는 대단원')+'’을(를) 목차에서 지워요.';
-  if(nch) msg+=' 이 대단원의 장 '+nch+'개는 최상위 장으로 그대로 남아요.';
-  ask('이 대단원을 지울까요?', msg, '지우기', true).then(function(ok){ if(ok) go(); });
 }
 function delChapter(b,cid){
   var f=findChapter(b,cid); if(!f) return;
-  var ch=f.ch, arr=f.part?f.part.chapters:b.chapters;
+  var ch=f.ch, arr=b.chapters;
   var cnt=chapterIndexes(b,ch).length;
   var to='', dir='';
-  for(var i=f.ci-1;i>=0;i--){ if(!isPart(arr[i])){ to=arr[i].id; dir='prev'; break; } }
-  if(!to) for(var j=f.ci+1;j<arr.length;j++){ if(!isPart(arr[j])){ to=arr[j].id; dir='next'; break; } }
+  for(var i=f.ci-1;i>=0;i--){ to=arr[i].id; dir='prev'; break; }
+  if(!to) for(var j=f.ci+1;j<arr.length;j++){ to=arr[j].id; dir='next'; break; }
   var go=function(){
     arr.splice(f.ci,1);
     if(ui.folded) delete ui.folded[cid];
@@ -2168,9 +2103,8 @@ function goNode(id){
   var kind=nodeKind(b,id); if(!kind) return;
   var idxs=subtreeIndexes(b,kind,id);
   if(!idxs.length){
-    if(kind==='part') toast('이 대단원에는 아직 페이지가 없어요. [+ 장]으로 장을 더하고 [+ 페이지]로 첫 페이지를 만들어 보세요.');
-    else if(kind==='section') toast('이 소단원에는 아직 페이지가 없어요. [+ 페이지]로 첫 페이지를 만들어 보세요.');
-    else toast('이 장에는 아직 페이지가 없어요. [+ 페이지]로 첫 페이지를 만들어 보세요.');
+    if(kind==='section') toast('이 소단원에는 아직 페이지가 없어요. ⋯ 메뉴의 [+ 페이지]로 첫 페이지를 만들어 보세요.');
+    else toast('이 장에는 아직 페이지가 없어요. ⋯ 메뉴의 [+ 페이지]로 첫 페이지를 만들어 보세요.');
     return;
   }
   jumpToNote(b.notes[idxs[0]].id, true);
@@ -2235,8 +2169,7 @@ function delBook(){
 }
 
 /* ---------- 목차 순서 끌어서 바꾸기 (PC 마우스 · 터치 공통) ----------
-   대단원·최상위 장은 최상위 목록끼리, 장은 대단원 안/밖으로도 옮길 수 있다.
-   소단원은 같은 장 안에서만 순서를 바꾼다. */
+   장은 최상위 목록끼리, 소단원은 같은 장 안에서만 순서를 바꾼다. */
 var chDrag=null, chLastDrag=0;
 function isShown(el){ return !!el && el.offsetParent!==null; }
 function chlineRect(el){ var l=el.querySelector('.chline'); return (l||el).getBoundingClientRect(); }
@@ -2246,7 +2179,7 @@ function chDragDown(e){
   if(!li.closest('#paneWrap')) return;
   if(e.target.closest('input,button,textarea,select,a')) return;
   var kind=li.getAttribute('data-kind'); if(!kind||kind==='none') return;
-  chDrag={kind:kind,id:li.getAttribute('data-cid'),chid:li.getAttribute('data-chid')||'',pid:li.getAttribute('data-pid')||'',
+  chDrag={kind:kind,id:li.getAttribute('data-cid'),chid:li.getAttribute('data-chid')||'',
           el:li,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,pointerId:e.pointerId,live:false,ghost:null,offX:0,offY:0,tgt:null,lineH:0};
   window.addEventListener('pointermove',chDragMove,{passive:false});
   window.addEventListener('pointerup',chDragUp);
@@ -2280,33 +2213,18 @@ function dropForSection(d,y){
   }
   return {beforeId:null,mark:rows.length?rows[rows.length-1]:null,pos:'bottom'};
 }
-/* 장 — 모든 장(대단원 안·최상위)을 후보로 삼아 대단원 안/밖으로도 옮긴다 */
+/* 장 — 최상위 장들 사이에서만 옮긴다 */
 function dropForChapter(d,y){
   var rows=$$('#paneWrap .chitem[data-kind="chapter"]').filter(function(el){ return el!==d.el && isShown(el); });
   for(var i=0;i<rows.length;i++){
     var r=chlineRect(rows[i]);
-    if(y < r.top+r.height/2) return {containerId:rows[i].getAttribute('data-pid')||'',beforeId:rows[i].getAttribute('data-cid'),mark:rows[i],pos:'top'};
+    if(y < r.top+r.height/2) return {beforeId:rows[i].getAttribute('data-cid'),mark:rows[i],pos:'top'};
   }
   for(var j=0;j<rows.length;j++){
     var rect=rows[j].getBoundingClientRect();
-    if(y <= rect.bottom) return {containerId:rows[j].getAttribute('data-pid')||'',beforeId:null,afterId:rows[j].getAttribute('data-cid'),mark:rows[j],pos:'bottom'};
+    if(y <= rect.bottom) return {beforeId:null,afterId:rows[j].getAttribute('data-cid'),mark:rows[j],pos:'bottom'};
   }
-  var parts=$$('#paneWrap .chitem[data-kind="part"]').filter(isShown);
-  for(var p=0;p<parts.length;p++){
-    var pr=parts[p].getBoundingClientRect();
-    if(y>=pr.top && y<=pr.bottom) return {containerId:parts[p].getAttribute('data-cid'),beforeId:null,afterId:null,mark:parts[p],pos:'in'};
-  }
-  var topRows=$$('#paneWrap .chitem[data-top="1"]').filter(isShown);
-  return {containerId:'',beforeId:null,afterId:null,mark:topRows.length?topRows[topRows.length-1]:null,pos:'bottom'};
-}
-/* 대단원 — 최상위 목록(대단원·최상위 장) 사이에서만 */
-function dropForTop(d,y){
-  var rows=$$('#paneWrap .chitem[data-top="1"]').filter(function(el){ return el!==d.el && isShown(el); });
-  for(var i=0;i<rows.length;i++){
-    var r=chlineRect(rows[i]);
-    if(y < r.top+r.height/2) return {beforeId:rows[i].getAttribute('data-cid'),mark:rows[i],pos:'top'};
-  }
-  return {beforeId:null,mark:rows.length?rows[rows.length-1]:null,pos:'bottom'};
+  return {beforeId:null,afterId:null,mark:rows.length?rows[rows.length-1]:null,pos:'bottom'};
 }
 function chDragMove(e){
   if(!chDrag||e.pointerId!==chDrag.pointerId) return;
@@ -2321,13 +2239,11 @@ function chDragMove(e){
   if(chDrag.ghost) chDrag.ghost.style.top=(chDrag.y-chDrag.offY)+'px';
   var t;
   if(chDrag.kind==='section') t=dropForSection(chDrag,chDrag.y);
-  else if(chDrag.kind==='part') t=dropForTop(chDrag,chDrag.y);
   else t=dropForChapter(chDrag,chDrag.y);
   chDrag.tgt=t;
   clearDropMarks();
   if(t&&t.mark){
     if(t.pos==='top') t.mark.classList.add('drop-t');
-    else if(t.pos==='in') t.mark.classList.add('drop-in');
     else t.mark.classList.add('drop-b');
   }
 }
@@ -2347,34 +2263,16 @@ function chDragUp(){
   chLastDrag=Date.now();
   if(!t) return;
   if(d.kind==='section') moveSectionTo(d.chid,d.id,t.beforeId);
-  else if(d.kind==='part') moveTopTo(d.id,t.beforeId);
-  else moveChapterTo(d.id,t.containerId,t.beforeId,t.afterId);
+  else moveChapterTo(d.id,t.beforeId,t.afterId);
 }
-/* 최상위 목록(b.chapters) 안에서 대단원·장을 옮긴다 */
-function moveTopTo(id,beforeId){
-  var b=curBook(); if(!b) return;
-  var from=-1; for(var i=0;i<b.chapters.length;i++){ if(b.chapters[i].id===id){ from=i; break; } }
-  if(from<0) return;
-  if(beforeId===id) return;
-  var item=b.chapters.splice(from,1)[0];
-  var to=b.chapters.length;
-  if(beforeId){ for(var j=0;j<b.chapters.length;j++){ if(b.chapters[j].id===beforeId){ to=j; break; } } }
-  b.chapters.splice(to,0,item);
-  keepNote(b,function(){ orderNotes(b); });
-  touch(); renderBook();
-}
-/* 장을 대단원 안(containerId=대단원 id)이나 최상위(containerId='')로 옮긴다 */
-function moveChapterTo(chapterId,containerId,beforeId,afterId){
+/* 최상위 장 목록(b.chapters) 안에서 장을 옮긴다 */
+function moveChapterTo(chapterId,beforeId,afterId){
   var b=curBook(); if(!b) return;
   var f=findChapter(b,chapterId); if(!f) return;
-  var src=f.part?f.part.chapters:b.chapters;
-  var si=src.indexOf(f.ch); if(si<0) return;
-  var dest=null;
-  if(containerId){ var fp=findPart(b,containerId); if(fp) dest=fp.part; else containerId=''; }
-  var dst=dest?dest.chapters:b.chapters;
+  var dst=b.chapters;
   if(beforeId===chapterId) beforeId='';
   if(afterId===chapterId) afterId='';
-  src.splice(si,1);
+  dst.splice(f.ci,1);
   var idx=dst.length;
   if(beforeId){
     for(var i=0;i<dst.length;i++){ if(dst[i].id===beforeId){ idx=i; break; } }
@@ -2382,7 +2280,6 @@ function moveChapterTo(chapterId,containerId,beforeId,afterId){
     for(var k=0;k<dst.length;k++){ if(dst[k].id===afterId){ idx=k+1; break; } }
   }
   dst.splice(idx,0,f.ch);
-  if(containerId) setFolded(containerId,false);
   keepNote(b,function(){ orderNotes(b); });
   touch(); renderBook();
 }
@@ -2412,16 +2309,9 @@ function moveNodeByKey(kind,id,dir){
   }
   if(kind==='chapter'){
     var f=findChapter(b,id); if(!f) return '';
-    var carr=f.part?f.part.chapters:b.chapters;
+    var carr=b.chapters;
     var to2=f.ci+dir; if(to2<0||to2>=carr.length) return '';
     carr.splice(to2,0,carr.splice(f.ci,1)[0]);
-    keepNote(b,function(){ orderNotes(b); }); touch(); renderBook();
-    return id;
-  }
-  if(kind==='part'){
-    var fp=findPart(b,id); if(!fp) return '';
-    var to3=fp.ti+dir; if(to3<0||to3>=b.chapters.length) return '';
-    b.chapters.splice(to3,0,b.chapters.splice(fp.ti,1)[0]);
     keepNote(b,function(){ orderNotes(b); }); touch(); renderBook();
     return id;
   }
@@ -2444,11 +2334,6 @@ function onInput(e){
     b[f]=el.value; touch();
     if(f==='title') syncTitle(b);
     if(f==='author'){ var ma=document.getElementById('matteAuthor'); if(ma) ma.textContent=b.author; }
-    return;
-  }
-  if(el.hasAttribute('data-pf')){
-    var fp=findPart(b,el.getAttribute('data-cid'));
-    if(fp){ fp.part[el.getAttribute('data-pf')]=el.value; touch(); }
     return;
   }
   if(el.hasAttribute('data-sf')){
@@ -2970,6 +2855,7 @@ function driveFail(err,manual){
    ============================================================ */
 function openMenu(anchor){
   var el=$("#menupop"); if(!el||!anchor) return;
+  closeTocMenu();
   var signed=!!cloud.user;
   var html="";
   html+='<div class="mhead">동기화</div>';
@@ -3001,6 +2887,45 @@ function toggleMenu(anchor){
   var el=$("#menupop");
   if(el&&!el.hidden){ closeMenu(); return; }
   openMenu(anchor);
+}
+/* 목차 줄 끝 ⋯ 메뉴 — 장: + 소단원·+ 페이지·삭제 / 소단원: + 페이지·삭제 */
+var tocPopAnchor=null;
+function closeTocMenu(){
+  var el=$("#tocpop"); if(el){ el.hidden=true; el.innerHTML=""; }
+  if(tocPopAnchor){ var a=tocPopAnchor; tocPopAnchor=null; a.setAttribute("aria-expanded","false"); }
+}
+function openTocMenu(btn){
+  var el=$("#tocpop"); if(!el||!btn) return;
+  if(tocPopAnchor===btn && !el.hidden){ closeTocMenu(); return; }
+  var li=btn.closest('.chitem'); if(!li) return;
+  var kind=li.getAttribute('data-kind'), id=li.getAttribute('data-cid');
+  if(kind!=='chapter' && kind!=='section') return;
+  closeMenu(); closeTocMenu();
+  var html='';
+  if(kind==='chapter'){
+    html+='<button type="button" class="mitem" role="menuitem" data-tmenu="addsec" data-cid="'+esc(id)+'">+ 소단원</button>';
+    html+='<button type="button" class="mitem" role="menuitem" data-tmenu="addpage" data-cid="'+esc(id)+'">+ 페이지</button>';
+  }else{
+    var chid=li.getAttribute('data-chid')||'';
+    html+='<button type="button" class="mitem" role="menuitem" data-tmenu="addpage" data-cid="'+esc(chid)+'" data-sec="'+esc(id)+'">+ 페이지</button>';
+  }
+  html+='<hr><button type="button" class="mitem danger" role="menuitem" data-tmenu="del" data-cid="'+esc(id)+'">삭제</button>';
+  el.innerHTML=html;
+  el.hidden=false;
+  tocPopAnchor=btn; btn.setAttribute("aria-expanded","true");
+  var r=btn.getBoundingClientRect(), w=el.offsetWidth, h=el.offsetHeight;
+  var left=Math.min(window.innerWidth-8-w, Math.max(8, r.right-w));
+  var top=r.bottom+6;
+  if(top+h>window.innerHeight-8) top=Math.max(8, r.top-6-h);
+  el.style.left=left+'px'; el.style.top=top+'px';
+}
+function tocMenuAction(el){
+  var m=el.getAttribute("data-tmenu");
+  var id=el.getAttribute("data-cid"), sec=el.getAttribute("data-sec")||'';
+  closeTocMenu();
+  if(m==="addsec") addSection(id);
+  else if(m==="addpage") addNote({chapterId:id,sectionId:sec});
+  else if(m==="del") delNode(id);
 }
 function menuAction(m){
   closeMenu();
@@ -3062,8 +2987,8 @@ function openHelp(){
     '<div class="help">'
     +'<section><h4>서재</h4><p><b>+ 새 책 추가</b>로 책을 한 권씩 꽂아요(왼쪽부터). 책등을 옆으로 <b>끌면</b> 순서가 바뀌고, <b>누르면</b> 책이 앞으로 나오며 펼쳐져요. 검색창과 상태 필터(전체·읽는 중·완독·읽고 싶은)로 찾을 수 있어요.</p></section>'
     +'<section><h4>표지</h4><p>제목·저자·출판사·출간일·분야·읽기 시작/완독한 날·상태를 적고, 이 책을 고른 이유를 메모해요. 표지 사진을 올리면 자동으로 줄여 저장하고, 사진이 없으면 고른 <b>책등 색</b>으로 매트 표지가 만들어져요.</p></section>'
-    +'<section><h4>목차</h4><p><b>+ 대단원</b>으로 큰 묶음(Part)을 만들고 그 안에 <b>+ 장</b>을, 장 아래에 <b>+ 소단원</b>을 더해요. 장·소단원에 묶인 필사 페이지는 목차 아래에 제목과 쪽수로 보이고, 누르면 그 페이지로 바로 넘어가요. 왼쪽의 <b>⋮⋮</b>를 끌어 올리고 내리면 순서가 바뀌고(장은 대단원 안이나 밖으로도 옮길 수 있어요), <b>▾/▸</b>로 접고 펼쳐요. 장 번호나 <b>p. 3</b> 쪽수를 누르면 그 장의 첫 페이지로 넘어가고, <b>+ 페이지</b>로 장·소단원마다 페이지를 이어 붙여요.</p></section>'
-    +'<section><h4>내용</h4><p>한 장씩 넘기며 제목·날짜와 자유 노트를 적어요. 페이지 위의 <b>Part · 01 · 1-1</b> 경로는 이 페이지가 자동으로 묶인 목차예요. <b>+ 페이지 추가</b>는 지금 페이지의 장·소단원을 그대로 이어받아 바로 다음 페이지를 만들고, <b>← →</b>로 페이지 순서 바꾸기(소속 경계를 넘으면 그 소속으로 옮겨져요), 페이지 삭제가 있어요.</p></section>'
+    +'<section><h4>목차</h4><p><b>+ 장</b>으로 장을 더하고, 각 장 줄 끝의 <b>⋯</b> 메뉴에서 <b>+ 소단원</b>·<b>+ 페이지</b>·삭제를 골라요. 장·소단원에 묶인 필사 페이지는 목차 아래에 제목과 쪽수로 보이고, 누르면 그 페이지로 바로 넘어가요. 왼쪽의 <b>⠿</b>를 끌어 올리고 내리면 순서가 바뀌고(소단원은 같은 장 안에서만), <b>▾/▸</b>로 접고 펼쳐요. 상단의 <b>모두 접기/모두 펼치기</b> 버튼으로 한 번에 접거나 펼 수 있고, 장 번호나 <b>p. 3</b> 쪽수를 누르면 그 장의 첫 페이지로 넘어가요.</p></section>'
+    +'<section><h4>내용</h4><p>한 장씩 넘기며 제목·날짜와 자유 노트를 적어요. 페이지 위의 <b>01 · 1-1</b> 경로는 이 페이지가 자동으로 묶인 목차예요. <b>+ 페이지 추가</b>는 지금 페이지의 장·소단원을 그대로 이어받아 바로 다음 페이지를 만들고, <b>← →</b>로 페이지 순서 바꾸기(소속 경계를 넘으면 그 소속으로 옮겨져요), 페이지 삭제가 있어요.</p></section>'
     +'<section><h4>저장 · 동기화</h4><p>모든 변경은 이 브라우저에 바로 저장돼요. <b>Google 로그인</b>하면 Firestore 동기화와 함께 서재 전체를 <b>'+DRIVE.NAME+'</b>(으)로 내 Google Drive에 자동 백업해요(입력이 멈추고 2.5초 뒤, 30초에 한 번). Drive에서 복원하거나 JSON으로 내보내고 가져올 수도 있어요.</p></section>'
     +'<section><h4>알아 둘 점</h4><p>Drive 백업 파일은 이 앱이 만든 그 파일 하나만 다뤄요(드라이브의 다른 파일은 읽지도 쓰지도 않아요). Google 인증은 1시간쯤 지나면 만료돼서 상단 배지가 <b>Drive 다시 연결</b>로 바뀌어요. 그때 한 번 눌러 주면 이어서 백업해요.</p></section>'
     +'</div>',
@@ -3114,6 +3039,9 @@ function setColor(c){
 function onClick(e){
   var t=e.target, el;
   if(chLastDrag && Date.now()-chLastDrag<350){ chLastDrag=0; return; }
+  if((el=t.closest&&t.closest("#tocpop [data-tmenu]"))){ tocMenuAction(el); return; }
+  if((el=t.closest&&t.closest("[data-cmore]"))){ openTocMenu(el); return; }
+  if(!(t.closest&&(t.closest('#tocpop')||t.closest('[data-cmore]')))) closeTocMenu();
   if((el=t.closest("#homeBtn"))){ if(ui.openId) backToShelf(); else window.scrollTo({top:0,behavior:reduced()?'auto':'smooth'}); return; }
   if((el=t.closest("#addBook"))){ addBook(); return; }
   if((el=t.closest("#moreBtn"))){ toggleMenu(el); return; }
@@ -3140,17 +3068,11 @@ function onClick(e){
   if((el=t.closest("#coverPick"))){ var cf=$("#coverFile"); if(cf) cf.click(); return; }
   if((el=t.closest("#coverClear"))){ var b=curBook(); if(b){ b.cover=""; touch(); renderBook(); toast("표지 사진을 지웠어요."); } return; }
   if((el=t.closest("#delBook"))){ delBook(); return; }
-  if((el=t.closest("#addPart"))){ addPart(); return; }
-  if((el=t.closest("#addCh"))){ addChapter(''); return; }
-  if((el=t.closest("#expandAll"))){ foldAll(false); return; }
-  if((el=t.closest("#collapseAll"))){ foldAll(true); return; }
+  if((el=t.closest("#foldAllBtn"))){ if(!el.disabled) foldAll(el.getAttribute("data-foldall")==="1"); return; }
+  if((el=t.closest("#addCh"))){ addChapter(); return; }
   if((el=t.closest("[data-ctog]"))){ toggleFold(el.getAttribute("data-ctog")); return; }
-  if((el=t.closest("[data-addch]"))){ addChapter(el.getAttribute("data-addch")); return; }
-  if((el=t.closest("[data-addsec]"))){ addSection(el.getAttribute("data-addsec")); return; }
-  if((el=t.closest("[data-addpage]"))){ addNote({chapterId:el.getAttribute("data-addpage"),sectionId:el.getAttribute("data-sec")||''}); return; }
   if((el=t.closest("[data-njump]"))){ jumpToNote(el.getAttribute("data-njump"),false); return; }
   if((el=t.closest("[data-cjump]"))){ goNode(el.getAttribute("data-cjump")); return; }
-  if((el=t.closest("[data-cdel]"))){ delNode(el.getAttribute("data-cdel")); return; }
   if((el=t.closest("#addNote"))){ addNote(); return; }
   if((el=t.closest("[data-nmove]"))){ moveNote(Number(el.getAttribute("data-nmove"))); return; }
   if((el=t.closest("#delNote"))){ delNote(); return; }
@@ -3256,6 +3178,7 @@ function init(){
     }
     if(e.key==="Escape"){
       if(modalFinish){ var f=modalFinish; modalFinish=null; closeModal(); f(false); return; }
+      closeTocMenu();
       closeMenu(); return;
     }
     if((e.metaKey||e.ctrlKey)&&String(e.key).toLowerCase()==="s"){
@@ -3263,6 +3186,7 @@ function init(){
     }
   });
   window.addEventListener("resize",debounce(function(){ if(ui.openId){ renderBook(); } else { renderShelf(); } },180));
+  window.addEventListener("scroll",function(){ closeTocMenu(); },true);
   /* 편집 중인 책장(왼쪽/오른쪽 면)을 기억해 두기 */
   document.addEventListener("focusin",function(e){
     var t=e.target, pg=(t&&t.closest)?t.closest(".face.page"):null;

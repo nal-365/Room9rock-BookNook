@@ -35,6 +35,13 @@
    방구석 서재 — 나의 서재 + 필사노트 (단일 HTML)
    톤: 웜 스톤(#EFECE6) · 아이보리(#F7F5F0) · 순백 카드 · 세이지 포인트
    ============================================================ */
+/* 사용자가 만든 '방구석 손글씨' — 글꼴 설정의 기본 글꼴.
+   올린 원본은 한글 글자가 한 칸(1em)의 약 37% 크기로 그려져 있고 자간이 0.8em이라, 그대로 쓰면
+   글씨가 너무 작고 벌어져 보인다. 그래서 원본은 fonts/bang-handwriting-original.ttf 로 그대로 보관하고,
+   fonts/bang-handwriting.ttf 는 한글 글자만 2.5배·자간 0.86em·베이스라인을 보통 명조에 맞춰 보정한
+   서재용 사본이다(tools/normalize-bang-font.py). 영문·기호는 보정하지 않았으므로 @font-face는
+   한글 음절만 쓰고(unicode-range) 기호·영문은 다음 글꼴(고운 바탕·프리텐다드)로 넘긴다. */
+@font-face{font-family:"BangHandwriting";src:url("fonts/bang-handwriting.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+AC00-D7A3,U+1100-11FF,U+3130-318F}
 :root{
   --bg:#EFECE6;
   --bg2:#F7F5F0;
@@ -56,9 +63,13 @@
   --want:#B08C86;
   --serif:"Gowun Batang","Noto Serif KR","Noto Serif CJK KR",ui-serif,Georgia,"Apple SD Gothic Neo",serif;
   --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;
+  --fsc:1;                 /* 글자 크기 프리셋 배율 — html[data-fs]가 바꾼다 */
   --sh-card:0 1px 2px rgba(60,50,35,.04), 0 14px 34px -26px rgba(60,50,35,.45);
   --sh-pop:0 18px 44px -22px rgba(50,42,30,.4), 0 2px 6px rgba(50,42,30,.06);
 }
+/* 글꼴 설정 — 글자 크기 (글꼴 선택은 JS가 --serif·--sans를 바꾼다) */
+html[data-fs="sm"]{--fsc:.9}
+html[data-fs="lg"]{--fsc:1.12}
 *{box-sizing:border-box;font-synthesis:none;-webkit-font-synthesis:none}
 html,body{margin:0;padding:0;min-height:100%}
 body{
@@ -349,7 +360,7 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
 .fields{display:flex;flex-direction:column;gap:16px;min-width:0}
 .bigf{display:flex;flex-direction:column;gap:6px}
 .bigf>span{font-size:10.5px;letter-spacing:.12em;color:var(--mute2)}
-.bigtitle{width:100%;border:0;border-bottom:1px solid var(--line);padding:2px 0 8px;font-family:var(--serif);font-size:27px;line-height:1.28;font-weight:700;letter-spacing:.005em;outline:0;transition:border-color .16s}
+.bigtitle{width:100%;border:0;border-bottom:1px solid var(--line);padding:2px 0 8px;font-family:var(--serif);font-size:calc(27px * var(--fsc,1));line-height:1.28;font-weight:700;letter-spacing:.005em;outline:0;transition:border-color .16s}
 .bigtitle:focus{border-bottom-color:#B9C9BF}
 .statusrow{display:flex;gap:6px;flex-wrap:wrap}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
@@ -358,24 +369,24 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
 .fld input{width:100%;min-width:0;height:30px;border:0;border-bottom:1px solid var(--line2);font-size:13.5px;outline:0;transition:border-color .16s}
 .fld input:focus{border-bottom-color:#B9C9BF}
 .fld input[type=date]{font-variant-numeric:tabular-nums}
-.bigf textarea{width:100%;border:1px solid var(--line2);background:#FCFBF8;border-radius:8px;padding:11px 12px;font-size:13.5px;line-height:1.75;resize:vertical;min-height:104px;outline:0;transition:border-color .16s}
+.bigf textarea{width:100%;border:1px solid var(--line2);background:#FCFBF8;border-radius:8px;padding:11px 12px;font-size:calc(13.5px * var(--fsc,1));line-height:1.75;resize:vertical;min-height:104px;outline:0;transition:border-color .16s}
 .bigf textarea:focus{border-color:#C9D6CE}
 .dangerrow{display:flex;justify-content:flex-start;padding-top:14px}
 
 /* 책 page 공통 머리말 */
 .pvhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.pvlbl{font-family:var(--serif);font-size:10.5px;letter-spacing:.22em;color:var(--mute2);text-transform:uppercase}
+.pvlbl{font-family:var(--serif);font-size:calc(10.5px * var(--fsc,1));letter-spacing:.22em;color:var(--mute2);text-transform:uppercase}
 /* 필사 페이지 머리글 — 왼쪽은 이 책의 제목(실행 제목) */
-.pvlbl.runtitle{font-size:11px;letter-spacing:.04em;text-transform:none;color:var(--mute);min-width:0;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pvlbl.runtitle{font-size:calc(11px * var(--fsc,1));letter-spacing:.04em;text-transform:none;color:var(--mute);min-width:0;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pvst{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--mute);letter-spacing:.02em}
 .pvst .dotx{width:6px;height:6px}
 .cflds{display:flex;flex-direction:column;gap:11px;min-width:0}
 .cflds .bigf,.cflds .fld{min-width:0}
 .cflds .grid2{gap:10px 14px}
-.cflds .bigtitle{font-size:21px;padding-bottom:6px}
+.cflds .bigtitle{font-size:calc(21px * var(--fsc,1));padding-bottom:6px}
 .cflds .fld input{height:26px;font-size:12.5px}
 .reasonf{margin-top:16px}
-.reasonf textarea{min-height:88px;font-family:var(--serif);font-size:13px;line-height:1.9;padding:9px 11px;border-radius:6px}
+.reasonf textarea{min-height:88px;font-family:var(--serif);font-size:calc(13px * var(--fsc,1));line-height:1.9;padding:9px 11px;border-radius:6px}
 .coverrow .coverbox{width:132px}
 .coverrow .coveract{flex-direction:column;align-items:stretch;gap:5px}
 .coverrow .coveract .pillbtn{justify-content:center;height:28px;font-size:11px;padding:0 8px}
@@ -415,13 +426,13 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
 .chtog-sp{flex:0 0 auto;order:1;width:20px;height:24px;display:block}
 .seclist{margin:4px 0 3px 10px;padding:0 0 0 8px;border-left:1px solid var(--line2)}
 .chitem.section{padding:7px 2px 6px}
-.chitem.section>.chline .chtitle{font-size:12.5px;padding-top:2px;padding-bottom:3px}
-.secnum{flex:0 0 auto;order:2;font-family:var(--serif);font-size:11.5px;color:var(--mute2);letter-spacing:.02em;border-radius:5px;padding:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chitem.section>.chline .chtitle{font-size:calc(12.5px * var(--fsc,1));padding-top:2px;padding-bottom:3px}
+.secnum{flex:0 0 auto;order:2;font-family:var(--serif);font-size:calc(11.5px * var(--fsc,1));color:var(--mute2);letter-spacing:.02em;border-radius:5px;padding:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .secnum:hover{color:var(--sageink)}
 /* 목차 안의 필사 페이지 목록 */
 .notelist{list-style:none;margin:3px 0 2px;padding:0;display:flex;flex-direction:column;gap:1px}
 .tocnote{display:flex}
-.notelink{display:flex;align-items:center;gap:8px;width:100%;min-width:0;min-height:26px;text-align:left;padding:4px 6px 4px 24px;border-radius:7px;font-size:12px;color:var(--ink2);transition:background .14s,color .14s}
+.notelink{display:flex;align-items:center;gap:8px;width:100%;min-width:0;min-height:26px;text-align:left;padding:4px 6px 4px 24px;border-radius:7px;font-size:calc(12px * var(--fsc,1));color:var(--ink2);transition:background .14s,color .14s}
 .notelink:hover{background:var(--bg2);color:var(--ink)}
 .notelink .nttl{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--serif)}
 .notelink .nttl.mute{color:var(--mute2)}
@@ -446,23 +457,23 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
 .blankface{height:100%;min-height:430px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px}
 .blankface .bi{width:34px;height:34px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;color:var(--mute2);font-size:15px}
 .blankface p{margin:0;font-size:12px;color:var(--mute);line-height:1.7}
-.blankface .pt{font-family:var(--serif);font-size:14px;color:var(--ink2)}
+.blankface .pt{font-family:var(--serif);font-size:calc(14px * var(--fsc,1));color:var(--ink2)}
 .face.solo{grid-column:1 / -1;border-radius:4px 9px 9px 4px;box-shadow:none}
 .book.solo .spread:before,.book.solo .spread:after{display:none}
 .blankface.soft{opacity:.62}
 
 /* 목차 */
 .panehead{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px;flex-wrap:wrap}
-.panehead h3{margin:0 0 3px;font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:.01em}
+.panehead h3{margin:0 0 3px;font-family:var(--serif);font-size:calc(16px * var(--fsc,1));font-weight:700;letter-spacing:.01em}
 .panehead .fine{max-width:46ch}
 .chlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .chrow{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line2);transition:background .14s}
 .chrow:hover{background:#FCFBF8}
-.num{font-family:var(--serif);font-size:12.5px;color:var(--mute2);width:26px;flex:0 0 auto;order:2;text-align:left;border-radius:5px;padding:2px 0}
+.num{font-family:var(--serif);font-size:calc(12.5px * var(--fsc,1));color:var(--mute2);width:26px;flex:0 0 auto;order:2;text-align:left;border-radius:5px;padding:2px 0}
 .num:hover{color:var(--sageink)}
-.chtitle{border:0;outline:0;font-size:13.5px;font-family:var(--serif);padding:3px 2px 4px;flex:1 1 auto;min-width:80px;border-bottom:1px dotted var(--line3);background:transparent;transition:border-color .16s}
+.chtitle{border:0;outline:0;font-size:calc(13.5px * var(--fsc,1));font-family:var(--serif);padding:3px 2px 4px;flex:1 1 auto;min-width:80px;border-bottom:1px dotted var(--line3);background:transparent;transition:border-color .16s}
 .chtitle:focus{border-bottom:1px solid #B9C9BF}
-.chtitle::placeholder{font-family:var(--sans);font-size:12.5px}
+.chtitle::placeholder{font-family:var(--sans);font-size:calc(12.5px * var(--fsc,1))}
 .chnav{flex:0 0 auto;color:var(--mute2);font-size:11px}
 .blank{padding:26px 4px;font-size:12.5px;color:var(--mute);border:1px dashed var(--line3);border-radius:10px;text-align:center}
 .blank b{color:var(--ink2)}
@@ -476,17 +487,17 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
 .face .reasonf textarea{flex:1 1 auto;resize:none}
 .face .phead{margin-top:2px}
 .pmeta{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line2);margin-bottom:16px}
-.pmeta .plabel{font-family:var(--serif);font-size:12.5px;color:var(--ink2)}
-.pmeta .pno{font-family:var(--serif);font-size:11px;color:var(--mute2);letter-spacing:.1em}
+.pmeta .plabel{font-family:var(--serif);font-size:calc(12.5px * var(--fsc,1));color:var(--ink2)}
+.pmeta .pno{font-family:var(--serif);font-size:calc(11px * var(--fsc,1));color:var(--mute2);letter-spacing:.1em}
 .qblock{position:relative;padding:2px 0 4px 16px;border-left:2px solid var(--sage2)}
 .qlabel{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:10.5px;letter-spacing:.12em;color:var(--mute2);margin-bottom:6px}
 .qpage{display:inline-flex;align-items:center;gap:3px;letter-spacing:0;font-size:11px}
 .qpage input{width:44px;border:0;border-bottom:1px solid var(--line2);text-align:right;font-size:12px;outline:0;padding:1px 0;font-variant-numeric:tabular-nums}
-.qtext{width:100%;border:0;outline:0;background:transparent;resize:vertical;font-family:var(--serif);font-size:17.5px;line-height:1.72;padding:0;min-height:96px;color:#33302A}
+.qtext{width:100%;border:0;outline:0;background:transparent;resize:vertical;font-family:var(--serif);font-size:calc(17.5px * var(--fsc,1));line-height:1.72;padding:0;min-height:96px;color:#33302A}
 .mblock{margin-top:18px}
 .mlabel{font-size:10.5px;letter-spacing:.12em;color:var(--mute2);margin-bottom:6px}
-.mtext{width:100%;border:0;outline:0;background:transparent;resize:vertical;font-size:14px;line-height:28px;padding:0;min-height:168px;color:#3B3833;
-  background-image:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 27px,#EDE8DF 27px 28px);background-position:0 0}
+.mtext{width:100%;border:0;outline:0;background:transparent;resize:vertical;font-size:calc(14px * var(--fsc,1));line-height:calc(28px * var(--fsc,1));padding:0;min-height:168px;color:#3B3833;
+  background-image:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 calc(28px * var(--fsc,1) - 1px),#EDE8DF calc(28px * var(--fsc,1) - 1px) calc(28px * var(--fsc,1)));background-position:0 0}
 .pfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line2);flex-wrap:wrap}
 .pfoot select{height:28px;border:1px solid var(--line2);border-radius:7px;font-size:11.5px;padding:0 5px;outline:0;background:#FCFBF8;max-width:230px}
 .pfoot input[type=date]{height:28px;border:1px solid var(--line2);border-radius:7px;font-size:11.5px;padding:0 6px;outline:0;background:#FCFBF8;color:var(--ink2)}
@@ -494,19 +505,19 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
    목차 줄이 먼저 오고, 그 아래 제목·날짜 줄이 온 뒤 그 밑에 실선으로 노트와 나뉜다. */
 .pline{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:0 0 10px;flex-wrap:wrap}
 .phead{display:flex;align-items:flex-end;gap:14px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line2)}
-.ptitle{flex:1 1 auto;min-width:0;border:0;border-bottom:1px solid var(--line2);font-family:var(--serif);font-size:17.5px;font-weight:700;letter-spacing:.005em;padding:2px 0 8px;outline:0;background:transparent}
+.ptitle{flex:1 1 auto;min-width:0;border:0;border-bottom:1px solid var(--line2);font-family:var(--serif);font-size:calc(17.5px * var(--fsc,1));font-weight:700;letter-spacing:.005em;padding:2px 0 8px;outline:0;background:transparent}
 .ptitle:focus{border-bottom-color:#B9C9BF}
 .pdate{flex:0 0 auto;height:30px;border:1px solid var(--line2);border-radius:8px;font-size:11.5px;color:var(--ink2);background:#FCFBF8;padding:0 7px;outline:0;font-variant-numeric:tabular-nums}
 /* 목차 경로 — 장 / 소단원을 각 계층 한 줄씩 쌓는다. 긴 제목은 그 줄 안에서 말줄임 */
 .pline .chlabel{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;max-width:100%;min-width:0;font-size:10.5px;letter-spacing:.08em;color:var(--mute);white-space:nowrap}
 .pline .chlabel .chseg{display:flex;align-items:baseline;gap:5px;width:100%;max-width:100%;min-width:0;line-height:1.5}
-.pline .chlabel .chseg.seg-ch{font-size:11px;letter-spacing:.07em;color:var(--mute)}
-.pline .chlabel .chseg.seg-sec{font-size:11px;letter-spacing:.05em;color:var(--ink2)}
-.pline .chlabel b{flex:0 0 auto;font-family:var(--serif);font-weight:700;font-size:11.5px;letter-spacing:.05em;color:var(--sageink)}
+.pline .chlabel .chseg.seg-ch{font-size:calc(11px * var(--fsc,1));letter-spacing:.07em;color:var(--mute)}
+.pline .chlabel .chseg.seg-sec{font-size:calc(11px * var(--fsc,1));letter-spacing:.05em;color:var(--ink2)}
+.pline .chlabel b{flex:0 0 auto;font-family:var(--serif);font-weight:700;font-size:calc(11.5px * var(--fsc,1));letter-spacing:.05em;color:var(--sageink)}
 .pline .chlabel .chtxt{overflow:hidden;text-overflow:ellipsis;min-width:0;white-space:nowrap}
 .ntext{display:block;width:100%;min-height:300px;border:0;outline:0;background:transparent;resize:vertical;
-  font-family:var(--serif);font-size:15.5px;line-height:30px;color:#33302A;
-  background-image:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 29px,#EDE8DF 29px 30px);background-position:0 0}
+  font-family:var(--serif);font-size:calc(15.5px * var(--fsc,1));line-height:calc(30px * var(--fsc,1));color:#33302A;
+  background-image:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 calc(30px * var(--fsc,1) - 1px),#EDE8DF calc(30px * var(--fsc,1) - 1px) calc(30px * var(--fsc,1)));background-position:0 0}
 .notebar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
 .ordergrp2{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px 3px 2px 10px;background:var(--card);font-size:11px;color:var(--mute)}
 .ordergrp2 button{height:26px;min-width:26px;padding:0 8px;border-radius:999px;font-size:11.5px;color:var(--ink2)}
@@ -533,6 +544,47 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
   background:#2E2C28;color:#F7F4EE;border-radius:999px;padding:10px 18px;font-size:12.5px;box-shadow:0 16px 34px -16px rgba(0,0,0,.5);animation:toastIn .22s ease both}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
 .toast button{color:#E8E2D4;font-size:12px;font-weight:600;border-bottom:1px solid rgba(232,226,212,.4);padding-bottom:1px;white-space:nowrap}
+
+/* ---------- 글꼴 설정 ---------- */
+.fontbtn{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:13px;font-weight:700;letter-spacing:-.02em;line-height:1;padding-bottom:1px}
+.fset{display:flex;flex-direction:column;gap:16px}
+.fset .fset-lead{margin:-3px 0 0;font-size:12px;color:var(--mute);line-height:1.6}
+.fset-pv{position:relative;border:1px solid var(--line);border-radius:14px;background:#FCFBF8;padding:14px 16px 15px 19px;overflow:hidden}
+.fset-pv:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--sage2)}
+.fset-pv .k{display:block;font-size:9.5px;letter-spacing:.16em;color:var(--mute2);margin-bottom:5px}
+.fset-pv .t{margin:0;font-weight:700;line-height:1.5;color:#33302A;word-break:keep-all}
+.fset-sec{display:flex;flex-direction:column;gap:8px}
+.fset-sec .fh{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.fset-sec .fh b{flex:0 0 auto;font-size:11px;letter-spacing:.1em;color:var(--ink2);font-weight:600}
+.fset-sec .fh span{font-size:10.5px;color:var(--mute2);text-align:right;line-height:1.5}
+.fopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fopt{position:relative;display:flex;align-items:center;gap:9px;width:100%;min-width:0;text-align:left;padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:#FCFBF8;color:var(--ink2);transition:border-color .16s,background .16s,box-shadow .16s}
+.fopt:hover{border-color:var(--line3);background:#FFF}
+.fopt .smp{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--card);border:1px solid var(--line2);font-family:var(--smp,var(--serif));font-size:18px;line-height:1;color:#3A3731;padding-bottom:1px}
+.fopt .nm{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 auto}
+.fopt .nm b{font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fopt .nm i{font-style:normal;font-size:10px;color:var(--mute2);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fopt .chk{flex:0 0 auto;width:13px;font-size:11px;color:var(--sageink);opacity:0;transition:opacity .16s}
+.fopt.on{border-color:#B9CBBF;background:var(--sage);box-shadow:inset 0 0 0 1px #B9CBBF}
+.fopt.on .nm b{color:var(--sageink)}
+.fopt.on .nm i{color:#6F8579}
+.fopt.on .smp{border-color:#CFDDD4}
+.fopt.on .chk{opacity:1}
+.flist{display:flex;flex-direction:column;gap:6px}
+.flist:empty{display:none}
+.fitem{display:flex;align-items:center;gap:6px}
+.fitem .fopt{flex:1 1 auto}
+.fdel{flex:0 0 auto;width:30px;height:30px;border-radius:999px;display:grid;place-items:center;font-size:12px;color:var(--mute);border:1px solid transparent;transition:color .14s,border-color .14s,background .14s}
+.fdel:hover{color:#8C5148;border-color:#E6D2CE;background:#FDF8F6}
+.fup{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:2px}
+.fup .fine{font-size:10.5px}
+.fseg{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:#F1EDE4;border:1px solid var(--line);align-self:flex-start;max-width:100%}
+.fseg button{height:30px;padding:0 14px;border-radius:999px;font-size:12px;font-weight:600;color:var(--mute);white-space:nowrap;transition:background .16s,color .16s,box-shadow .16s}
+.fseg button:hover{color:var(--ink2)}
+.fseg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(60,50,35,.10),0 0 0 1px rgba(216,210,198,.9)}
+.fset-btns{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line2)}
+.fset-btns .linkbtn{font-size:12px}
+@media (max-width:520px){ .fopts{grid-template-columns:1fr} .fset{gap:13px} .fset-pv{padding:12px 14px 12px 17px} .fset-btns{margin-top:14px;padding-top:12px} }
 
 /* ---------- 반응형 ---------- */
 @media (max-width:1080px){
@@ -594,7 +646,7 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
   .bv-crumb .t{max-width:42vw}
   .bv-crumb .a{max-width:22vw}
   .page{padding:16px 14px 14px}
-  .qtext{font-size:16px}
+  .qtext{font-size:calc(16px * var(--fsc,1))}
   .chrow{flex-wrap:wrap;gap:6px 8px}
   .chitem .chtitle{flex:1 1 auto;min-width:0}
   .chdrag{width:24px;height:30px;margin:0 -5px 0 -7px}
@@ -639,6 +691,7 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
     <div class="spacer"></div>
     <button class="syncbtn" id="syncBtn" type="button" aria-haspopup="menu"></button>
     <div class="appbar-actions">
+      <button class="iconbtn fontbtn" id="fontBtn" type="button" aria-label="글꼴 설정" title="글꼴 설정" aria-haspopup="dialog">Aa</button>
       <button class="iconbtn sfxbtn" id="sfxBtn" type="button" aria-label="효과음 끄기" aria-pressed="true" title="효과음 켜짐"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.9 6.1h2.2L8.3 3.7v8.6L5.1 9.9H2.9z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M10.5 5.7a3.2 3.2 0 0 1 0 4.6M12.2 4.1a5.5 5.5 0 0 1 0 7.8" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg></button>
       <button class="primary" id="addBook" type="button">+ 새 책 추가</button>
       <button class="iconbtn" id="moreBtn" type="button" aria-label="더 보기" aria-haspopup="menu">⋯</button>
@@ -682,6 +735,7 @@ main{max-width:1380px;margin:0 auto;padding:22px 22px 48px}
 <div id="modal" class="modal" hidden></div>
 <div id="toast" class="toast" hidden></div>
 <input type="file" id="importFile" accept="application/json,.json" hidden>
+<input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2" hidden>
 
 <!-- Firebase JS SDK(compat) — Google 로그인 · Firestore 동기화. 불러오지 못하면 기기 저장 모드로 계속 동작 -->
 <script defer src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js" crossorigin="anonymous"></script>
@@ -1204,6 +1258,11 @@ function renderCounts(){
 var SPINE={wide:{w0:40,wv:7,h0:158,hv:46,fs:13},narrow:{w0:34,wv:7,h0:116,hv:26,fs:11}};
 var SPINE_MAXW={wide:46,narrow:40};
 var SERIF_STACK='"Gowun Batang","Noto Serif KR","Noto Serif CJK KR",serif';
+/* 책등·표지 제목 폭을 재는 캔버스 글꼴 — 지금 적용된 글꼴(--serif)로 잰다 */
+function serifStack(){
+  try{ var v=(getComputedStyle(document.documentElement).getPropertyValue('--serif')||'').trim(); if(v) return v; }catch(e){}
+  return SERIF_STACK;
+}
 var _emCache={}, _mctx=null;
 function titleEm(t){
   if(_emCache[t]!=null) return _emCache[t];
@@ -1211,7 +1270,7 @@ function titleEm(t){
   for(i=0;i<t.length;i++){ ch=t.charCodeAt(i); e+=(ch>0x2E80?1:(t[i]===' '?0.3:/[A-Z0-9]/.test(t[i])?0.63:0.54)); }
   try{
     if(!_mctx){ var cv=document.createElement('canvas'); _mctx=cv.getContext('2d'); }
-    _mctx.font='400 100px '+SERIF_STACK;
+    _mctx.font='400 100px '+serifStack();
     var mw=_mctx.measureText(t).width/100;
     if(mw>0) e=mw;
   }catch(err){}
@@ -1233,7 +1292,7 @@ function spineHTML(b,wide){
   var w=P.w0+(seed%P.wv);
   var h=P.h0+(seed%P.hv);
   var title=b.title||'제목 없는 책';
-  var fs=spineFont(title,w,h,P.fs);
+  var fs=spineFont(title,w,h,P.fs*fontSizeScale());
   var st=STATUS[b.status]||STATUS.want;
   return '<button type="button" class="spine" data-id="'+b.id+'" title="'+esc(title)+(b.author?' · '+esc(b.author):'')+'"'
     +' aria-label="'+esc(title)+', '+st.label+'"'
@@ -1267,7 +1326,7 @@ function syncViewSeg(){
 function strEm(t){
   try{
     if(!_mctx){ var cv=document.createElement('canvas'); _mctx=cv.getContext('2d'); }
-    _mctx.font='700 100px '+SERIF_STACK;
+    _mctx.font='700 100px '+serifStack();
     return _mctx.measureText(t).width/100;
   }catch(err){ return t.length*0.95; }
 }
@@ -2361,6 +2420,11 @@ function syncTitle(b){
 }
 function onChange(e){
   var el=e.target, b=curBook();
+  if(el.id==='fontFile'){
+    var ff=el.files&&el.files[0]; el.value='';
+    if(ff) onFontFile(ff);
+    return;
+  }
   if(el.id==='coverFile'){
     if(el.files&&el.files[0]) onCoverFile(el.files[0]);
     el.value='';
@@ -2851,6 +2915,273 @@ function driveFail(err,manual){
 }
 
 /* ============================================================
+   글꼴 설정 — 글꼴(방구석 손글씨 기본) · 적용 범위 · 글자 크기
+   ① 선택은 localStorage, ② 직접 올린 폰트는 IndexedDB에 둔다(이 기기 전용)
+   ============================================================ */
+var FONT_KEY=K+'.font';
+var FONT_DB='bgs-booknook-fonts', FONT_DB_STORE='fonts';
+var FONT_SERIF='"Gowun Batang","Noto Serif KR","Noto Serif CJK KR",ui-serif,Georgia,"Apple SD Gothic Neo",serif';
+var FONT_SANS='"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif';
+var FONT_SERIF_FOR_ALL='"Gowun Batang","Noto Serif KR","Noto Serif CJK KR",ui-serif,Georgia,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+var FONT_HW='"BangHandwriting"';
+var FONT_FSC={sm:0.9,md:1,lg:1.12};
+var fontCustoms=[];   /* [{id,name,family,format,size,addedAt,face}] — 직접 올린 폰트 */
+function fontNormPrefs(o){
+  var p={family:'handwriting',scope:'book',size:'md',customId:''};
+  if(!o||typeof o!=='object') return p;
+  if(o.family==='handwriting'||o.family==='serif'||o.family==='sans'||o.family==='custom') p.family=o.family;
+  if(o.scope==='all') p.scope='all';
+  if(o.size==='sm'||o.size==='lg') p.size=o.size;
+  if(typeof o.customId==='string') p.customId=o.customId;
+  return p;
+}
+var fontPrefs=(function(){ try{ return fontNormPrefs(JSON.parse(localStorage.getItem(FONT_KEY)||'null')); }catch(e){ return fontNormPrefs(null); } })();
+function fontSave(){ try{ localStorage.setItem(FONT_KEY,JSON.stringify(fontPrefs)); }catch(e){} }
+function fontSizeScale(){ return FONT_FSC[fontPrefs.size]||1; }
+function fontCustomById(id){ for(var i=0;i<fontCustoms.length;i++){ if(fontCustoms[i].id===id) return fontCustoms[i]; } return null; }
+/* 지금 쓸 수 있는 글꼴 id — 직접 올린 폰트가 사라졌으면 기본(방구석 손글씨)으로 돌아간다 */
+function fontActiveId(){
+  if(fontPrefs.family==='custom') return fontCustomById(fontPrefs.customId)?'custom':'handwriting';
+  return fontPrefs.family;
+}
+/* 글꼴별 CSS 스택 — 직접 올린 폰트·손글씨는 빠진 글자를 위해 기존 명조로 이어 준다 */
+function fontChosenStack(id,mode){
+  id=id||fontActiveId();
+  if(id==='handwriting') return FONT_HW+','+FONT_SERIF;
+  if(id==='serif') return FONT_SERIF;
+  if(id==='sans') return FONT_SANS;
+  if(id==='custom'){ var c=fontCustomById(fontPrefs.customId); if(c) return '"'+c.family+'",'+FONT_SERIF; }
+  return FONT_HW+','+FONT_SERIF;
+}
+function applyFontPrefs(){
+  var root=document.documentElement;
+  var id=fontActiveId();
+  var chosen=fontChosenStack(id);          /* 책·필사 글꼴 — --serif */
+  var serif = (id==='sans') ? FONT_SANS : chosen;
+  var sans = FONT_SANS;
+  if(fontPrefs.scope==='all'){
+    if(id==='serif') sans=FONT_SERIF_FOR_ALL;
+    else if(id==='sans') sans=FONT_SANS;
+    else sans=chosen+','+FONT_SANS;
+  }
+  root.style.setProperty('--serif',serif);
+  root.style.setProperty('--sans',sans);
+  root.setAttribute('data-fs',fontPrefs.size);
+  root.setAttribute('data-font',id);
+  _emCache={};
+}
+function fontActiveFontCss(id){
+  id=id||fontActiveId();
+  if(id==='handwriting') return FONT_HW;
+  if(id==='serif') return '"Gowun Batang"';
+  if(id==='sans') return '"Pretendard Variable"';
+  if(id==='custom'){ var c=fontCustomById(fontPrefs.customId); if(c) return '"'+c.family+'"'; }
+  return FONT_HW;
+}
+function fontLoadActive(){
+  if(!document.fonts||!document.fonts.load) return Promise.resolve();
+  var fam=fontActiveFontCss();
+  var jobs=[];
+  try{ jobs.push(document.fonts.load('400 16px '+fam)); jobs.push(document.fonts.load('700 16px '+fam)); }catch(e){}
+  return Promise.all(jobs).then(function(){},function(){});
+}
+function fontRerender(){ _emCache={}; renderAll(); }
+function setFontPrefs(patch){
+  var p={family:fontPrefs.family,scope:fontPrefs.scope,size:fontPrefs.size,customId:fontPrefs.customId};
+  if(patch){ for(var k in patch){ if(Object.prototype.hasOwnProperty.call(patch,k)) p[k]=patch[k]; } }
+  fontPrefs=fontNormPrefs(p);
+  fontSave(); applyFontPrefs();
+  fontLoadActive().then(fontRerender);   /* 글꼴이 다 올라온 뒤 책등 제목 크기를 다시 맞춘다 */
+  fontRerender();
+  fontModalSync();
+}
+/* ---------- 직접 올린 폰트 저장소 (IndexedDB) ---------- */
+function fontDBOpen(){
+  return new Promise(function(res,rej){
+    if(!window.indexedDB){ rej(new Error('no-indexeddb')); return; }
+    var rq;
+    try{ rq=indexedDB.open(FONT_DB,1); }catch(e){ rej(e); return; }
+    rq.onupgradeneeded=function(){ var db=rq.result; if(!db.objectStoreNames.contains(FONT_DB_STORE)) db.createObjectStore(FONT_DB_STORE,{keyPath:'id'}); };
+    rq.onsuccess=function(){ res(rq.result); };
+    rq.onerror=function(){ rej(rq.error||new Error('idb-open')); };
+    rq.onblocked=function(){ rej(new Error('idb-blocked')); };
+  });
+}
+function fontDBAll(){
+  return fontDBOpen().then(function(db){
+    return new Promise(function(res,rej){
+      var rq=db.transaction(FONT_DB_STORE,'readonly').objectStore(FONT_DB_STORE).getAll();
+      rq.onsuccess=function(){ res(rq.result||[]); }; rq.onerror=function(){ rej(rq.error); };
+    });
+  });
+}
+function fontDBPut(rec){
+  return fontDBOpen().then(function(db){
+    return new Promise(function(res,rej){
+      var tx=db.transaction(FONT_DB_STORE,'readwrite'); tx.objectStore(FONT_DB_STORE).put(rec);
+      tx.oncomplete=function(){ res(true); }; tx.onerror=function(){ rej(tx.error); }; tx.onabort=function(){ rej(tx.error||new Error('idb-abort')); };
+    });
+  });
+}
+function fontDBDel(id){
+  return fontDBOpen().then(function(db){
+    return new Promise(function(res,rej){
+      var tx=db.transaction(FONT_DB_STORE,'readwrite'); tx.objectStore(FONT_DB_STORE).delete(id);
+      tx.oncomplete=function(){ res(true); }; tx.onerror=function(){ rej(tx.error); };
+    });
+  });
+}
+function fontFaceRegister(family,buf){
+  return new Promise(function(res,rej){
+    if(!window.FontFace){ rej(new Error('no-fontface')); return; }
+    try{
+      var face=new FontFace(family,buf,{display:'swap'});
+      face.load().then(function(f){ document.fonts.add(f); res(f); },function(e){ rej(e||new Error('font-load')); });
+    }catch(e){ rej(e); }
+  });
+}
+function fontCustomBoot(){
+  if(!window.indexedDB||!window.FontFace) return;
+  fontDBAll().then(function(list){
+    list.sort(function(a,b){ return (a.addedAt||0)-(b.addedAt||0); });
+    var chain=Promise.resolve();
+    list.forEach(function(rec){
+      chain=chain.then(function(){
+        if(fontCustomById(rec.id)) return null;
+        return fontFaceRegister(rec.family,rec.buf).then(function(face){
+          fontCustoms.push({id:rec.id,name:rec.name,family:rec.family,format:rec.format,size:rec.size,addedAt:rec.addedAt,face:face});
+        },function(){});
+      });
+    });
+    return chain;
+  }).then(function(){
+    if(fontPrefs.family==='custom'&&!fontCustomById(fontPrefs.customId)){ fontPrefs.family='handwriting'; fontPrefs.customId=''; fontSave(); }
+    applyFontPrefs();
+    fontLoadActive().then(fontRerender);
+    fontModalSync();
+  }).catch(function(){});
+}
+/* ---------- 글꼴 설정 모달 ---------- */
+function fontOptHTML(id,name,sub,fontCss){
+  var on=fontActiveId()===id;
+  return '<button type="button" class="fopt'+(on?' on':'')+'" role="radio" aria-checked="'+(on?'true':'false')+'" data-font="'+id+'" style="--smp:'+esc(fontCss)+'">'
+    +'<span class="smp" aria-hidden="true">가</span><span class="nm"><b>'+esc(name)+'</b><i>'+esc(sub)+'</i></span><span class="chk" aria-hidden="true">✓</span></button>';
+}
+function fontCustomListHTML(){
+  var h='';
+  fontCustoms.forEach(function(c){
+    var on=fontActiveId()==='custom'&&fontPrefs.customId===c.id;
+    h+='<div class="fitem"><button type="button" class="fopt'+(on?' on':'')+'" role="radio" aria-checked="'+(on?'true':'false')+'" data-font="custom" data-id="'+esc(c.id)+'" style="--smp:\''+esc(c.family)+'\',serif">'
+      +'<span class="smp" aria-hidden="true">가</span><span class="nm"><b>'+esc(c.name)+'</b><i>직접 올린 폰트 · '+esc(String(c.format||'').toUpperCase())+'</i></span><span class="chk" aria-hidden="true">✓</span></button>'
+      +'<button type="button" class="fdel" data-fdel="'+esc(c.id)+'" aria-label="'+esc(c.name)+' 폰트 지우기" title="지우기">✕</button></div>';
+  });
+  return h;
+}
+function fontModalBody(){
+  return '<div class="fset">'
+    +'<p class="fset-lead">서재에 꽂힌 글씨를 고르고, 크기를 맞춰 보세요. 이 선택은 이 기기에 저장돼요.</p>'
+    +'<div class="fset-pv" aria-live="polite"><span class="k">미리보기</span><p class="t" id="fsetPvT">방구석 서재에 꽂힌 한 권의 기록 — 가나다라 1234</p></div>'
+    +'<div class="fset-sec"><div class="fh"><b>글꼴</b><span>책·필사에 쓸 글꼴</span></div>'
+      +'<div class="fopts" role="radiogroup" aria-label="글꼴">'
+        +fontOptHTML('handwriting','방구석 손글씨','기본 글꼴',FONT_HW)
+        +fontOptHTML('serif','고운 바탕','명조 · 차분한 바탕체','"Gowun Batang"')
+        +fontOptHTML('sans','프리텐다드','고딕 · 깔끔한 본고딕',FONT_SANS)
+      +'</div>'
+      +'<div class="flist" id="fsetCustom"></div>'
+      +'<div class="fup"><button type="button" class="pillbtn" id="fontUpload">＋ 직접 폰트 올리기</button><span class="fine">.ttf · .otf · .woff · .woff2 — 이 기기에만 저장돼요</span></div>'
+    +'</div>'
+    +'<div class="fset-sec"><div class="fh"><b>적용 범위</b><span id="fsetScopeHint"></span></div>'
+      +'<div class="fseg" role="radiogroup" aria-label="적용 범위"><button type="button" data-scope="book" role="radio">책 · 필사만</button><button type="button" data-scope="all" role="radio">서재 전체</button></div>'
+    +'</div>'
+    +'<div class="fset-sec"><div class="fh"><b>글자 크기</b><span>읽는 글에 맞춰 작게 · 크게</span></div>'
+      +'<div class="fseg" role="radiogroup" aria-label="글자 크기"><button type="button" data-fsize="sm" role="radio">작게</button><button type="button" data-fsize="md" role="radio">보통</button><button type="button" data-fsize="lg" role="radio">크게</button></div>'
+    +'</div>'
+    +'</div>'
+    +'<div class="fset-btns"><button type="button" class="linkbtn" id="fontReset">기본값으로</button><button type="button" class="pillbtn primary" data-fclose>완료</button></div>';
+}
+function fontModalSync(){
+  var m=$('#modal'); if(!m||!m.querySelector('.fset')) return;
+  var id=fontActiveId();
+  $$('[data-font]',m).forEach(function(b){
+    var k=b.getAttribute('data-font');
+    var on=(k===id)&&(k!=='custom'||b.getAttribute('data-id')===fontPrefs.customId);
+    b.classList.toggle('on',on); b.setAttribute('aria-checked',on?'true':'false');
+  });
+  $$('[data-scope]',m).forEach(function(b){
+    var on=b.getAttribute('data-scope')===fontPrefs.scope;
+    b.classList.toggle('on',on); b.setAttribute('aria-checked',on?'true':'false');
+  });
+  $$('[data-fsize]',m).forEach(function(b){
+    var on=b.getAttribute('data-fsize')===fontPrefs.size;
+    b.classList.toggle('on',on); b.setAttribute('aria-checked',on?'true':'false');
+  });
+  var cl=$('#fsetCustom',m); if(cl) cl.innerHTML=fontCustomListHTML();
+  var pv=$('#fsetPvT',m);
+  if(pv){ pv.style.fontFamily=fontChosenStack(id); pv.style.fontSize=Math.round(17*fontSizeScale()*10)/10+'px'; }
+  var hint=$('#fsetScopeHint',m);
+  if(hint) hint.textContent = fontPrefs.scope==='all' ? '버튼·안내문까지 모든 글자에 적용' : '책·필사에만, 버튼·안내문은 그대로';
+}
+function openFontModal(){
+  var m=$('#modal'); if(!m) return;
+  closeMenu(); closeTocMenu();
+  m.hidden=false;
+  m.innerHTML='<div class="mask"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="글꼴 설정"><h3>글꼴 설정</h3>'+fontModalBody()+'</div>';
+  modalFinish=function(){};
+  var mask=m.querySelector('.mask'); if(mask) mask.addEventListener('click',function(){ closeModal(); });
+  fontModalSync();
+}
+function fontPickOpt(el){
+  var k=el.getAttribute('data-font');
+  if(k==='custom'){
+    var id=el.getAttribute('data-id')||'';
+    if(!fontCustomById(id)) return;
+    setFontPrefs({family:'custom',customId:id});
+  }else setFontPrefs({family:k});
+}
+function onFontFile(file){
+  var nm=(file&&file.name)||'';
+  var ext=(nm.split('.').pop()||'').toLowerCase();
+  if(['ttf','otf','woff','woff2'].indexOf(ext)<0){ toast('폰트 파일(.ttf · .otf · .woff · .woff2)을 골라 주세요.'); return; }
+  if(file.size>25*1024*1024){ toast('폰트 파일이 너무 커요 — 25MB까지 올릴 수 있어요.'); return; }
+  var rd=new FileReader();
+  rd.onerror=function(){ toast('폰트 파일을 읽지 못했어요.'); };
+  rd.onload=function(){
+    var buf=rd.result;
+    var id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    var family='BgsFont_'+id;
+    var label=((nm.replace(/\.[^.]+$/,'')||'').trim().slice(0,40))||'내 폰트';
+    var rec={id:id,name:label,family:family,format:ext,size:file.size,addedAt:Date.now(),buf:buf};
+    fontFaceRegister(family,buf.slice(0)).then(function(face){
+      return fontDBPut(rec).then(function(){
+        fontCustoms.push({id:id,name:label,family:family,format:ext,size:file.size,addedAt:rec.addedAt,face:face});
+        fontPrefs=fontNormPrefs({family:'custom',customId:id,scope:fontPrefs.scope,size:fontPrefs.size});
+        fontSave(); applyFontPrefs();
+        fontLoadActive().then(fontRerender); fontRerender();
+        fontModalSync();
+        toast('‘'+label+'’ 폰트를 올려 적용했어요.');
+      },function(){ toast('폰트를 이 기기에 저장하지 못했어요.'); try{ document.fonts.delete(face); }catch(e){} });
+    },function(){ toast('폰트 파일을 읽지 못했어요 — 다른 파일로 해 보세요.'); });
+  };
+  rd.readAsArrayBuffer(file);
+}
+function fontDeleteCustom(id){
+  var c=fontCustomById(id); if(!c) return;
+  ask('올린 폰트를 지울까요?','‘'+c.name+'’ 폰트를 이 기기에서 지워요. 지금 이 폰트를 쓰고 있으면 기본 글꼴(방구석 손글씨)로 돌아가요.','지우기',true).then(function(ok){
+    if(ok){
+      fontDBDel(id).catch(function(){});
+      fontCustoms=fontCustoms.filter(function(x){ return x.id!==id; });
+      try{ document.fonts.delete(c.face); }catch(e){}
+      if(fontPrefs.family==='custom'&&fontPrefs.customId===id){
+        fontPrefs.family='handwriting'; fontPrefs.customId=''; fontSave(); applyFontPrefs();
+        fontLoadActive().then(fontRerender); fontRerender();
+      }
+      toast('올린 폰트를 지웠어요.');
+    }
+    openFontModal();
+  });
+}
+
+/* ============================================================
    5) 메뉴 · 모달 · JSON · 시작
    ============================================================ */
 function openMenu(anchor){
@@ -2868,6 +3199,8 @@ function openMenu(anchor){
     html+='<button type="button" class="mitem" data-m="restore" role="menuitem">Drive에서 복원</button>';
     html+='<button type="button" class="mitem" data-m="signout" role="menuitem">로그아웃</button>';
   }
+  html+='<hr><div class="mhead">보기</div>';
+  html+='<button type="button" class="mitem" data-m="font" role="menuitem">글꼴 설정<span class="k">Aa</span></button>';
   html+='<hr><div class="mhead">데이터</div>';
   html+='<button type="button" class="mitem" data-m="export" role="menuitem">JSON으로 내보내기</button>';
   html+='<button type="button" class="mitem" data-m="import" role="menuitem">JSON 가져오기</button>';
@@ -2878,7 +3211,8 @@ function openMenu(anchor){
   var w=252;
   var left=Math.min(window.innerWidth-w-12,Math.max(12,r.right-w));
   var top=r.bottom+8;
-  if(top+320>window.innerHeight) top=Math.max(12,r.top-8-320);
+  var mh=el.offsetHeight||320;
+  if(top+mh>window.innerHeight-8) top=Math.max(12,r.top-8-mh);
   el.style.left=left+"px";
   el.style.top=top+"px";
 }
@@ -2936,6 +3270,7 @@ function menuAction(m){
   else if(m==="export") exportJSON();
   else if(m==="import"){ var f=$("#importFile"); if(f) f.click(); }
   else if(m==="help") openHelp();
+  else if(m==="font") openFontModal();
 }
 
 var modalFinish=null;
@@ -2989,6 +3324,7 @@ function openHelp(){
     +'<section><h4>표지</h4><p>제목·저자·출판사·출간일·분야·읽기 시작/완독한 날·상태를 적고, 이 책을 고른 이유를 메모해요. 표지 사진을 올리면 자동으로 줄여 저장하고, 사진이 없으면 고른 <b>책등 색</b>으로 매트 표지가 만들어져요.</p></section>'
     +'<section><h4>목차</h4><p><b>+ 장</b>으로 장을 더하고, 각 장 줄 끝의 <b>⋯</b> 메뉴에서 <b>+ 소단원</b>·<b>+ 페이지</b>·삭제를 골라요. 장·소단원에 묶인 필사 페이지는 목차 아래에 제목과 쪽수로 보이고, 누르면 그 페이지로 바로 넘어가요. 왼쪽의 <b>⠿</b>를 끌어 올리고 내리면 순서가 바뀌고(소단원은 같은 장 안에서만), <b>▾/▸</b>로 접고 펼쳐요. 상단의 <b>모두 접기/모두 펼치기</b> 버튼으로 한 번에 접거나 펼 수 있고, 장 번호나 <b>p. 3</b> 쪽수를 누르면 그 장의 첫 페이지로 넘어가요.</p></section>'
     +'<section><h4>내용</h4><p>한 장씩 넘기며 제목·날짜와 자유 노트를 적어요. 페이지 위의 <b>01 · 1-1</b> 경로는 이 페이지가 자동으로 묶인 목차예요. <b>+ 페이지 추가</b>는 지금 페이지의 장·소단원을 그대로 이어받아 바로 다음 페이지를 만들고, <b>← →</b>로 페이지 순서 바꾸기(소속 경계를 넘으면 그 소속으로 옮겨져요), 페이지 삭제가 있어요.</p></section>'
+    +'<section><h4>글꼴</h4><p>상단 <b>Aa</b> 버튼이나 <b>⋯ → 글꼴 설정</b>에서 글꼴을 바꿔요. 기본은 직접 만든 <b>방구석 손글씨</b>이고, 고운 바탕·프리텐다드, 직접 올린 폰트(.ttf · .otf · .woff · .woff2)도 고를 수 있어요. <b>적용 범위</b>(책·필사만 / 서재 전체)와 <b>글자 크기</b>(작게·보통·크게)도 여기서 정해요. 글꼴 선택은 이 기기에만 저장되고, 올린 폰트는 이 브라우저에 남아요.</p></section>'
     +'<section><h4>저장 · 동기화</h4><p>모든 변경은 이 브라우저에 바로 저장돼요. <b>Google 로그인</b>하면 Firestore 동기화와 함께 서재 전체를 <b>'+DRIVE.NAME+'</b>(으)로 내 Google Drive에 자동 백업해요(입력이 멈추고 2.5초 뒤, 30초에 한 번). Drive에서 복원하거나 JSON으로 내보내고 가져올 수도 있어요.</p></section>'
     +'<section><h4>알아 둘 점</h4><p>Drive 백업 파일은 이 앱이 만든 그 파일 하나만 다뤄요(드라이브의 다른 파일은 읽지도 쓰지도 않아요). Google 인증은 1시간쯤 지나면 만료돼서 상단 배지가 <b>Drive 다시 연결</b>로 바뀌어요. 그때 한 번 눌러 주면 이어서 백업해요.</p></section>'
     +'</div>',
@@ -3046,8 +3382,17 @@ function onClick(e){
   if((el=t.closest("#addBook"))){ addBook(); return; }
   if((el=t.closest("#moreBtn"))){ toggleMenu(el); return; }
   if((el=t.closest("#sfxBtn"))){ sfxToggle(); return; }
+  if((el=t.closest("#fontBtn"))){ openFontModal(); return; }
   if((el=t.closest("#syncBtn"))){ if(!cloud.user) cloudSignIn(false); else toggleMenu(el); return; }
   if((el=t.closest("[data-m]"))){ menuAction(el.getAttribute("data-m")); return; }
+  /* 글꼴 설정 모달 */
+  if((el=t.closest("#modal [data-font]"))){ fontPickOpt(el); return; }
+  if((el=t.closest("#modal [data-scope]"))){ setFontPrefs({scope:el.getAttribute("data-scope")}); return; }
+  if((el=t.closest("#modal [data-fsize]"))){ setFontPrefs({size:el.getAttribute("data-fsize")}); return; }
+  if((el=t.closest("#modal #fontUpload"))){ var ff=$("#fontFile"); if(ff) ff.click(); return; }
+  if((el=t.closest("#modal [data-fdel]"))){ fontDeleteCustom(el.getAttribute("data-fdel")); return; }
+  if((el=t.closest("#modal #fontReset"))){ setFontPrefs({family:"handwriting",scope:"book",size:"md",customId:""}); toast("기본 글꼴로 되돌렸어요."); return; }
+  if((el=t.closest("#modal [data-fclose]"))){ closeModal(); return; }
   /* 상단 상태 필터 — 책을 보고 있어도 누르면 서재 목록으로 돌아가 그 필터를 바로 적용한다 */
   if((el=t.closest("#filters .fpill"))){
     ui.filter=el.getAttribute("data-filter");
@@ -3124,6 +3469,7 @@ function debounce(fn,ms){
   return function(){ if(t) clearTimeout(t); t=setTimeout(fn,ms); };
 }
 function init(){
+  applyFontPrefs();
   sfxLoad(); renderSfxBtn(); sfxPreload();
   /* 첫 사용자 제스처에서 AudioContext 를 깨워 둔다(자동재생 정책) — 이후 hover 에서도 소리가 난다 */
   ["pointerdown","keydown","touchstart"].forEach(function(t){
@@ -3203,6 +3549,8 @@ function init(){
   ui.folded=foldLoad();
   driveLoadMeta();
   renderAll();
+  fontCustomBoot();
+  fontLoadActive().then(function(){ _emCache={}; if($('#shelfArea')) renderShelf(); });
   /* 웹폰트가 늦게 오면 책등 제목 크기를 다시 맞춰요 */
   if(document.fonts&&document.fonts.ready){
     document.fonts.ready.then(function(){
@@ -3239,6 +3587,15 @@ window.__booknook={
   exportJSON:exportJSON,
   importJSON:importJSON,
   render:renderAll,
+  font:{
+    prefs:function(){ return {family:fontPrefs.family,scope:fontPrefs.scope,size:fontPrefs.size,customId:fontPrefs.customId,active:fontActiveId()}; },
+    customs:function(){ return fontCustoms.map(function(c){ return {id:c.id,name:c.name,family:c.family,format:c.format,size:c.size}; }); },
+    set:setFontPrefs,
+    open:openFontModal,
+    reset:function(){ setFontPrefs({family:'handwriting',scope:'book',size:'md',customId:''}); },
+    upload:onFontFile,
+    custom:fontCustomById
+  },
   test:{
     signIn:function(u){ cloud.user=u||{uid:"test-uid",email:"test@example.com"}; cloud.mode="synced"; renderSyncChip(); },
     signOut:function(){ cloud.user=null; cloud.mode="local"; detachCloud(); driveOnSignOut(); renderSyncChip(); },

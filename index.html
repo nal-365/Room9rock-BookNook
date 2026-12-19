@@ -41,7 +41,7 @@
    fonts/bang-handwriting.ttf 는 원본에 든 모든 글리프(한글 2,350자 + 숫자·영문·문장부호·기호 88자)를
    한글 크기에 맞춰 보정한 서재용 사본이다(tools/normalize-bang-font.py):
    한글 2.5배·자간 0.86em·세로 중심 0.40em, 숫자 1.30배·영문 대문자 1.25배·소문자 1.50배·기호 1.25배(괄호 1.40배),
-   빈칸 0.30em. unicode-range로 막지 않고 폰트에 든 모든 글자를 이 글꼴로 그리며,
+   빈칸 0.30em. 글자 코드 범위를 제한하지 않고 폰트에 든 모든 글자를 이 글꼴로 그리며,
    폰트에 아예 없는 글자(— / , 등)만 다음 글꼴(고운 바탕·프리텐다드)로 넘긴다. */
 @font-face{font-family:"BangHandwriting";src:url("fonts/bang-handwriting.ttf?v=2") format("truetype");font-weight:400;font-style:normal;font-display:swap}
 :root{
